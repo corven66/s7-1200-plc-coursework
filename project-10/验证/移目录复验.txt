@@ -1,0 +1,17 @@
+﻿open 游乐机
+Protection=None Access=FullAccess
+Compile 游乐机控制站 Success errors=0 warnings=0
+Compile 游乐机操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+retrieve 游乐机
+Protection=None Access=FullAccess
+Compile 游乐机控制站 Success errors=0 warnings=0
+Compile 游乐机操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+PASS

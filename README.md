@@ -1,39 +1,65 @@
-# S7-1200 课程设计 · 彩灯广告屏
+# S7-1200 PLC 课程设计
 
-用西门子 S7-1200 和 TIA Portal V20 控制八根中心灯管与六组外围灯。本仓库收录项目 13 的中文梯形图、WinCC 画面、接线图、报告，以及可用于下一道题的课程设计模板。
+20 个 TIA Portal V20 项目，使用中文 LAD 和 WinCC。每题有独立的工程归档、可编辑报告、浏览器演示和离线复算脚本。题号与任务书一致，未收录第 08、16、18、20、24 题。
 
-![浏览器演示：中心五根灯亮起、外围第五组点亮](project-13/浏览器演示.png)
+[下载完整仓库 ZIP](https://github.com/corven66/s7-1200-plc-coursework/archive/refs/heads/main.zip) · [验证与段数](docs/验收记录.md) · [通用制作流程](template/从这里开始.md) · [模板包](template.zip)
 
-## 下载与使用
+## 从哪里开始
 
-[下载完整仓库 ZIP](https://github.com/corven66/s7-1200-plc-coursework/archive/refs/heads/main.zip) · [单独下载 PLC 制作流程和两套模板](template.zip)
+- **只想看效果**　解压仓库后双击 [打开作品集.html](打开作品集.html)，按题号或设备名搜索。选择“操作演示”可直接试运行，选择“阅读报告”查看 PDF。
+- **只需要一题**　点击表格中的题名查看操作步骤，或直接下载工程。在 TIA Portal V20 中选择“项目 → 检索”，将 .zap20 恢复到空目录。恢复后即可编辑程序块和画面，无需密码。
+- **准备自己的报告**　[个人作业模板](template/plc-coursework/assets/可编程控制器个人作业报告.dotx)和[小组专题模板](template/plc-coursework/assets/可编程控制器专题报告.dotx)均可另存为 Word 文档。[空白任务卡](template/plc-coursework/assets/作业任务卡.md)用于记录控制要求、程序段和课件依据。
 
-1. **恢复工程**　将 [原生工程归档](project-13/彩灯广告屏_原生梯形图与WinCC.zap20) 下载到本机。在安装 STEP 7 和 WinCC 的 TIA Portal V20 中选择“项目 → 检索”，选中该文件，指定一个新的空目录。恢复后打开“彩灯控制站”查看中文 LAD，打开“广告屏操作站”查看“彩灯总览”。工程未设置密码。
-2. **查看灯序**　解压仓库 ZIP，在浏览器中打开 `project-13/彩灯广告屏控制台.html`。选择“连续”并启动即可观看动画。选择“单步”后可逐秒检查各组灯的变化。该页面独立运行，无需连接 PLC。
-3. **复用模板**　解压 `template.zip` 后阅读[使用说明](template/从这里开始.md)。[个人作业模板](template/plc-coursework/assets/可编程控制器个人作业报告.dotx)在首页填写姓名和学号，[小组作业模板](template/plc-coursework/assets/可编程控制器专题报告.dotx)在封面填写成员和分工。两套模板均留空页眉，页脚只显示页码。
+## 项目索引
 
-工程归档的 SHA-256 为 `1aba99df092e56cf64a5830d2ec3b56ba76bc1c1093f48c22828102f3cebb4a2`。
+[工艺与输送（5）](#工艺与输送) · [楼宇与通行（6）](#楼宇与通行) · [灯光与互动（6）](#灯光与互动) · [供水与环境（3）](#供水与环境)
 
-## 项目资料
+### 工艺与输送
 
-| 想看什么 | 入口 |
-| --- | --- |
-| 看灯序 | 下载后在浏览器打开 [离线演示](project-13/彩灯广告屏控制台.html)，选择「单步 → 启动 → 单步推进 1 秒」 |
-| 看控制程序 | [原生 LAD 与 HMI 导出](project-13/验证/原生回读) · [博途梯形图局部](project-13/验证/博途梯形图) · [WinCC 画面局部](project-13/博途原图) |
-| 看作业设计 | [PDF 报告](project-13/彩灯广告屏的PLC控制_专题报告.pdf) · [可编辑 Word](project-13/彩灯广告屏的PLC控制_专题报告.docx) · [接线图与 I/O 表](project-13/图纸) |
-| 套用流程 | [从这里开始](template/从这里开始.md) · [空白任务卡](template/plc-coursework/assets/作业任务卡.md) · [本题的课件对照](project-13/作业任务卡与课件对照.md) |
+| 项目 | 重点 | LAD 段数 | 文件 |
+|---|---|---:|---|
+| [04　五工位装卸料小车](project-04) | 五个工位之间的定位与呼叫 | 6 | [报告](project-04/五工位装卸料小车.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-04/五工位装卸料小车.zap20) |
+| [05　五相十拍步进电动机](project-05) | 十拍励磁、调速与换向 | 6 | [报告](project-05/五相十拍步进电动机.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-05/五相十拍步进电动机.zap20) |
+| [09　三件成组包装生产线](project-09) | 编码器计件与三件成组包装 | 6 | [报告](project-09/三件成组包装生产线.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-09/三件成组包装生产线.zap20) |
+| [21　四节传送带](project-21) | 四段皮带的启停顺序与排料 | 8 | [报告](project-21/四节传送带.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-21/四节传送带.zap20) |
+| [22　自动药片装瓶机](project-22) | 三种装量与换瓶计数 | 6 | [报告](project-22/自动药片装瓶机.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-22/自动药片装瓶机.zap20) |
 
-## 控制与验证
+### 楼宇与通行
 
-启动后中心从 1 号灯开始逐秒点亮，经全亮保持、反向熄灭、反向点亮和正向熄灭，62 秒完成一轮。外围 24 只灯每四只一组，先正向循环三遍，再反向循环三遍，36 秒完成一轮。单步模式每次按键推进一秒，连续模式自动推进，停止后全灭。
+| 项目 | 重点 | LAD 段数 | 文件 |
+|---|---|---:|---|
+| [03　五层电梯集选调度](project-03) | 集选调度与反向呼叫记忆 | 8 | [报告](project-03/五层电梯集选调度.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-03/五层电梯集选调度.zap20) |
+| [06　十字路口交通灯与倒计时](project-06) | 红绿灯交替与两位倒计时 | 7 | [报告](project-06/十字路口交通灯与倒计时.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-06/十字路口交通灯与倒计时.zap20) |
+| [11　车辆出入库管理](project-11) | 双光电辨向与两位 BCD 显示 | 5 | [报告](project-11/车辆出入库管理专题报告.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-11/车辆出入库管理.zap20) |
+| [12　自动门控制装置](project-12) | 双侧感应与延时关门 | 5 | [报告](project-12/自动门控制装置.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-12/自动门控制装置.zap20) |
+| [14　三层货梯外呼控制](project-14) | 三层外呼优先级与自动开关门 | 8 | [报告](project-14/三层货梯外呼控制.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-14/三层货梯外呼控制.zap20) |
+| [19　双门通道](project-19) | 双门互锁与通道内外请求 | 7 | [报告](project-19/双门通道.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-19/双门通道.zap20) |
 
-主程序 OB1 一段，广告屏控制 FB1 七段，实例 DB1 保存状态。工程从归档恢复后，PLC 与 WinCC 均为 0 错误、0 警告。首次编译时 CPU 提示未设置保护级别。PLCSIM 装载时未连上虚拟 CPU，灯序验证来自对导出程序的逐扫描离线复算。详见[编译与验收证据](project-13/验证)。
+### 灯光与互动
 
-在仓库根目录用 Python 3.10 或更高版本运行以下两条命令，无需安装第三方库。
+| 项目 | 重点 | LAD 段数 | 文件 |
+|---|---|---:|---|
+| [01　花样喷泉](project-01) | 四组喷头的顺序与组合 | 8 | [报告](project-01/花样喷泉专题报告.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-01/花样喷泉.zap20) |
+| [07　自动售货机](project-07) | 投币、选货、找零与销售统计 | 8 | [报告](project-07/自动售货机.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-07/自动售货机.zap20) |
+| [10　游乐机](project-10) | 三组动物的现身时序与计分 | 8 | [报告](project-10/游乐机.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-10/游乐机.zap20) |
+| [13　彩灯广告屏](project-13) | 八根中心灯与六组边框灯并行控制 | 8 | [报告](project-13/彩灯广告屏的PLC控制_专题报告.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-13/彩灯广告屏_原生梯形图与WinCC.zap20) |
+| [17　自动打铃控制器](project-17) | 工作日作息表与三类铃声 | 8 | [报告](project-17/自动打铃控制器.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-17/自动打铃控制器.zap20) |
+| [25　智力抢答器](project-25) | 三队抢答、限时答题与计分 | 8 | [报告](project-25/智力抢答器.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-25/智力抢答器.zap20) |
 
-```sh
-python -B "project-13/离线复算/复算.py"
-python "template/plc-coursework/scripts/audit_lad.py" "project-13/验证/原生回读" --limit 8 --expect-block OB1 FB1 DB1
-```
+### 供水与环境
 
-第一条逐次比较 14 路输出与运行反馈，共 12,262 次扫描。第二条从博途导出的 XML 统计可执行程序段和使用的指令。模板还包括课件范围对照、免密码交付要求、报告版式和独立打包脚本。
+| 项目 | 重点 | LAD 段数 | 文件 |
+|---|---|---:|---|
+| [02　脉冲除尘器](project-02) | 五室十阀的轮换清灰 | 8 | [报告](project-02/脉冲除尘器.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-02/脉冲除尘器.zap20) |
+| [15　生活与消防双恒压供水泵站](project-15) | 生活与消防切换、三泵轮换 | 7 | [报告](project-15/生活与消防双恒压供水泵站.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-15/生活与消防双恒压供水泵站.zap20) |
+| [23　水塔水位](project-23) | 双液位控制与缺水停泵 | 5 | [报告](project-23/水塔水位.pdf) · [工程](https://raw.githubusercontent.com/corven66/s7-1200-plc-coursework/main/project-23/水塔水位.zap20) |
+
+## 设备图总览
+
+![20 个项目的离线演示画面](docs/20题设备图总览.png)
+
+## 验证范围
+
+每题有一个主程序 OB1、一个功能块 FB1 和一个实例数据块 DB1。段数按 OB1 与 FB1 的 Network 合计，范围为 5～8 段。20 份归档均在本机移目录复验，PLC 和 WinCC 编译均为 0 错误、0 警告。基础用例共完成 195,365 次离线扫描。
+
+项目用于课程学习。浏览器演示独立运行，复算脚本读取导出的 XML。尚未完成 PLCSIM 动态联调、第二台电脑及实物测试。第 11 题 WinCC 用于只读监视。控制站按课程要求采用完全访问设置，演示时请保持离线。

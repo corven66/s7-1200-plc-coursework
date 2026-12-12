@@ -1,0 +1,127 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>生活与消防双恒压供水泵站 · 离线控制台</title>
+<style>
+*{box-sizing:border-box}body{--a:#016784;--ink:#192c38;--dim:#516372;--tint:color-mix(in srgb,var(--a) 8%,white);background:color-mix(in srgb,var(--a) 4%,#f8f9fa);color:var(--ink);font:15px/1.55 "Microsoft YaHei",sans-serif;margin:0}
+main{margin:auto;max-width:1250px;padding:24px 32px 30px}header,nav,.between,.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:17px}h1 b{font-size:15px;letter-spacing:0;vertical-align:5px;padding:6px 10px;background:var(--a);border-radius:5px;color:white;margin-right:14px}
+small,p,footer{color:var(--dim);font-size:14px}section{background:white;border:1px solid #dbe3e9;border-radius:12px;padding:19px 21px;min-width:0}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:16px;margin:17px 0}
+body.odd article{grid-template-columns:minmax(295px,1fr) minmax(0,2fr)}
+body.odd #panel{order:-1}body.band section{border-radius:3px;border-top:4px solid var(--a)}body.band h1 b{border-radius:0}
+#art svg{display:block;width:100%;margin:6px auto 8px}#readings,.grid,#lamps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#lamps{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:14px}
+#lamps span,#readings span{background:#f4f6f8;border-radius:6px;padding:8px 11px;font-size:14px;display:flex;align-items:center;gap:9px}
+#lamps i{height:10px;width:10px;background:#bac6cc;border-radius:50%;flex-shrink:0}#lamps .lit i{background:var(--a)}
+#lamps .lit{color:var(--a);background:var(--tint);font-weight:bold}
+#readings span{display:block;text-align:center;color:var(--dim)}#readings strong{display:block;color:var(--a);font:700 24px/1.2 Consolas}
+nav{margin-top:16px;border-top:1px solid #e4e8ea;padding-top:15px;gap:7px}
+button,input,select{border:1px solid #cbd5dc;border-radius:6px;color:var(--ink);background:white;font:inherit;padding:8px 12px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--a);background:var(--tint)}button.active,button.active:hover{background:var(--a);color:white;border-color:var(--a)}
+#clock{font:700 19px Consolas;color:var(--a)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.grid button{min-height:43px;padding:7px}.grid label{font-size:13px}.grid input{display:block;width:100%}
+select{width:100%;margin:12px 0}.ctrl{gap:7px}#result{min-height:24px;margin-top:11px;color:var(--a)}#panel h2:nth-of-type(2){margin-top:22px}#panel small{display:block;margin-top:8px}
+#tip{font-size:14px;line-height:1.7;margin-top:13px}footer{margin-top:13px}
+@media(max-width:870px){main{padding:16px}article,body.odd article{grid-template-columns:1fr}body.odd #panel{order:0}h1{font-size:22px}section{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}header small{display:none}button{font-size:14px}#lamps span{padding:6px}}
+</style>
+<body class="band"><main><header><h1><b>专题 15</b>生活与消防双恒压供水泵站</h1><small>S7-1200　/　离线教学演示</small></header>
+<article><section><div class=between><h2>储水池与双路供水</h2><span id=clock>0.00 s</span></div><div id=art></div><div id=readings></div>
+<nav><button id=run class=active>连续运行</button><button onclick="step(10)">＋10 ms</button><button onclick="step(100)">＋0.1 s</button><button onclick="step(1000)">＋1 s</button><button id=reset>全部复位</button></nav>
+<p id=tip>三台泵共用一座储水池。生活供水采用低压给定，随用水量增减按先开先停的顺序调泵。单泵连续运行3小时后换下一台。消防信号使消防支路开启，切换到高压给定并请求三泵投入。消防压力不足或水池降至低位时切断生活支路。</p></section>
+<section id=panel><h2>工况演示</h2><select id=cases></select><div class=ctrl><button id=next class=active>下一步</button><button id=all>完整复算</button></div><p id=result>点击下一步，按工况推进。</p>
+<h2>手动输入</h2><small>点击切换信号，瞬时按钮需再次点击松开。</small><div id=inputs class=grid></div></section></article>
+<section><div class=between><h2>输出状态</h2><small>着色表示通电</small></div><div id=lamps></div></section>
+<footer>按 10 ms 扫描周期演示，所有操作只改变本页状态。</footer></main>
+<script>
+const p={"n": 15, "nets": [["工作方式和补水延时", "消防优先于检修。高水位持续3秒关阀，退出高位3秒后开阀。", [["bit", "启动沿", "生活启动&!前值启动沿"], ["bit", "前值启动沿", "生活启动"], ["bit", "生活投入", "启动沿&!生活停止|生活投入&!生活停止"], ["bit", "生活自动", "生活投入&!检修手动&!消防请求&!完全缺水"], ["bit", "进入生活", "生活自动&!前值进入生活"], ["bit", "前值进入生活", "生活自动"], ["ton", "延时开阀", "!高水位&!消防请求", 3000, ""], ["ton", "延时关阀", "高水位", 3000, ""], ["bit", "注水阀", "延时开阀|注水阀&!延时关阀&!消防请求"]]], ["双压切换和水位报警", "消防压力低或池水降至低位时，优先保证消防支路。", [["bit", "选择高压", "消防请求"], ["bit", "消防供水阀", "消防请求"], ["bit", "生活切断阀", "消防请求&消防压低|消防请求&低水位|消防请求&完全缺水"], ["bit", "高位报警", "高水位"], ["bit", "低位报警", "低水位|完全缺水"], ["bit", "泵组报警", "一泵故障|二泵故障|三泵故障|完全缺水"]]], ["生活压力分级调度", "每次连续5秒偏离压力带才改变台数，压力触点矛盾时不增减泵。", [["mov", "队首泵号", "队首泵号==0", 1], ["mov", "调度台数", "!生活自动", 0], ["mov", "调度台数", "进入生活", 1], ["ton", "增泵", "生活自动&生活压低&!生活压高&调度台数<3&!增泵", 5000, ""], ["ton", "减泵", "生活自动&生活压高&!生活压低&调度台数>1&!减泵", 5000, ""], ["calc", "调度台数", "增泵", "调度台数", "+", 1], ["calc", "调度台数", "减泵", "调度台数", "-", 1]]], ["先开先停与单泵轮换", "每次退出队首或单泵轮换时移动队首指针，三号后回到一号。", [["ton", "单泵换班", "生活自动&调度台数==1&!单泵换班&!泵组报警", 10800000, ""], ["calc", "队首泵号", "减泵|单泵换班", "队首泵号", "+", 1], ["mov", "队首泵号", "队首泵号>3", 1]]], ["按队首和台数分配自动泵", "两泵运行时选择队首及其下一台，消防请求三泵同时投入。", [["mov", "调度台数", "消防请求", 3], ["bit", "压力报警", "消防请求&消防压低|生活自动&生活压低&调度台数==3|生活压高&生活压低"], ["bit", "一泵自动", "调度台数==3|调度台数>=1&队首泵号==1|调度台数==2&队首泵号==3"], ["bit", "二泵自动", "调度台数==3|调度台数>=1&队首泵号==2|调度台数==2&队首泵号==1"], ["bit", "三泵自动", "调度台数==3|调度台数>=1&队首泵号==3|调度台数==2&队首泵号==2"]]], ["检修点动与变频器使能", "故障或缺水时撤销相应运行输出，手动命令只在检修方式有效。", [["bit", "一泵启动", "一泵自动&!一泵故障&!完全缺水|检修手动&手动一泵&!消防请求&!一泵故障&!完全缺水&!生活停止"], ["bit", "二泵启动", "二泵自动&!二泵故障&!完全缺水|检修手动&手动二泵&!消防请求&!二泵故障&!完全缺水&!生活停止"], ["bit", "三泵启动", "三泵自动&!三泵故障&!完全缺水|检修手动&手动三泵&!消防请求&!三泵故障&!完全缺水&!生活停止"]]]], "cases": [["生活增泵与先开先停", [[0, {"生活启动": 1, "生活压低": 1}, {"一泵启动": 1, "调度台数": 1}], [5000, {}, {"二泵启动": 1, "调度台数": 2}], [5000, {"生活压低": 0, "生活压高": 1}, {"队首泵号": 2, "调度台数": 1, "一泵启动": 0, "二泵启动": 1}]]], ["消防优先和生活支路切断", [[0, {"生活启动": 1, "消防请求": 1}, {"选择高压": 1, "三泵启动": 1, "消防供水阀": 1, "生活切断阀": 0}], [0, {"消防压低": 1}, {"生活切断阀": 1, "压力报警": 1}], [0, {"消防压低": 0, "低水位": 1}, {"生活切断阀": 1, "低位报警": 1}], [0, {"消防请求": 0}, {"选择高压": 0, "调度台数": 1, "生活切断阀": 0}]]], ["补水延时和液位报警", [[2990, {}, {"注水阀": 0}], [10, {}, {"注水阀": 1}], [2990, {"高水位": 1}, {"高位报警": 1, "注水阀": 1}], [10, {}, {"注水阀": 0}]]], ["检修与故障闭锁", [[0, {"检修手动": 1, "手动三泵": 1}, {"三泵启动": 1, "一泵启动": 0}], [0, {"三泵故障": 1}, {"三泵启动": 0, "泵组报警": 1}], [0, {"消防请求": 1}, {"二泵启动": 1, "三泵启动": 0}], [0, {"完全缺水": 1}, {"一泵启动": 0, "二泵启动": 0}]]]], "types": {"生活启动": "Bool", "生活停止": "Bool", "消防请求": "Bool", "高水位": "Bool", "低水位": "Bool", "完全缺水": "Bool", "生活压低": "Bool", "生活压高": "Bool", "消防压低": "Bool", "检修手动": "Bool", "手动一泵": "Bool", "手动二泵": "Bool", "手动三泵": "Bool", "一泵故障": "Bool", "二泵故障": "Bool", "三泵故障": "Bool", "一泵启动": "Bool", "二泵启动": "Bool", "三泵启动": "Bool", "注水阀": "Bool", "生活切断阀": "Bool", "消防供水阀": "Bool", "选择高压": "Bool", "高位报警": "Bool", "低位报警": "Bool", "压力报警": "Bool", "泵组报警": "Bool", "队首泵号": "Int", "调度台数": "Int", "启动沿": "Bool", "前值启动沿": "Bool", "生活投入": "Bool", "生活自动": "Bool", "进入生活": "Bool", "前值进入生活": "Bool", "延时开阀": "Bool", "延时开阀定时": "TON_TIME", "延时关阀": "Bool", "延时关阀定时": "TON_TIME", "增泵": "Bool", "增泵定时": "TON_TIME", "减泵": "Bool", "减泵定时": "TON_TIME", "单泵换班": "Bool", "单泵换班定时": "TON_TIME", "一泵自动": "Bool", "二泵自动": "Bool", "三泵自动": "Bool"}, "temps": {"延时开阀时长": "Time", "延时关阀时长": "Time", "增泵时长": "Time", "减泵时长": "Time", "单泵换班时长": "Time"}, "desc": ["生活与消防双恒压供水泵站", "湖蓝色双支路泵站", "#016784", "三台泵共用一座储水池。生活供水采用低压给定，随用水量增减按先开先停的顺序调泵。单泵连续运行3小时后换下一台。消防信号使消防支路开启，切换到高压给定并请求三泵投入。消防压力不足或水池降至低位时切断生活支路。", "生活压力持续偏低5秒增一台泵，持续偏高5秒减一台，至少保留一台。队首记录最早投入的泵号，增泵时在队尾追加，减泵和倒泵时队首向后移动。消防状态优先于检修手动，退出消防后按当前模式重新选泵。正常补水采取3秒开、关延时。", "按任务书第16页图1，注水、切断生活和接通消防分别对应YV1、YV2、YV3。变频器承担软启动和稳压调节，PLC输出运行命令与高低压选择，压力比较触点反馈调节结果。低水位与缺水分开检测，低位报警，缺水闭锁。教学模型用接点模拟变频器和水位信号。", "题面未给出压力值，采用变频器外部设定的两组压力目标。消防期间按题意关闭自动补水。故障泵禁止启动，报警提示操作员切换检修。调试时要分清调度台数和实际运行反馈，故障泵被闭锁时调度台数仍保留原值。"], "title": "生活与消防双恒压供水泵站", "di": ["生活启动", "生活停止", "消防请求", "高水位", "低水位", "完全缺水", "生活压低", "生活压高", "消防压低", "检修手动", "手动一泵", "手动二泵", "手动三泵", "一泵故障", "二泵故障", "三泵故障"], "do": ["一泵启动", "二泵启动", "三泵启动", "注水阀", "生活切断阀", "消防供水阀", "选择高压", "高位报警", "低位报警", "压力报警", "泵组报警"], "wo": ["队首泵号", "调度台数"], "wi": [], "diCount": 16, "doCount": 11, "tags": [["生活启动", "Bool", "%I0.0"], ["生活停止", "Bool", "%I0.1"], ["消防请求", "Bool", "%I0.2"], ["高水位", "Bool", "%I0.3"], ["低水位", "Bool", "%I0.4"], ["完全缺水", "Bool", "%I0.5"], ["生活压低", "Bool", "%I0.6"], ["生活压高", "Bool", "%I0.7"], ["消防压低", "Bool", "%I1.0"], ["检修手动", "Bool", "%I1.1"], ["手动一泵", "Bool", "%I1.2"], ["手动二泵", "Bool", "%I1.3"], ["手动三泵", "Bool", "%I1.4"], ["一泵故障", "Bool", "%I1.5"], ["二泵故障", "Bool", "%I8.0"], ["三泵故障", "Bool", "%I8.1"], ["一泵启动", "Bool", "%Q0.0"], ["二泵启动", "Bool", "%Q0.1"], ["三泵启动", "Bool", "%Q0.2"], ["注水阀", "Bool", "%Q0.3"], ["生活切断阀", "Bool", "%Q0.4"], ["消防供水阀", "Bool", "%Q0.5"], ["选择高压", "Bool", "%Q0.6"], ["高位报警", "Bool", "%Q0.7"], ["低位报警", "Bool", "%Q1.0"], ["压力报警", "Bool", "%Q1.1"], ["泵组报警", "Bool", "%Q8.0"], ["面板试验", "Bool", "%M20.0"], ["试验生活启动", "Bool", "%M20.1"], ["试验生活停止", "Bool", "%M20.2"], ["试验消防请求", "Bool", "%M20.3"], ["试验高水位", "Bool", "%M20.4"], ["试验低水位", "Bool", "%M20.5"], ["试验完全缺水", "Bool", "%M20.6"], ["试验生活压低", "Bool", "%M20.7"], ["试验生活压高", "Bool", "%M21.0"], ["试验消防压低", "Bool", "%M21.1"], ["试验检修手动", "Bool", "%M21.2"], ["试验手动一泵", "Bool", "%M21.3"], ["试验手动二泵", "Bool", "%M21.4"], ["试验手动三泵", "Bool", "%M21.5"], ["试验一泵故障", "Bool", "%M21.6"], ["试验二泵故障", "Bool", "%M21.7"], ["试验三泵故障", "Bool", "%M22.0"], ["信号生活启动", "Bool", "%M22.1"], ["信号生活停止", "Bool", "%M22.2"], ["信号消防请求", "Bool", "%M22.3"], ["信号高水位", "Bool", "%M22.4"], ["信号低水位", "Bool", "%M22.5"], ["信号完全缺水", "Bool", "%M22.6"], ["信号生活压低", "Bool", "%M22.7"], ["信号生活压高", "Bool", "%M23.0"], ["信号消防压低", "Bool", "%M23.1"], ["信号检修手动", "Bool", "%M23.2"], ["信号手动一泵", "Bool", "%M23.3"], ["信号手动二泵", "Bool", "%M23.4"], ["信号手动三泵", "Bool", "%M23.5"], ["信号一泵故障", "Bool", "%M23.6"], ["信号二泵故障", "Bool", "%M23.7"], ["信号三泵故障", "Bool", "%M24.0"], ["队首泵号", "Int", "%MW40"], ["调度台数", "Int", "%MW42"]]},el=id=>document.getElementById(id),accent=p.desc[2]
+function scene(m,accent) {
+  const flow='#108A96',idle='#B6C6CF',warn='#BE493D',fill=m['完全缺水']?0:m['低位报警']?23:m['高位报警']?118:74
+  const supply=m['一泵启动']||m['二泵启动']||m['三泵启动']
+  let s='<rect width="760" height="340" fill="white"/><g font-family="Microsoft YaHei,sans-serif" font-size="17" text-anchor="middle" fill="#27485A">'
+  const pipe=(d,on)=>'<path d="'+d+'" stroke-width="8" stroke="'+(on?flow:idle)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  const valve=(x,y,on)=>'<path transform="translate('+x+' '+y+')" d="M-16 -12 L16 12 V-12 L-16 12 Z" fill="'+(on?'#159576':'#798F9B')+'" stroke="white" stroke-width="2"/>'
+  s+='<rect x="14" y="10" width="732" height="48" rx="10" fill="#E8F3F7"/><text x="116" y="41" font-weight="700" fill="'+accent+'">'+(m['选择高压']?'消防 · 高压':m['检修手动']?'检修 · 手动':'生活 · 低压')+'</text><text x="320" y="41">队首泵号　'+(m['队首泵号']||1)+'</text><text x="535" y="41">调度台数　'+(m['调度台数']||0)+'</text>'
+  s+=pipe('M28 101H138V138',m['注水阀'])+valve(79,101,m['注水阀'])+'<text x="90" y="83">YV1 注水阀</text>'
+  s+=pipe('M205 213H270M270 105V263',supply)+pipe('M470 104V263',supply)
+  s+='<rect x="37" y="'+(274-fill)+'" width="166" height="'+fill+'" fill="#A4DCE9"/><path d="M35 136V275H205V136" fill="none" stroke="#587482" stroke-width="5"/><path d="M37 156H203M37 248H203" stroke="#57808F" stroke-width="2" stroke-dasharray="7 5"/><text x="119" y="211" font-weight="700">储水池</text>'
+  for(let i=0;i<3;i++){
+    const a='一二三'[i], y=105+i*79, on=m[a+'泵启动'],bad=m[a+'泵故障']
+    s+=pipe('M270 '+y+'H470',on)+'<circle cx="370" cy="'+y+'" r="26" stroke="'+(bad?warn:on?flow:'#7E98A4')+'" stroke-width="4" fill="white"/><path transform="translate(370 '+y+')" d="M-10 -16L17 0L-10 16Z" fill="'+(bad?warn:on?flow:idle)+'"/><text x="307" y="'+(y-16)+'">'+a+'泵</text>'
+  }
+  s+=pipe('M470 105H715',supply&&m['消防供水阀'])+valve(547,105,m['消防供水阀'])+pipe('M470 263H715',supply&&!m['生活切断阀'])+valve(547,263,!m['生活切断阀'])
+  s+='<text x="619" y="84">YV3 消防管网</text><text x="619" y="242">YV2 生活管网</text><text x="621" y="141">'+(m['消防供水阀']?'开启':'关闭')+'</text><text x="621" y="297">'+(m['生活切断阀']?'切断':'接通')+'</text>'
+  const alarms=['高位报警','低位报警','压力报警','泵组报警'].filter(n=>m[n])
+  s+='<text x="34" y="318" text-anchor="start" fill="'+(alarms.length?warn:'#5D7182')+'">'+(alarms.length?alarms.join('　'):'无报警')+'</text>'
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340">'+s+'</g></svg>'
+}
+
+let m={},start={},ts=0,index=0,playing=0;
+function scan(){
+m["启动沿"]=+!!(m["生活启动"]&&!m["前值启动沿"]);
+m["前值启动沿"]=+!!(m["生活启动"]);
+m["生活投入"]=+!!(m["启动沿"]&&!m["生活停止"]||m["生活投入"]&&!m["生活停止"]);
+m["生活自动"]=+!!(m["生活投入"]&&!m["检修手动"]&&!m["消防请求"]&&!m["完全缺水"]);
+m["进入生活"]=+!!(m["生活自动"]&&!m["前值进入生活"]);
+m["前值进入生活"]=+!!(m["生活自动"]);
+if(!m["高水位"]&&!m["消防请求"]){start["延时开阀"]??=ts}else{delete start["延时开阀"]};m["延时开阀"]=+(ts-(start["延时开阀"]??ts)>=3000);
+if(m["高水位"]){start["延时关阀"]??=ts}else{delete start["延时关阀"]};m["延时关阀"]=+(ts-(start["延时关阀"]??ts)>=3000);
+m["注水阀"]=+!!(m["延时开阀"]||m["注水阀"]&&!m["延时关阀"]&&!m["消防请求"]);
+m["选择高压"]=+!!(m["消防请求"]);
+m["消防供水阀"]=+!!(m["消防请求"]);
+m["生活切断阀"]=+!!(m["消防请求"]&&m["消防压低"]||m["消防请求"]&&m["低水位"]||m["消防请求"]&&m["完全缺水"]);
+m["高位报警"]=+!!(m["高水位"]);
+m["低位报警"]=+!!(m["低水位"]||m["完全缺水"]);
+m["泵组报警"]=+!!(m["一泵故障"]||m["二泵故障"]||m["三泵故障"]||m["完全缺水"]);
+if(m["队首泵号"]==0)m["队首泵号"]=1;
+if(!m["生活自动"])m["调度台数"]=0;
+if(m["进入生活"])m["调度台数"]=1;
+if(m["生活自动"]&&m["生活压低"]&&!m["生活压高"]&&m["调度台数"]<3&&!m["增泵"]){start["增泵"]??=ts}else{delete start["增泵"]};m["增泵"]=+(ts-(start["增泵"]??ts)>=5000);
+if(m["生活自动"]&&m["生活压高"]&&!m["生活压低"]&&m["调度台数"]>1&&!m["减泵"]){start["减泵"]??=ts}else{delete start["减泵"]};m["减泵"]=+(ts-(start["减泵"]??ts)>=5000);
+if(m["增泵"])m["调度台数"]=Math.trunc(m["调度台数"]+1);
+if(m["减泵"])m["调度台数"]=Math.trunc(m["调度台数"]-1);
+if(m["生活自动"]&&m["调度台数"]==1&&!m["单泵换班"]&&!m["泵组报警"]){start["单泵换班"]??=ts}else{delete start["单泵换班"]};m["单泵换班"]=+(ts-(start["单泵换班"]??ts)>=10800000);
+if(m["减泵"]||m["单泵换班"])m["队首泵号"]=Math.trunc(m["队首泵号"]+1);
+if(m["队首泵号"]>3)m["队首泵号"]=1;
+if(m["消防请求"])m["调度台数"]=3;
+m["压力报警"]=+!!(m["消防请求"]&&m["消防压低"]||m["生活自动"]&&m["生活压低"]&&m["调度台数"]==3||m["生活压高"]&&m["生活压低"]);
+m["一泵自动"]=+!!(m["调度台数"]==3||m["调度台数"]>=1&&m["队首泵号"]==1||m["调度台数"]==2&&m["队首泵号"]==3);
+m["二泵自动"]=+!!(m["调度台数"]==3||m["调度台数"]>=1&&m["队首泵号"]==2||m["调度台数"]==2&&m["队首泵号"]==1);
+m["三泵自动"]=+!!(m["调度台数"]==3||m["调度台数"]>=1&&m["队首泵号"]==3||m["调度台数"]==2&&m["队首泵号"]==2);
+m["一泵启动"]=+!!(m["一泵自动"]&&!m["一泵故障"]&&!m["完全缺水"]||m["检修手动"]&&m["手动一泵"]&&!m["消防请求"]&&!m["一泵故障"]&&!m["完全缺水"]&&!m["生活停止"]);
+m["二泵启动"]=+!!(m["二泵自动"]&&!m["二泵故障"]&&!m["完全缺水"]||m["检修手动"]&&m["手动二泵"]&&!m["消防请求"]&&!m["二泵故障"]&&!m["完全缺水"]&&!m["生活停止"]);
+m["三泵启动"]=+!!(m["三泵自动"]&&!m["三泵故障"]&&!m["完全缺水"]||m["检修手动"]&&m["手动三泵"]&&!m["消防请求"]&&!m["三泵故障"]&&!m["完全缺水"]&&!m["生活停止"]);
+}
+function paint(){
+ el('art').innerHTML=scene(m,accent)
+ el('readings').innerHTML=p.wo.map(n=>'<span>'+n+'<strong>'+m[n]+'</strong></span>').join('')
+ el('lamps').innerHTML=p.do.map(n=>'<span class="'+(m[n]?'lit':'')+'"><i></i>'+n+'</span>').join('')
+ for(let k of p.di)el('i'+k).className=m[k]?'active':''
+ for(let k of p.wi)if(document.activeElement!==el('i'+k))el('i'+k).value=m[k]
+ el('clock').textContent=(ts/1000).toFixed(2)+' s'
+}
+function stop(){clearInterval(playing);playing=0;el('run').textContent='连续运行'}
+function init(){stop();ts=index=0;start={};m=Object.fromEntries(Object.keys(p.types).map(k=>[k,0]));el('result').textContent='点击下一步，按工况推进。';el('next').textContent='下一步'}
+function reset(){init();scan();paint()}
+function advance(t){while(t>0){ts+=Math.min(t,10);t-=10;scan()}}
+function manual(){index=0;el('next').textContent='从头演示';el('result').textContent='手动操作中'}
+function step(t){stop();manual();advance(t);paint()}
+function next(draw=true){
+ const rows=p.cases[+el('cases').value][1]
+ if(index>=rows.length || !index)init()
+ const [t,input,expected]=rows[index++];Object.assign(m,input);scan();advance(t)
+ const pass=Object.keys(expected).every(k=>+m[k]===+expected[k])
+ el('result').textContent=index+' / '+rows.length+'　'+(pass?'符合预期':'需核对')+'　'+(Object.entries(input).map(([k,v])=>k+'='+v).join('，')||'推进 '+t+' ms')
+ el('next').textContent=index===rows.length?'重新演示':'下一步'
+ if(draw)paint();return pass
+}
+function verify(){
+ let prev=el('cases').value,n=0,fail=0
+ for(let i=0;i<p.cases.length;i++){el('cases').value=i;init();for(let j of p.cases[i][1]){n++;if(!next(false))fail++}}
+ el('cases').value=prev;reset()
+ el('result').textContent=p.cases.length+' 组工况，'+n+' 个检查点，'+(fail?fail+' 处差异':'全部通过')
+ return fail
+}
+el('cases').innerHTML=p.cases.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')
+el('cases').onchange=reset;el('next').onclick=()=>next();el('all').onclick=verify;el('reset').onclick=reset
+el('run').onclick=()=>{if(playing){stop();return}manual();el('run').textContent='暂停';playing=setInterval(()=>{advance(50);paint()},50)}
+for(let k of p.wi){let l=document.createElement('label');l.textContent=k;let b=document.createElement('input');b.type='number';b.id='i'+k;b.onchange=()=>{manual();m[k]=Math.max(-32768,Math.min(32767,Math.trunc(+b.value)));scan();paint()};l.append(b);el('inputs').append(l)}
+for(let k of p.di){let b=document.createElement('button');b.id='i'+k;b.textContent=k;b.onclick=()=>{manual();m[k]=+!m[k];scan();paint()};el('inputs').append(b)}
+reset()
+</script></body></html>

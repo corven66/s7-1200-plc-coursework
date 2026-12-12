@@ -1,0 +1,148 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>自动打铃控制器 · 离线控制台</title>
+<style>
+*{box-sizing:border-box}body{--a:#354E91;--ink:#192c38;--dim:#516372;--tint:color-mix(in srgb,var(--a) 8%,white);background:color-mix(in srgb,var(--a) 4%,#f8f9fa);color:var(--ink);font:15px/1.55 "Microsoft YaHei",sans-serif;margin:0}
+main{margin:auto;max-width:1250px;padding:24px 32px 30px}header,nav,.between,.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:17px}h1 b{font-size:15px;letter-spacing:0;vertical-align:5px;padding:6px 10px;background:var(--a);border-radius:5px;color:white;margin-right:14px}
+small,p,footer{color:var(--dim);font-size:14px}section{background:white;border:1px solid #dbe3e9;border-radius:12px;padding:19px 21px;min-width:0}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:16px;margin:17px 0}
+body.odd article{grid-template-columns:minmax(295px,1fr) minmax(0,2fr)}
+body.odd #panel{order:-1}body.band section{border-radius:3px;border-top:4px solid var(--a)}body.band h1 b{border-radius:0}
+#art svg{display:block;width:100%;margin:6px auto 8px}#readings,.grid,#lamps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#lamps{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:14px}
+#lamps span,#readings span{background:#f4f6f8;border-radius:6px;padding:8px 11px;font-size:14px;display:flex;align-items:center;gap:9px}
+#lamps i{height:10px;width:10px;background:#bac6cc;border-radius:50%;flex-shrink:0}#lamps .lit i{background:var(--a)}
+#lamps .lit{color:var(--a);background:var(--tint);font-weight:bold}
+#readings span{display:block;text-align:center;color:var(--dim)}#readings strong{display:block;color:var(--a);font:700 24px/1.2 Consolas}
+nav{margin-top:16px;border-top:1px solid #e4e8ea;padding-top:15px;gap:7px}
+button,input,select{border:1px solid #cbd5dc;border-radius:6px;color:var(--ink);background:white;font:inherit;padding:8px 12px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--a);background:var(--tint)}button.active,button.active:hover{background:var(--a);color:white;border-color:var(--a)}
+#clock{font:700 19px Consolas;color:var(--a)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.grid button{min-height:43px;padding:7px}.grid label{font-size:13px}.grid input{display:block;width:100%}
+select{width:100%;margin:12px 0}.ctrl{gap:7px}#result{min-height:24px;margin-top:11px;color:var(--a)}#panel h2:nth-of-type(2){margin-top:22px}#panel small{display:block;margin-top:8px}
+#tip{font-size:14px;line-height:1.7;margin-top:13px}footer{margin-top:13px}
+@media(max-width:870px){main{padding:16px}article,body.odd article{grid-template-columns:1fr}body.odd #panel{order:0}h1{font-size:22px}section{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}header small{display:none}button{font-size:14px}#lamps span{padding:6px}}
+</style>
+<body class="band"><main><header><h1><b>专题 17</b>自动打铃控制器</h1><small>S7-1200　/　离线教学演示</small></header>
+<article><section><div class=between><h2>作息时间表</h2><span id=clock>0.00 s</span></div><div id=art></div><div id=readings></div>
+<nav><button id=run class=active>连续运行</button><button onclick="step(10)">＋10 ms</button><button onclick="step(100)">＋0.1 s</button><button onclick="step(1000)">＋1 s</button><button id=reset>全部复位</button></nav>
+<p id=tip>按任务书第18页作息表设置23个铃点。八次上课打短铃，八次下课打长铃。起床、早操、两次预备铃、晚自习开始和结束、熄灯均用连续音。每次持续15秒，周六、周日保持静音，显示器仍显示小时、分钟和星期。</p></section>
+<section id=panel><h2>工况演示</h2><select id=cases></select><div class=ctrl><button id=next class=active>下一步</button><button id=all>完整复算</button></div><p id=result>点击下一步，按工况推进。</p>
+<h2>手动输入</h2><small>点击切换信号，瞬时按钮需再次点击松开。</small><div id=inputs class=grid></div></section></article>
+<section><div class=between><h2>输出状态</h2><small>着色表示通电</small></div><div id=lamps></div></section>
+<footer>按 10 ms 扫描周期演示，所有操作只改变本页状态。</footer></main>
+<script>
+const p={"n": 17, "nets": [["校时与星期范围", "只有时、分和星期全部有效时才校正，校时后从整分钟开始。", [["bit", "校时沿", "校时确认&!前值校时沿"], ["bit", "前值校时沿", "校时确认"], ["bit", "时分合法", "设定时>=0&设定时<24&设定分>=0&设定分<60"], ["bit", "校正", "校时沿&时分合法&设定星期>=1&设定星期<=7"], ["mov", "星期", "星期==0", 1], ["mov", "小时", "校正", "设定时"], ["mov", "分钟", "校正", "设定分"], ["mov", "星期", "校正", "设定星期"]]], ["交替计时与进位", "两个半分钟组成一分钟，24时进至次日，星期日后回到星期一。", [["ton", "前段结束", "!后半分钟&!校正", 30000, "前段毫秒"], ["bit", "后段投入", "前段结束&!校正|后半分钟&!校正"], ["ton", "整分到", "后段投入", 30000, ""], ["bit", "后半分钟", "后段投入&!整分到"], ["calc", "分钟", "整分到", "分钟", "+", 1], ["calc", "小时", "分钟>=60", "小时", "+", 1], ["mov", "分钟", "分钟>=60", 0], ["calc", "星期", "小时>=24", "星期", "+", 1], ["mov", "小时", "小时>=24", 0], ["mov", "星期", "星期>=8", 1]]], ["每日作息表", "短音用于上课，长音用于下课，预备和生活铃采用连续音。", [["calc", "整点", "", "小时", "*", 100], ["calc", "时刻", "", "整点", "+", "分钟"], ["bit", "短音", "时刻==800|时刻==900|时刻==1010|时刻==1110|时刻==1330|时刻==1430|时刻==1530|时刻==1630"], ["bit", "长音", "时刻==850|时刻==950|时刻==1100|时刻==1200|时刻==1420|时刻==1520|时刻==1620|时刻==1720"], ["bit", "连续音", "时刻==600|时刻==620|时刻==750|时刻==1320|时刻==1900|时刻==2100|时刻==2200"]]], ["十五秒铃声窗口", "短音响半秒停半秒，长音响两秒停一秒，周末或停铃时仍正常走时。", [["bit", "响铃许可", "星期<=5&!停铃&!后半分钟&前段毫秒<15000"], ["calc", "短音整轮", "", "前段毫秒", "/", 1000], ["calc", "短音轮时", "", "短音整轮", "*", 1000], ["calc", "短音相位", "", "前段毫秒", "-", "短音轮时"], ["calc", "长音整轮", "", "前段毫秒", "/", 3000], ["calc", "长音轮时", "", "长音整轮", "*", 3000], ["calc", "长音相位", "", "前段毫秒", "-", "长音轮时"], ["bit", "电铃", "响铃许可&短音&短音相位<500|响铃许可&长音&长音相位<2000|响铃许可&连续音"]]], ["小时数码显示", "按各位数值产生四根BCD输出线。", [["calc", "时十", "", "小时", "/", 10], ["calc", "时整十", "", "时十", "*", 10], ["calc", "时个", "", "小时", "-", "时整十"], ["bit", "时十权1", "时十==1|时十==3|时十==5|时十==7|时十==9"], ["bit", "时十权2", "时十==2|时十==3|时十==6|时十==7"], ["bit", "时十权4", "时十==4|时十==5|时十==6|时十==7"], ["bit", "时十权8", "时十==8|时十==9"], ["bit", "时个权1", "时个==1|时个==3|时个==5|时个==7|时个==9"], ["bit", "时个权2", "时个==2|时个==3|时个==6|时个==7"], ["bit", "时个权4", "时个==4|时个==5|时个==6|时个==7"], ["bit", "时个权8", "时个==8|时个==9"]]], ["分钟数码显示", "按各位数值产生四根BCD输出线。", [["calc", "分十", "", "分钟", "/", 10], ["calc", "分整十", "", "分十", "*", 10], ["calc", "分个", "", "分钟", "-", "分整十"], ["bit", "分十权1", "分十==1|分十==3|分十==5|分十==7|分十==9"], ["bit", "分十权2", "分十==2|分十==3|分十==6|分十==7"], ["bit", "分十权4", "分十==4|分十==5|分十==6|分十==7"], ["bit", "分十权8", "分十==8|分十==9"], ["bit", "分个权1", "分个==1|分个==3|分个==5|分个==7|分个==9"], ["bit", "分个权2", "分个==2|分个==3|分个==6|分个==7"], ["bit", "分个权4", "分个==4|分个==5|分个==6|分个==7"], ["bit", "分个权8", "分个==8|分个==9"]]], ["星期数码显示", "按各位数值产生四根BCD输出线。", [["bit", "星期权1", "星期==1|星期==3|星期==5|星期==7|星期==9"], ["bit", "星期权2", "星期==2|星期==3|星期==6|星期==7"], ["bit", "星期权4", "星期==4|星期==5|星期==6|星期==7"], ["bit", "星期权8", "星期==8|星期==9"]]]], "cases": [["第一节上课短音", [[0, {"校时确认": 1, "设定时": 8, "设定分": 0, "设定星期": 1}, {"电铃": 1, "时个权8": 1}], [500, {"校时确认": 0}, {"电铃": 0}], [500, {}, {"电铃": 1}], [14000, {}, {"电铃": 0}]]], ["第五节下课长音", [[1990, {"校时确认": 1, "设定时": 14, "设定分": 20, "设定星期": 5}, {"电铃": 1}], [20, {}, {"电铃": 0}], [1000, {}, {"电铃": 1}], [12000, {}, {"电铃": 0}]]], ["晚自习连续音与周六静音", [[14990, {"校时确认": 1, "设定时": 19, "设定分": 0, "设定星期": 3}, {"电铃": 1}], [20, {"校时确认": 0}, {"电铃": 0}], [0, {"校时确认": 1, "设定时": 19, "设定分": 0, "设定星期": 6}, {"电铃": 0, "星期": 6}]]], ["周末跨日与非法校时", [[60010, {"校时确认": 1, "设定时": 23, "设定分": 59, "设定星期": 7}, {"小时": 0, "分钟": 0, "星期": 1}], [10, {"校时确认": 0}, {}], [0, {"校时确认": 1, "设定时": 25, "设定分": 34, "设定星期": 5}, {"小时": 0, "分钟": 0, "星期": 1}]]], ["周五跨入周六", [[60010, {"校时确认": 1, "设定时": 23, "设定分": 59, "设定星期": 5}, {"星期": 6, "小时": 0, "分钟": 0}]]]], "types": {"校时确认": "Bool", "停铃": "Bool", "电铃": "Bool", "时十权1": "Bool", "时十权2": "Bool", "时十权4": "Bool", "时十权8": "Bool", "时个权1": "Bool", "时个权2": "Bool", "时个权4": "Bool", "时个权8": "Bool", "分十权1": "Bool", "分十权2": "Bool", "分十权4": "Bool", "分十权8": "Bool", "分个权1": "Bool", "分个权2": "Bool", "分个权4": "Bool", "分个权8": "Bool", "星期权1": "Bool", "星期权2": "Bool", "星期权4": "Bool", "星期权8": "Bool", "小时": "Int", "分钟": "Int", "星期": "Int", "设定时": "Int", "设定分": "Int", "设定星期": "Int", "校时沿": "Bool", "前值校时沿": "Bool", "时分合法": "Bool", "校正": "Bool", "前段结束": "Bool", "前段结束定时": "TON_TIME", "前段毫秒": "Int", "后段投入": "Bool", "整分到": "Bool", "整分到定时": "TON_TIME", "后半分钟": "Bool", "整点": "Int", "时刻": "Int", "短音": "Bool", "长音": "Bool", "连续音": "Bool", "响铃许可": "Bool", "短音整轮": "Int", "短音轮时": "Int", "短音相位": "Int", "长音整轮": "Int", "长音轮时": "Int", "长音相位": "Int", "时十": "Int", "时整十": "Int", "时个": "Int", "分十": "Int", "分整十": "Int", "分个": "Int"}, "temps": {"前段结束时长": "Time", "前段结束长值": "DInt", "整分到时长": "Time"}, "desc": ["自动打铃控制器", "靛蓝校园时刻表", "#354E91", "按任务书第18页作息表设置23个铃点。八次上课打短铃，八次下课打长铃。起床、早操、两次预备铃、晚自习开始和结束、熄灯均用连续音。每次持续15秒，周六、周日保持静音，显示器仍显示小时、分钟和星期。", "设星期一至日为1至7。先在面板填写三个校时值，再按校时确认，秒数从零开始。上课铃每秒响半秒，下课铃每三秒响两秒。把时、分合成四位十进制数与时刻表比较，只有工作日且本分钟尚未满15秒才允许铃声输出。", "数字量输出控制电铃中间继电器。数码显示器采用五位独立BCD输入模块，小时、分钟各占两位，星期占一位。每位四根数据线按权值1、2、4、8接入带24 V隔离接口的显示器。控制台另设停铃开关，停铃不改变走时和当前显示。", "软件时钟由两个30秒定时器交替推进，不读取实时时钟。整分钟换段存在扫描误差，重新上电后先校时。调试时可直接校到铃点，核对15秒内的通断；还应把时间调到周五23时59分，检查进位后星期是否变成六，再验证周末静音。"], "title": "自动打铃控制器", "di": ["校时确认", "停铃"], "do": ["电铃", "时十权1", "时十权2", "时十权4", "时十权8", "时个权1", "时个权2", "时个权4", "时个权8", "分十权1", "分十权2", "分十权4", "分十权8", "分个权1", "分个权2", "分个权4", "分个权8", "星期权1", "星期权2", "星期权4", "星期权8"], "wo": ["小时", "分钟", "星期"], "wi": ["设定时", "设定分", "设定星期"], "diCount": 2, "doCount": 21, "tags": [["校时确认", "Bool", "%I0.0"], ["停铃", "Bool", "%I0.1"], ["电铃", "Bool", "%Q0.0"], ["时十权1", "Bool", "%Q0.1"], ["时十权2", "Bool", "%Q0.2"], ["时十权4", "Bool", "%Q0.3"], ["时十权8", "Bool", "%Q0.4"], ["时个权1", "Bool", "%Q0.5"], ["时个权2", "Bool", "%Q0.6"], ["时个权4", "Bool", "%Q0.7"], ["时个权8", "Bool", "%Q1.0"], ["分十权1", "Bool", "%Q1.1"], ["分十权2", "Bool", "%Q8.0"], ["分十权4", "Bool", "%Q8.1"], ["分十权8", "Bool", "%Q8.2"], ["分个权1", "Bool", "%Q8.3"], ["分个权2", "Bool", "%Q8.4"], ["分个权4", "Bool", "%Q8.5"], ["分个权8", "Bool", "%Q8.6"], ["星期权1", "Bool", "%Q8.7"], ["星期权2", "Bool", "%Q9.0"], ["星期权4", "Bool", "%Q9.1"], ["星期权8", "Bool", "%Q9.2"], ["面板试验", "Bool", "%M20.0"], ["试验校时确认", "Bool", "%M20.1"], ["试验停铃", "Bool", "%M20.2"], ["信号校时确认", "Bool", "%M20.3"], ["信号停铃", "Bool", "%M20.4"], ["小时", "Int", "%MW40"], ["分钟", "Int", "%MW42"], ["星期", "Int", "%MW44"], ["设定时", "Int", "%MW46"], ["设定分", "Int", "%MW48"], ["设定星期", "Int", "%MW50"]]},el=id=>document.getElementById(id),accent=p.desc[2]
+function scene(m,accent) {
+  const h=m['小时']||0,mi=m['分钟']||0,w=m['星期']||1, bell=m['电铃']
+  const pad=v=>String(v).padStart(2,'0')
+  const now=pad(h)+':'+pad(mi)
+  let s='<rect width="760" height="340" fill="white"/><g font-family="Microsoft YaHei,sans-serif" fill="#283C69" font-size="16">'
+  s+='<rect x="14" y="12" width="732" height="66" rx="14" fill="'+accent+'"/><g fill="white"><text x="35" y="59" font-size="40" font-weight="700">'+now+'</text><text x="184" y="52" font-size="21">星期'+'一二三四五六日'[w-1]+'</text><text x="311" y="51">'+(w>5?'周末休息':m['停铃']?'暂停鸣铃':'工作日作息')+'</text>'
+  s+='<path d="M586 53H616L611 45V39A10 10 0 0 0 591 39V45Z" fill="'+(bell?'#FFC953':'#CED8FA')+'"/><circle cx="601" cy="57" r="4"/><text x="635" y="53" font-size="20">'+(bell?'正在响铃':'静音')+'</text></g>'
+  const items=['06:00起床','06:20早操','07:50预备','08:00一上','08:50一下','09:00二上','09:50二下','10:10三上','11:00三下','11:10四上','12:00四下','13:20预备','13:30五上','14:20五下','14:30六上','15:20六下','15:30七上','16:20七下','16:30八上','17:20八下','19:00自习开始','21:00自习结束','22:00熄灯']
+  items.forEach((v,i)=>{
+    const x=16+(i%5)*147,y=90+Math.floor(i/5)*44, time=v.slice(0,5),desc=v.slice(5)
+    const active=w<=5&&time===now
+    const c=desc.endsWith('上')?'#2B498E':desc.endsWith('下')?'#247566':'#715221',light=desc.endsWith('上')?'#ECF1FF':desc.endsWith('下')?'#E9F6EF':'#FFF6E0'
+    s+='<rect x="'+x+'" y="'+y+'" width="139" height="37" rx="6" fill="'+(active?c:light)+'"/><g fill="'+(active?'white':c)+'"><text x="'+(x+8)+'" y="'+(y+25)+'" font-weight="700">'+time+'</text><text text-anchor="end" x="'+(x+131)+'" y="'+(y+25)+'">'+desc+'</text></g>'
+  })
+  s+='<text x="18" y="329" fill="#2B498E">上课 · 短音</text><text x="162" y="329" fill="#247566">下课 · 长音</text><text x="309" y="329" fill="#715221">其余 · 连续音</text><text x="740" y="329" text-anchor="end">每次 15 秒</text>'
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340">'+s+'</g></svg>'
+}
+
+let m={},start={},ts=0,index=0,playing=0;
+function scan(){
+m["校时沿"]=+!!(m["校时确认"]&&!m["前值校时沿"]);
+m["前值校时沿"]=+!!(m["校时确认"]);
+m["时分合法"]=+!!(m["设定时"]>=0&&m["设定时"]<24&&m["设定分"]>=0&&m["设定分"]<60);
+m["校正"]=+!!(m["校时沿"]&&m["时分合法"]&&m["设定星期"]>=1&&m["设定星期"]<=7);
+if(m["星期"]==0)m["星期"]=1;
+if(m["校正"])m["小时"]=m["设定时"];
+if(m["校正"])m["分钟"]=m["设定分"];
+if(m["校正"])m["星期"]=m["设定星期"];
+if(!m["后半分钟"]&&!m["校正"]){start["前段结束"]??=ts}else{delete start["前段结束"]};m["前段结束"]=+(ts-(start["前段结束"]??ts)>=30000);m["前段毫秒"]=Math.min(30000,ts-(start["前段结束"]??ts));
+m["后段投入"]=+!!(m["前段结束"]&&!m["校正"]||m["后半分钟"]&&!m["校正"]);
+if(m["后段投入"]){start["整分到"]??=ts}else{delete start["整分到"]};m["整分到"]=+(ts-(start["整分到"]??ts)>=30000);
+m["后半分钟"]=+!!(m["后段投入"]&&!m["整分到"]);
+if(m["整分到"])m["分钟"]=Math.trunc(m["分钟"]+1);
+if(m["分钟"]>=60)m["小时"]=Math.trunc(m["小时"]+1);
+if(m["分钟"]>=60)m["分钟"]=0;
+if(m["小时"]>=24)m["星期"]=Math.trunc(m["星期"]+1);
+if(m["小时"]>=24)m["小时"]=0;
+if(m["星期"]>=8)m["星期"]=1;
+if(true)m["整点"]=Math.trunc(m["小时"]*100);
+if(true)m["时刻"]=Math.trunc(m["整点"]+m["分钟"]);
+m["短音"]=+!!(m["时刻"]==800||m["时刻"]==900||m["时刻"]==1010||m["时刻"]==1110||m["时刻"]==1330||m["时刻"]==1430||m["时刻"]==1530||m["时刻"]==1630);
+m["长音"]=+!!(m["时刻"]==850||m["时刻"]==950||m["时刻"]==1100||m["时刻"]==1200||m["时刻"]==1420||m["时刻"]==1520||m["时刻"]==1620||m["时刻"]==1720);
+m["连续音"]=+!!(m["时刻"]==600||m["时刻"]==620||m["时刻"]==750||m["时刻"]==1320||m["时刻"]==1900||m["时刻"]==2100||m["时刻"]==2200);
+m["响铃许可"]=+!!(m["星期"]<=5&&!m["停铃"]&&!m["后半分钟"]&&m["前段毫秒"]<15000);
+if(true)m["短音整轮"]=Math.trunc(m["前段毫秒"]/1000);
+if(true)m["短音轮时"]=Math.trunc(m["短音整轮"]*1000);
+if(true)m["短音相位"]=Math.trunc(m["前段毫秒"]-m["短音轮时"]);
+if(true)m["长音整轮"]=Math.trunc(m["前段毫秒"]/3000);
+if(true)m["长音轮时"]=Math.trunc(m["长音整轮"]*3000);
+if(true)m["长音相位"]=Math.trunc(m["前段毫秒"]-m["长音轮时"]);
+m["电铃"]=+!!(m["响铃许可"]&&m["短音"]&&m["短音相位"]<500||m["响铃许可"]&&m["长音"]&&m["长音相位"]<2000||m["响铃许可"]&&m["连续音"]);
+if(true)m["时十"]=Math.trunc(m["小时"]/10);
+if(true)m["时整十"]=Math.trunc(m["时十"]*10);
+if(true)m["时个"]=Math.trunc(m["小时"]-m["时整十"]);
+m["时十权1"]=+!!(m["时十"]==1||m["时十"]==3||m["时十"]==5||m["时十"]==7||m["时十"]==9);
+m["时十权2"]=+!!(m["时十"]==2||m["时十"]==3||m["时十"]==6||m["时十"]==7);
+m["时十权4"]=+!!(m["时十"]==4||m["时十"]==5||m["时十"]==6||m["时十"]==7);
+m["时十权8"]=+!!(m["时十"]==8||m["时十"]==9);
+m["时个权1"]=+!!(m["时个"]==1||m["时个"]==3||m["时个"]==5||m["时个"]==7||m["时个"]==9);
+m["时个权2"]=+!!(m["时个"]==2||m["时个"]==3||m["时个"]==6||m["时个"]==7);
+m["时个权4"]=+!!(m["时个"]==4||m["时个"]==5||m["时个"]==6||m["时个"]==7);
+m["时个权8"]=+!!(m["时个"]==8||m["时个"]==9);
+if(true)m["分十"]=Math.trunc(m["分钟"]/10);
+if(true)m["分整十"]=Math.trunc(m["分十"]*10);
+if(true)m["分个"]=Math.trunc(m["分钟"]-m["分整十"]);
+m["分十权1"]=+!!(m["分十"]==1||m["分十"]==3||m["分十"]==5||m["分十"]==7||m["分十"]==9);
+m["分十权2"]=+!!(m["分十"]==2||m["分十"]==3||m["分十"]==6||m["分十"]==7);
+m["分十权4"]=+!!(m["分十"]==4||m["分十"]==5||m["分十"]==6||m["分十"]==7);
+m["分十权8"]=+!!(m["分十"]==8||m["分十"]==9);
+m["分个权1"]=+!!(m["分个"]==1||m["分个"]==3||m["分个"]==5||m["分个"]==7||m["分个"]==9);
+m["分个权2"]=+!!(m["分个"]==2||m["分个"]==3||m["分个"]==6||m["分个"]==7);
+m["分个权4"]=+!!(m["分个"]==4||m["分个"]==5||m["分个"]==6||m["分个"]==7);
+m["分个权8"]=+!!(m["分个"]==8||m["分个"]==9);
+m["星期权1"]=+!!(m["星期"]==1||m["星期"]==3||m["星期"]==5||m["星期"]==7||m["星期"]==9);
+m["星期权2"]=+!!(m["星期"]==2||m["星期"]==3||m["星期"]==6||m["星期"]==7);
+m["星期权4"]=+!!(m["星期"]==4||m["星期"]==5||m["星期"]==6||m["星期"]==7);
+m["星期权8"]=+!!(m["星期"]==8||m["星期"]==9);
+}
+function paint(){
+ el('art').innerHTML=scene(m,accent)
+ el('readings').innerHTML=p.wo.map(n=>'<span>'+n+'<strong>'+m[n]+'</strong></span>').join('')
+ el('lamps').innerHTML=p.do.map(n=>'<span class="'+(m[n]?'lit':'')+'"><i></i>'+n+'</span>').join('')
+ for(let k of p.di)el('i'+k).className=m[k]?'active':''
+ for(let k of p.wi)if(document.activeElement!==el('i'+k))el('i'+k).value=m[k]
+ el('clock').textContent=(ts/1000).toFixed(2)+' s'
+}
+function stop(){clearInterval(playing);playing=0;el('run').textContent='连续运行'}
+function init(){stop();ts=index=0;start={};m=Object.fromEntries(Object.keys(p.types).map(k=>[k,0]));el('result').textContent='点击下一步，按工况推进。';el('next').textContent='下一步'}
+function reset(){init();scan();paint()}
+function advance(t){while(t>0){ts+=Math.min(t,10);t-=10;scan()}}
+function manual(){index=0;el('next').textContent='从头演示';el('result').textContent='手动操作中'}
+function step(t){stop();manual();advance(t);paint()}
+function next(draw=true){
+ const rows=p.cases[+el('cases').value][1]
+ if(index>=rows.length || !index)init()
+ const [t,input,expected]=rows[index++];Object.assign(m,input);scan();advance(t)
+ const pass=Object.keys(expected).every(k=>+m[k]===+expected[k])
+ el('result').textContent=index+' / '+rows.length+'　'+(pass?'符合预期':'需核对')+'　'+(Object.entries(input).map(([k,v])=>k+'='+v).join('，')||'推进 '+t+' ms')
+ el('next').textContent=index===rows.length?'重新演示':'下一步'
+ if(draw)paint();return pass
+}
+function verify(){
+ let prev=el('cases').value,n=0,fail=0
+ for(let i=0;i<p.cases.length;i++){el('cases').value=i;init();for(let j of p.cases[i][1]){n++;if(!next(false))fail++}}
+ el('cases').value=prev;reset()
+ el('result').textContent=p.cases.length+' 组工况，'+n+' 个检查点，'+(fail?fail+' 处差异':'全部通过')
+ return fail
+}
+el('cases').innerHTML=p.cases.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')
+el('cases').onchange=reset;el('next').onclick=()=>next();el('all').onclick=verify;el('reset').onclick=reset
+el('run').onclick=()=>{if(playing){stop();return}manual();el('run').textContent='暂停';playing=setInterval(()=>{advance(50);paint()},50)}
+for(let k of p.wi){let l=document.createElement('label');l.textContent=k;let b=document.createElement('input');b.type='number';b.id='i'+k;b.onchange=()=>{manual();m[k]=Math.max(-32768,Math.min(32767,Math.trunc(+b.value)));scan();paint()};l.append(b);el('inputs').append(l)}
+for(let k of p.di){let b=document.createElement('button');b.id='i'+k;b.textContent=k;b.onclick=()=>{manual();m[k]=+!m[k];scan();paint()};el('inputs').append(b)}
+reset()
+</script></body></html>

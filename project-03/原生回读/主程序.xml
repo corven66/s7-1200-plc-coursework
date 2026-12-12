@@ -1,0 +1,2339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <DocumentInfo>
+    <Created>2026-12-12T01:57:49.926692Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, G220, S200, S210</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.OB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>1.0</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="Initial_Call" Datatype="Bool" Accessibility="Public" Informative="true" />
+    <Member Name="Remanence" Datatype="Bool" Accessibility="Public" Informative="true" />
+  </Section>
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>主程序</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SecondaryType>ProgramCycle</SecondaryType>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="一层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="试验一层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="25">
+      <Symbol>
+        <Component Name="信号一层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="27">
+      <Symbol>
+        <Component Name="二层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="28">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="试验二层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="30">
+      <Symbol>
+        <Component Name="信号二层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="31">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="三层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="33">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="34">
+      <Symbol>
+        <Component Name="试验三层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="35">
+      <Symbol>
+        <Component Name="信号三层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="36">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="37">
+      <Symbol>
+        <Component Name="四层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="38">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="39">
+      <Symbol>
+        <Component Name="试验四层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="40">
+      <Symbol>
+        <Component Name="信号四层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="41">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="42">
+      <Symbol>
+        <Component Name="五层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="43">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="44">
+      <Symbol>
+        <Component Name="试验五层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="45">
+      <Symbol>
+        <Component Name="信号五层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="46">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="47">
+      <Symbol>
+        <Component Name="一层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="48">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="49">
+      <Symbol>
+        <Component Name="试验一层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="50">
+      <Symbol>
+        <Component Name="信号一层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="51">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="52">
+      <Symbol>
+        <Component Name="二层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="53">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="54">
+      <Symbol>
+        <Component Name="试验二层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="55">
+      <Symbol>
+        <Component Name="信号二层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="56">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="57">
+      <Symbol>
+        <Component Name="三层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="58">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="59">
+      <Symbol>
+        <Component Name="试验三层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="60">
+      <Symbol>
+        <Component Name="信号三层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="61">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="62">
+      <Symbol>
+        <Component Name="四层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="63">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="64">
+      <Symbol>
+        <Component Name="试验四层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="65">
+      <Symbol>
+        <Component Name="信号四层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="66">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="67">
+      <Symbol>
+        <Component Name="五层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="68">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="69">
+      <Symbol>
+        <Component Name="试验五层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="70">
+      <Symbol>
+        <Component Name="信号五层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="71">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="72">
+      <Symbol>
+        <Component Name="一层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="73">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="74">
+      <Symbol>
+        <Component Name="试验一层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="75">
+      <Symbol>
+        <Component Name="信号一层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="76">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="77">
+      <Symbol>
+        <Component Name="二层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="78">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="79">
+      <Symbol>
+        <Component Name="试验二层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="80">
+      <Symbol>
+        <Component Name="信号二层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="81">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="82">
+      <Symbol>
+        <Component Name="三层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="83">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="84">
+      <Symbol>
+        <Component Name="试验三层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="85">
+      <Symbol>
+        <Component Name="信号三层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="86">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="87">
+      <Symbol>
+        <Component Name="四层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="88">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="89">
+      <Symbol>
+        <Component Name="试验四层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="90">
+      <Symbol>
+        <Component Name="信号四层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="91">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="92">
+      <Symbol>
+        <Component Name="二层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="93">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="94">
+      <Symbol>
+        <Component Name="试验二层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="95">
+      <Symbol>
+        <Component Name="信号二层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="96">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="97">
+      <Symbol>
+        <Component Name="三层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="98">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="99">
+      <Symbol>
+        <Component Name="试验三层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="100">
+      <Symbol>
+        <Component Name="信号三层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="101">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="102">
+      <Symbol>
+        <Component Name="四层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="103">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="104">
+      <Symbol>
+        <Component Name="试验四层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="105">
+      <Symbol>
+        <Component Name="信号四层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="106">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="107">
+      <Symbol>
+        <Component Name="五层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="108">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="109">
+      <Symbol>
+        <Component Name="试验五层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="110">
+      <Symbol>
+        <Component Name="信号五层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="111">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="112">
+      <Symbol>
+        <Component Name="关门到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="113">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="114">
+      <Symbol>
+        <Component Name="试验关门到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="115">
+      <Symbol>
+        <Component Name="信号关门到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="116">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="117">
+      <Symbol>
+        <Component Name="开门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="118">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="119">
+      <Symbol>
+        <Component Name="试验开门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="120">
+      <Symbol>
+        <Component Name="信号开门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="121">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="122">
+      <Symbol>
+        <Component Name="关门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="123">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="124">
+      <Symbol>
+        <Component Name="试验关门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="125">
+      <Symbol>
+        <Component Name="信号关门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="126">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="127">
+      <Symbol>
+        <Component Name="上行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="128">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="129">
+      <Symbol>
+        <Component Name="试验上行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="130">
+      <Symbol>
+        <Component Name="信号上行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="131">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="132">
+      <Symbol>
+        <Component Name="下行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="133">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="134">
+      <Symbol>
+        <Component Name="试验下行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="135">
+      <Symbol>
+        <Component Name="信号下行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="136">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="137">
+      <Symbol>
+        <Component Name="故障复位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="138">
+      <Symbol>
+        <Component Name="面板试验" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="139">
+      <Symbol>
+        <Component Name="试验故障复位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="140">
+      <Symbol>
+        <Component Name="信号故障复位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="141">
+      <Symbol>
+        <Component Name="信号一层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="142">
+      <Symbol>
+        <Component Name="信号二层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="143">
+      <Symbol>
+        <Component Name="信号三层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="144">
+      <Symbol>
+        <Component Name="信号四层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="145">
+      <Symbol>
+        <Component Name="信号五层到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="146">
+      <Symbol>
+        <Component Name="信号一层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="147">
+      <Symbol>
+        <Component Name="信号二层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="148">
+      <Symbol>
+        <Component Name="信号三层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="149">
+      <Symbol>
+        <Component Name="信号四层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="150">
+      <Symbol>
+        <Component Name="信号五层内选" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="151">
+      <Symbol>
+        <Component Name="信号一层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="152">
+      <Symbol>
+        <Component Name="信号二层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="153">
+      <Symbol>
+        <Component Name="信号三层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="154">
+      <Symbol>
+        <Component Name="信号四层上呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="155">
+      <Symbol>
+        <Component Name="信号二层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="156">
+      <Symbol>
+        <Component Name="信号三层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="157">
+      <Symbol>
+        <Component Name="信号四层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="158">
+      <Symbol>
+        <Component Name="信号五层下呼" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="159">
+      <Symbol>
+        <Component Name="信号关门到位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="160">
+      <Symbol>
+        <Component Name="信号开门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="161">
+      <Symbol>
+        <Component Name="信号关门按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="162">
+      <Symbol>
+        <Component Name="信号上行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="163">
+      <Symbol>
+        <Component Name="信号下行优先" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="164">
+      <Symbol>
+        <Component Name="信号故障复位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="165">
+      <Symbol>
+        <Component Name="轿厢上升" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="166">
+      <Symbol>
+        <Component Name="轿厢下降" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="167">
+      <Symbol>
+        <Component Name="开门" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="168">
+      <Symbol>
+        <Component Name="关门" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="169">
+      <Symbol>
+        <Component Name="故障报警" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="170">
+      <Symbol>
+        <Component Name="楼层个位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="171">
+      <Symbol>
+        <Component Name="楼层二位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="172">
+      <Symbol>
+        <Component Name="楼层四位" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="173">
+      <Symbol>
+        <Component Name="上行指示" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="174">
+      <Symbol>
+        <Component Name="下行指示" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="175">
+      <Symbol>
+        <Component Name="当前楼层" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="176">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="177" />
+    <Part Name="Contact" UId="178" />
+    <Part Name="Contact" UId="179" />
+    <Part Name="O" UId="180">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="181" />
+    <Part Name="Contact" UId="182">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="183" />
+    <Part Name="Contact" UId="184" />
+    <Part Name="Contact" UId="185" />
+    <Part Name="O" UId="186">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="187" />
+    <Part Name="Contact" UId="188">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="189" />
+    <Part Name="Contact" UId="190" />
+    <Part Name="Contact" UId="191" />
+    <Part Name="O" UId="192">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="193" />
+    <Part Name="Contact" UId="194">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="195" />
+    <Part Name="Contact" UId="196" />
+    <Part Name="Contact" UId="197" />
+    <Part Name="O" UId="198">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="199" />
+    <Part Name="Contact" UId="200">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="201" />
+    <Part Name="Contact" UId="202" />
+    <Part Name="Contact" UId="203" />
+    <Part Name="O" UId="204">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="205" />
+    <Part Name="Contact" UId="206">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="207" />
+    <Part Name="Contact" UId="208" />
+    <Part Name="Contact" UId="209" />
+    <Part Name="O" UId="210">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="211" />
+    <Part Name="Contact" UId="212">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="213" />
+    <Part Name="Contact" UId="214" />
+    <Part Name="Contact" UId="215" />
+    <Part Name="O" UId="216">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="217" />
+    <Part Name="Contact" UId="218">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="219" />
+    <Part Name="Contact" UId="220" />
+    <Part Name="Contact" UId="221" />
+    <Part Name="O" UId="222">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="223" />
+    <Part Name="Contact" UId="224">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="225" />
+    <Part Name="Contact" UId="226" />
+    <Part Name="Contact" UId="227" />
+    <Part Name="O" UId="228">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="229" />
+    <Part Name="Contact" UId="230">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="231" />
+    <Part Name="Contact" UId="232" />
+    <Part Name="Contact" UId="233" />
+    <Part Name="O" UId="234">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="235" />
+    <Part Name="Contact" UId="236">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="237" />
+    <Part Name="Contact" UId="238" />
+    <Part Name="Contact" UId="239" />
+    <Part Name="O" UId="240">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="241" />
+    <Part Name="Contact" UId="242">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="243" />
+    <Part Name="Contact" UId="244" />
+    <Part Name="Contact" UId="245" />
+    <Part Name="O" UId="246">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="247" />
+    <Part Name="Contact" UId="248">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="249" />
+    <Part Name="Contact" UId="250" />
+    <Part Name="Contact" UId="251" />
+    <Part Name="O" UId="252">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="253" />
+    <Part Name="Contact" UId="254">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="255" />
+    <Part Name="Contact" UId="256" />
+    <Part Name="Contact" UId="257" />
+    <Part Name="O" UId="258">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="259" />
+    <Part Name="Contact" UId="260">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="261" />
+    <Part Name="Contact" UId="262" />
+    <Part Name="Contact" UId="263" />
+    <Part Name="O" UId="264">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="265" />
+    <Part Name="Contact" UId="266">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="267" />
+    <Part Name="Contact" UId="268" />
+    <Part Name="Contact" UId="269" />
+    <Part Name="O" UId="270">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="271" />
+    <Part Name="Contact" UId="272">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="273" />
+    <Part Name="Contact" UId="274" />
+    <Part Name="Contact" UId="275" />
+    <Part Name="O" UId="276">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="277" />
+    <Part Name="Contact" UId="278">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="279" />
+    <Part Name="Contact" UId="280" />
+    <Part Name="Contact" UId="281" />
+    <Part Name="O" UId="282">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="283" />
+    <Part Name="Contact" UId="284">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="285" />
+    <Part Name="Contact" UId="286" />
+    <Part Name="Contact" UId="287" />
+    <Part Name="O" UId="288">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="289" />
+    <Part Name="Contact" UId="290">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="291" />
+    <Part Name="Contact" UId="292" />
+    <Part Name="Contact" UId="293" />
+    <Part Name="O" UId="294">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="295" />
+    <Part Name="Contact" UId="296">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="297" />
+    <Part Name="Contact" UId="298" />
+    <Part Name="Contact" UId="299" />
+    <Part Name="O" UId="300">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="301" />
+    <Part Name="Contact" UId="302">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="303" />
+    <Part Name="Contact" UId="304" />
+    <Part Name="Contact" UId="305" />
+    <Part Name="O" UId="306">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="307" />
+    <Part Name="Contact" UId="308">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="309" />
+    <Part Name="Contact" UId="310" />
+    <Part Name="Contact" UId="311" />
+    <Part Name="O" UId="312">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="313" />
+    <Part Name="Contact" UId="314">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="315" />
+    <Part Name="Contact" UId="316" />
+    <Part Name="Contact" UId="317" />
+    <Part Name="O" UId="318">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="319" />
+    <Call UId="320">
+      <CallInfo Name="控制逻辑" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="321">
+          <Component Name="控制实例" />
+        </Instance>
+        <Parameter Name="一层到位" Section="Input" Type="Bool" />
+        <Parameter Name="二层到位" Section="Input" Type="Bool" />
+        <Parameter Name="三层到位" Section="Input" Type="Bool" />
+        <Parameter Name="四层到位" Section="Input" Type="Bool" />
+        <Parameter Name="五层到位" Section="Input" Type="Bool" />
+        <Parameter Name="一层内选" Section="Input" Type="Bool" />
+        <Parameter Name="二层内选" Section="Input" Type="Bool" />
+        <Parameter Name="三层内选" Section="Input" Type="Bool" />
+        <Parameter Name="四层内选" Section="Input" Type="Bool" />
+        <Parameter Name="五层内选" Section="Input" Type="Bool" />
+        <Parameter Name="一层上呼" Section="Input" Type="Bool" />
+        <Parameter Name="二层上呼" Section="Input" Type="Bool" />
+        <Parameter Name="三层上呼" Section="Input" Type="Bool" />
+        <Parameter Name="四层上呼" Section="Input" Type="Bool" />
+        <Parameter Name="二层下呼" Section="Input" Type="Bool" />
+        <Parameter Name="三层下呼" Section="Input" Type="Bool" />
+        <Parameter Name="四层下呼" Section="Input" Type="Bool" />
+        <Parameter Name="五层下呼" Section="Input" Type="Bool" />
+        <Parameter Name="关门到位" Section="Input" Type="Bool" />
+        <Parameter Name="开门按钮" Section="Input" Type="Bool" />
+        <Parameter Name="关门按钮" Section="Input" Type="Bool" />
+        <Parameter Name="上行优先" Section="Input" Type="Bool" />
+        <Parameter Name="下行优先" Section="Input" Type="Bool" />
+        <Parameter Name="故障复位" Section="Input" Type="Bool" />
+        <Parameter Name="轿厢上升" Section="Output" Type="Bool" />
+        <Parameter Name="轿厢下降" Section="Output" Type="Bool" />
+        <Parameter Name="开门" Section="Output" Type="Bool" />
+        <Parameter Name="关门" Section="Output" Type="Bool" />
+        <Parameter Name="故障报警" Section="Output" Type="Bool" />
+        <Parameter Name="楼层个位" Section="Output" Type="Bool" />
+        <Parameter Name="楼层二位" Section="Output" Type="Bool" />
+        <Parameter Name="楼层四位" Section="Output" Type="Bool" />
+        <Parameter Name="上行指示" Section="Output" Type="Bool" />
+        <Parameter Name="下行指示" Section="Output" Type="Bool" />
+        <Parameter Name="当前楼层" Section="Output" Type="Int" />
+      </CallInfo>
+    </Call>
+  </Parts>
+  <Wires>
+    <Wire UId="322">
+      <Powerrail />
+      <NameCon UId="176" Name="in" />
+      <NameCon UId="178" Name="in" />
+      <NameCon UId="182" Name="in" />
+      <NameCon UId="184" Name="in" />
+      <NameCon UId="188" Name="in" />
+      <NameCon UId="190" Name="in" />
+      <NameCon UId="194" Name="in" />
+      <NameCon UId="196" Name="in" />
+      <NameCon UId="200" Name="in" />
+      <NameCon UId="202" Name="in" />
+      <NameCon UId="206" Name="in" />
+      <NameCon UId="208" Name="in" />
+      <NameCon UId="212" Name="in" />
+      <NameCon UId="214" Name="in" />
+      <NameCon UId="218" Name="in" />
+      <NameCon UId="220" Name="in" />
+      <NameCon UId="224" Name="in" />
+      <NameCon UId="226" Name="in" />
+      <NameCon UId="230" Name="in" />
+      <NameCon UId="232" Name="in" />
+      <NameCon UId="236" Name="in" />
+      <NameCon UId="238" Name="in" />
+      <NameCon UId="242" Name="in" />
+      <NameCon UId="244" Name="in" />
+      <NameCon UId="248" Name="in" />
+      <NameCon UId="250" Name="in" />
+      <NameCon UId="254" Name="in" />
+      <NameCon UId="256" Name="in" />
+      <NameCon UId="260" Name="in" />
+      <NameCon UId="262" Name="in" />
+      <NameCon UId="266" Name="in" />
+      <NameCon UId="268" Name="in" />
+      <NameCon UId="272" Name="in" />
+      <NameCon UId="274" Name="in" />
+      <NameCon UId="278" Name="in" />
+      <NameCon UId="280" Name="in" />
+      <NameCon UId="284" Name="in" />
+      <NameCon UId="286" Name="in" />
+      <NameCon UId="290" Name="in" />
+      <NameCon UId="292" Name="in" />
+      <NameCon UId="296" Name="in" />
+      <NameCon UId="298" Name="in" />
+      <NameCon UId="302" Name="in" />
+      <NameCon UId="304" Name="in" />
+      <NameCon UId="308" Name="in" />
+      <NameCon UId="310" Name="in" />
+      <NameCon UId="314" Name="in" />
+      <NameCon UId="316" Name="in" />
+      <NameCon UId="320" Name="en" />
+    </Wire>
+    <Wire UId="323">
+      <NameCon UId="176" Name="out" />
+      <NameCon UId="177" Name="in" />
+    </Wire>
+    <Wire UId="324">
+      <NameCon UId="178" Name="out" />
+      <NameCon UId="179" Name="in" />
+    </Wire>
+    <Wire UId="325">
+      <NameCon UId="177" Name="out" />
+      <NameCon UId="180" Name="in1" />
+    </Wire>
+    <Wire UId="326">
+      <NameCon UId="179" Name="out" />
+      <NameCon UId="180" Name="in2" />
+    </Wire>
+    <Wire UId="327">
+      <NameCon UId="180" Name="out" />
+      <NameCon UId="181" Name="in" />
+    </Wire>
+    <Wire UId="328">
+      <NameCon UId="182" Name="out" />
+      <NameCon UId="183" Name="in" />
+    </Wire>
+    <Wire UId="329">
+      <NameCon UId="184" Name="out" />
+      <NameCon UId="185" Name="in" />
+    </Wire>
+    <Wire UId="330">
+      <NameCon UId="183" Name="out" />
+      <NameCon UId="186" Name="in1" />
+    </Wire>
+    <Wire UId="331">
+      <NameCon UId="185" Name="out" />
+      <NameCon UId="186" Name="in2" />
+    </Wire>
+    <Wire UId="332">
+      <NameCon UId="186" Name="out" />
+      <NameCon UId="187" Name="in" />
+    </Wire>
+    <Wire UId="333">
+      <NameCon UId="188" Name="out" />
+      <NameCon UId="189" Name="in" />
+    </Wire>
+    <Wire UId="334">
+      <NameCon UId="190" Name="out" />
+      <NameCon UId="191" Name="in" />
+    </Wire>
+    <Wire UId="335">
+      <NameCon UId="189" Name="out" />
+      <NameCon UId="192" Name="in1" />
+    </Wire>
+    <Wire UId="336">
+      <NameCon UId="191" Name="out" />
+      <NameCon UId="192" Name="in2" />
+    </Wire>
+    <Wire UId="337">
+      <NameCon UId="192" Name="out" />
+      <NameCon UId="193" Name="in" />
+    </Wire>
+    <Wire UId="338">
+      <NameCon UId="194" Name="out" />
+      <NameCon UId="195" Name="in" />
+    </Wire>
+    <Wire UId="339">
+      <NameCon UId="196" Name="out" />
+      <NameCon UId="197" Name="in" />
+    </Wire>
+    <Wire UId="340">
+      <NameCon UId="195" Name="out" />
+      <NameCon UId="198" Name="in1" />
+    </Wire>
+    <Wire UId="341">
+      <NameCon UId="197" Name="out" />
+      <NameCon UId="198" Name="in2" />
+    </Wire>
+    <Wire UId="342">
+      <NameCon UId="198" Name="out" />
+      <NameCon UId="199" Name="in" />
+    </Wire>
+    <Wire UId="343">
+      <NameCon UId="200" Name="out" />
+      <NameCon UId="201" Name="in" />
+    </Wire>
+    <Wire UId="344">
+      <NameCon UId="202" Name="out" />
+      <NameCon UId="203" Name="in" />
+    </Wire>
+    <Wire UId="345">
+      <NameCon UId="201" Name="out" />
+      <NameCon UId="204" Name="in1" />
+    </Wire>
+    <Wire UId="346">
+      <NameCon UId="203" Name="out" />
+      <NameCon UId="204" Name="in2" />
+    </Wire>
+    <Wire UId="347">
+      <NameCon UId="204" Name="out" />
+      <NameCon UId="205" Name="in" />
+    </Wire>
+    <Wire UId="348">
+      <NameCon UId="206" Name="out" />
+      <NameCon UId="207" Name="in" />
+    </Wire>
+    <Wire UId="349">
+      <NameCon UId="208" Name="out" />
+      <NameCon UId="209" Name="in" />
+    </Wire>
+    <Wire UId="350">
+      <NameCon UId="207" Name="out" />
+      <NameCon UId="210" Name="in1" />
+    </Wire>
+    <Wire UId="351">
+      <NameCon UId="209" Name="out" />
+      <NameCon UId="210" Name="in2" />
+    </Wire>
+    <Wire UId="352">
+      <NameCon UId="210" Name="out" />
+      <NameCon UId="211" Name="in" />
+    </Wire>
+    <Wire UId="353">
+      <NameCon UId="212" Name="out" />
+      <NameCon UId="213" Name="in" />
+    </Wire>
+    <Wire UId="354">
+      <NameCon UId="214" Name="out" />
+      <NameCon UId="215" Name="in" />
+    </Wire>
+    <Wire UId="355">
+      <NameCon UId="213" Name="out" />
+      <NameCon UId="216" Name="in1" />
+    </Wire>
+    <Wire UId="356">
+      <NameCon UId="215" Name="out" />
+      <NameCon UId="216" Name="in2" />
+    </Wire>
+    <Wire UId="357">
+      <NameCon UId="216" Name="out" />
+      <NameCon UId="217" Name="in" />
+    </Wire>
+    <Wire UId="358">
+      <NameCon UId="218" Name="out" />
+      <NameCon UId="219" Name="in" />
+    </Wire>
+    <Wire UId="359">
+      <NameCon UId="220" Name="out" />
+      <NameCon UId="221" Name="in" />
+    </Wire>
+    <Wire UId="360">
+      <NameCon UId="219" Name="out" />
+      <NameCon UId="222" Name="in1" />
+    </Wire>
+    <Wire UId="361">
+      <NameCon UId="221" Name="out" />
+      <NameCon UId="222" Name="in2" />
+    </Wire>
+    <Wire UId="362">
+      <NameCon UId="222" Name="out" />
+      <NameCon UId="223" Name="in" />
+    </Wire>
+    <Wire UId="363">
+      <NameCon UId="224" Name="out" />
+      <NameCon UId="225" Name="in" />
+    </Wire>
+    <Wire UId="364">
+      <NameCon UId="226" Name="out" />
+      <NameCon UId="227" Name="in" />
+    </Wire>
+    <Wire UId="365">
+      <NameCon UId="225" Name="out" />
+      <NameCon UId="228" Name="in1" />
+    </Wire>
+    <Wire UId="366">
+      <NameCon UId="227" Name="out" />
+      <NameCon UId="228" Name="in2" />
+    </Wire>
+    <Wire UId="367">
+      <NameCon UId="228" Name="out" />
+      <NameCon UId="229" Name="in" />
+    </Wire>
+    <Wire UId="368">
+      <NameCon UId="230" Name="out" />
+      <NameCon UId="231" Name="in" />
+    </Wire>
+    <Wire UId="369">
+      <NameCon UId="232" Name="out" />
+      <NameCon UId="233" Name="in" />
+    </Wire>
+    <Wire UId="370">
+      <NameCon UId="231" Name="out" />
+      <NameCon UId="234" Name="in1" />
+    </Wire>
+    <Wire UId="371">
+      <NameCon UId="233" Name="out" />
+      <NameCon UId="234" Name="in2" />
+    </Wire>
+    <Wire UId="372">
+      <NameCon UId="234" Name="out" />
+      <NameCon UId="235" Name="in" />
+    </Wire>
+    <Wire UId="373">
+      <NameCon UId="236" Name="out" />
+      <NameCon UId="237" Name="in" />
+    </Wire>
+    <Wire UId="374">
+      <NameCon UId="238" Name="out" />
+      <NameCon UId="239" Name="in" />
+    </Wire>
+    <Wire UId="375">
+      <NameCon UId="237" Name="out" />
+      <NameCon UId="240" Name="in1" />
+    </Wire>
+    <Wire UId="376">
+      <NameCon UId="239" Name="out" />
+      <NameCon UId="240" Name="in2" />
+    </Wire>
+    <Wire UId="377">
+      <NameCon UId="240" Name="out" />
+      <NameCon UId="241" Name="in" />
+    </Wire>
+    <Wire UId="378">
+      <NameCon UId="242" Name="out" />
+      <NameCon UId="243" Name="in" />
+    </Wire>
+    <Wire UId="379">
+      <NameCon UId="244" Name="out" />
+      <NameCon UId="245" Name="in" />
+    </Wire>
+    <Wire UId="380">
+      <NameCon UId="243" Name="out" />
+      <NameCon UId="246" Name="in1" />
+    </Wire>
+    <Wire UId="381">
+      <NameCon UId="245" Name="out" />
+      <NameCon UId="246" Name="in2" />
+    </Wire>
+    <Wire UId="382">
+      <NameCon UId="246" Name="out" />
+      <NameCon UId="247" Name="in" />
+    </Wire>
+    <Wire UId="383">
+      <NameCon UId="248" Name="out" />
+      <NameCon UId="249" Name="in" />
+    </Wire>
+    <Wire UId="384">
+      <NameCon UId="250" Name="out" />
+      <NameCon UId="251" Name="in" />
+    </Wire>
+    <Wire UId="385">
+      <NameCon UId="249" Name="out" />
+      <NameCon UId="252" Name="in1" />
+    </Wire>
+    <Wire UId="386">
+      <NameCon UId="251" Name="out" />
+      <NameCon UId="252" Name="in2" />
+    </Wire>
+    <Wire UId="387">
+      <NameCon UId="252" Name="out" />
+      <NameCon UId="253" Name="in" />
+    </Wire>
+    <Wire UId="388">
+      <NameCon UId="254" Name="out" />
+      <NameCon UId="255" Name="in" />
+    </Wire>
+    <Wire UId="389">
+      <NameCon UId="256" Name="out" />
+      <NameCon UId="257" Name="in" />
+    </Wire>
+    <Wire UId="390">
+      <NameCon UId="255" Name="out" />
+      <NameCon UId="258" Name="in1" />
+    </Wire>
+    <Wire UId="391">
+      <NameCon UId="257" Name="out" />
+      <NameCon UId="258" Name="in2" />
+    </Wire>
+    <Wire UId="392">
+      <NameCon UId="258" Name="out" />
+      <NameCon UId="259" Name="in" />
+    </Wire>
+    <Wire UId="393">
+      <NameCon UId="260" Name="out" />
+      <NameCon UId="261" Name="in" />
+    </Wire>
+    <Wire UId="394">
+      <NameCon UId="262" Name="out" />
+      <NameCon UId="263" Name="in" />
+    </Wire>
+    <Wire UId="395">
+      <NameCon UId="261" Name="out" />
+      <NameCon UId="264" Name="in1" />
+    </Wire>
+    <Wire UId="396">
+      <NameCon UId="263" Name="out" />
+      <NameCon UId="264" Name="in2" />
+    </Wire>
+    <Wire UId="397">
+      <NameCon UId="264" Name="out" />
+      <NameCon UId="265" Name="in" />
+    </Wire>
+    <Wire UId="398">
+      <NameCon UId="266" Name="out" />
+      <NameCon UId="267" Name="in" />
+    </Wire>
+    <Wire UId="399">
+      <NameCon UId="268" Name="out" />
+      <NameCon UId="269" Name="in" />
+    </Wire>
+    <Wire UId="400">
+      <NameCon UId="267" Name="out" />
+      <NameCon UId="270" Name="in1" />
+    </Wire>
+    <Wire UId="401">
+      <NameCon UId="269" Name="out" />
+      <NameCon UId="270" Name="in2" />
+    </Wire>
+    <Wire UId="402">
+      <NameCon UId="270" Name="out" />
+      <NameCon UId="271" Name="in" />
+    </Wire>
+    <Wire UId="403">
+      <NameCon UId="272" Name="out" />
+      <NameCon UId="273" Name="in" />
+    </Wire>
+    <Wire UId="404">
+      <NameCon UId="274" Name="out" />
+      <NameCon UId="275" Name="in" />
+    </Wire>
+    <Wire UId="405">
+      <NameCon UId="273" Name="out" />
+      <NameCon UId="276" Name="in1" />
+    </Wire>
+    <Wire UId="406">
+      <NameCon UId="275" Name="out" />
+      <NameCon UId="276" Name="in2" />
+    </Wire>
+    <Wire UId="407">
+      <NameCon UId="276" Name="out" />
+      <NameCon UId="277" Name="in" />
+    </Wire>
+    <Wire UId="408">
+      <NameCon UId="278" Name="out" />
+      <NameCon UId="279" Name="in" />
+    </Wire>
+    <Wire UId="409">
+      <NameCon UId="280" Name="out" />
+      <NameCon UId="281" Name="in" />
+    </Wire>
+    <Wire UId="410">
+      <NameCon UId="279" Name="out" />
+      <NameCon UId="282" Name="in1" />
+    </Wire>
+    <Wire UId="411">
+      <NameCon UId="281" Name="out" />
+      <NameCon UId="282" Name="in2" />
+    </Wire>
+    <Wire UId="412">
+      <NameCon UId="282" Name="out" />
+      <NameCon UId="283" Name="in" />
+    </Wire>
+    <Wire UId="413">
+      <NameCon UId="284" Name="out" />
+      <NameCon UId="285" Name="in" />
+    </Wire>
+    <Wire UId="414">
+      <NameCon UId="286" Name="out" />
+      <NameCon UId="287" Name="in" />
+    </Wire>
+    <Wire UId="415">
+      <NameCon UId="285" Name="out" />
+      <NameCon UId="288" Name="in1" />
+    </Wire>
+    <Wire UId="416">
+      <NameCon UId="287" Name="out" />
+      <NameCon UId="288" Name="in2" />
+    </Wire>
+    <Wire UId="417">
+      <NameCon UId="288" Name="out" />
+      <NameCon UId="289" Name="in" />
+    </Wire>
+    <Wire UId="418">
+      <NameCon UId="290" Name="out" />
+      <NameCon UId="291" Name="in" />
+    </Wire>
+    <Wire UId="419">
+      <NameCon UId="292" Name="out" />
+      <NameCon UId="293" Name="in" />
+    </Wire>
+    <Wire UId="420">
+      <NameCon UId="291" Name="out" />
+      <NameCon UId="294" Name="in1" />
+    </Wire>
+    <Wire UId="421">
+      <NameCon UId="293" Name="out" />
+      <NameCon UId="294" Name="in2" />
+    </Wire>
+    <Wire UId="422">
+      <NameCon UId="294" Name="out" />
+      <NameCon UId="295" Name="in" />
+    </Wire>
+    <Wire UId="423">
+      <NameCon UId="296" Name="out" />
+      <NameCon UId="297" Name="in" />
+    </Wire>
+    <Wire UId="424">
+      <NameCon UId="298" Name="out" />
+      <NameCon UId="299" Name="in" />
+    </Wire>
+    <Wire UId="425">
+      <NameCon UId="297" Name="out" />
+      <NameCon UId="300" Name="in1" />
+    </Wire>
+    <Wire UId="426">
+      <NameCon UId="299" Name="out" />
+      <NameCon UId="300" Name="in2" />
+    </Wire>
+    <Wire UId="427">
+      <NameCon UId="300" Name="out" />
+      <NameCon UId="301" Name="in" />
+    </Wire>
+    <Wire UId="428">
+      <NameCon UId="302" Name="out" />
+      <NameCon UId="303" Name="in" />
+    </Wire>
+    <Wire UId="429">
+      <NameCon UId="304" Name="out" />
+      <NameCon UId="305" Name="in" />
+    </Wire>
+    <Wire UId="430">
+      <NameCon UId="303" Name="out" />
+      <NameCon UId="306" Name="in1" />
+    </Wire>
+    <Wire UId="431">
+      <NameCon UId="305" Name="out" />
+      <NameCon UId="306" Name="in2" />
+    </Wire>
+    <Wire UId="432">
+      <NameCon UId="306" Name="out" />
+      <NameCon UId="307" Name="in" />
+    </Wire>
+    <Wire UId="433">
+      <NameCon UId="308" Name="out" />
+      <NameCon UId="309" Name="in" />
+    </Wire>
+    <Wire UId="434">
+      <NameCon UId="310" Name="out" />
+      <NameCon UId="311" Name="in" />
+    </Wire>
+    <Wire UId="435">
+      <NameCon UId="309" Name="out" />
+      <NameCon UId="312" Name="in1" />
+    </Wire>
+    <Wire UId="436">
+      <NameCon UId="311" Name="out" />
+      <NameCon UId="312" Name="in2" />
+    </Wire>
+    <Wire UId="437">
+      <NameCon UId="312" Name="out" />
+      <NameCon UId="313" Name="in" />
+    </Wire>
+    <Wire UId="438">
+      <NameCon UId="314" Name="out" />
+      <NameCon UId="315" Name="in" />
+    </Wire>
+    <Wire UId="439">
+      <NameCon UId="316" Name="out" />
+      <NameCon UId="317" Name="in" />
+    </Wire>
+    <Wire UId="440">
+      <NameCon UId="315" Name="out" />
+      <NameCon UId="318" Name="in1" />
+    </Wire>
+    <Wire UId="441">
+      <NameCon UId="317" Name="out" />
+      <NameCon UId="318" Name="in2" />
+    </Wire>
+    <Wire UId="442">
+      <NameCon UId="318" Name="out" />
+      <NameCon UId="319" Name="in" />
+    </Wire>
+    <Wire UId="443">
+      <IdentCon UId="21" />
+      <NameCon UId="176" Name="operand" />
+    </Wire>
+    <Wire UId="444">
+      <IdentCon UId="22" />
+      <NameCon UId="177" Name="operand" />
+    </Wire>
+    <Wire UId="445">
+      <IdentCon UId="23" />
+      <NameCon UId="178" Name="operand" />
+    </Wire>
+    <Wire UId="446">
+      <IdentCon UId="24" />
+      <NameCon UId="179" Name="operand" />
+    </Wire>
+    <Wire UId="447">
+      <IdentCon UId="25" />
+      <NameCon UId="181" Name="operand" />
+    </Wire>
+    <Wire UId="448">
+      <IdentCon UId="26" />
+      <NameCon UId="182" Name="operand" />
+    </Wire>
+    <Wire UId="449">
+      <IdentCon UId="27" />
+      <NameCon UId="183" Name="operand" />
+    </Wire>
+    <Wire UId="450">
+      <IdentCon UId="28" />
+      <NameCon UId="184" Name="operand" />
+    </Wire>
+    <Wire UId="451">
+      <IdentCon UId="29" />
+      <NameCon UId="185" Name="operand" />
+    </Wire>
+    <Wire UId="452">
+      <IdentCon UId="30" />
+      <NameCon UId="187" Name="operand" />
+    </Wire>
+    <Wire UId="453">
+      <IdentCon UId="31" />
+      <NameCon UId="188" Name="operand" />
+    </Wire>
+    <Wire UId="454">
+      <IdentCon UId="32" />
+      <NameCon UId="189" Name="operand" />
+    </Wire>
+    <Wire UId="455">
+      <IdentCon UId="33" />
+      <NameCon UId="190" Name="operand" />
+    </Wire>
+    <Wire UId="456">
+      <IdentCon UId="34" />
+      <NameCon UId="191" Name="operand" />
+    </Wire>
+    <Wire UId="457">
+      <IdentCon UId="35" />
+      <NameCon UId="193" Name="operand" />
+    </Wire>
+    <Wire UId="458">
+      <IdentCon UId="36" />
+      <NameCon UId="194" Name="operand" />
+    </Wire>
+    <Wire UId="459">
+      <IdentCon UId="37" />
+      <NameCon UId="195" Name="operand" />
+    </Wire>
+    <Wire UId="460">
+      <IdentCon UId="38" />
+      <NameCon UId="196" Name="operand" />
+    </Wire>
+    <Wire UId="461">
+      <IdentCon UId="39" />
+      <NameCon UId="197" Name="operand" />
+    </Wire>
+    <Wire UId="462">
+      <IdentCon UId="40" />
+      <NameCon UId="199" Name="operand" />
+    </Wire>
+    <Wire UId="463">
+      <IdentCon UId="41" />
+      <NameCon UId="200" Name="operand" />
+    </Wire>
+    <Wire UId="464">
+      <IdentCon UId="42" />
+      <NameCon UId="201" Name="operand" />
+    </Wire>
+    <Wire UId="465">
+      <IdentCon UId="43" />
+      <NameCon UId="202" Name="operand" />
+    </Wire>
+    <Wire UId="466">
+      <IdentCon UId="44" />
+      <NameCon UId="203" Name="operand" />
+    </Wire>
+    <Wire UId="467">
+      <IdentCon UId="45" />
+      <NameCon UId="205" Name="operand" />
+    </Wire>
+    <Wire UId="468">
+      <IdentCon UId="46" />
+      <NameCon UId="206" Name="operand" />
+    </Wire>
+    <Wire UId="469">
+      <IdentCon UId="47" />
+      <NameCon UId="207" Name="operand" />
+    </Wire>
+    <Wire UId="470">
+      <IdentCon UId="48" />
+      <NameCon UId="208" Name="operand" />
+    </Wire>
+    <Wire UId="471">
+      <IdentCon UId="49" />
+      <NameCon UId="209" Name="operand" />
+    </Wire>
+    <Wire UId="472">
+      <IdentCon UId="50" />
+      <NameCon UId="211" Name="operand" />
+    </Wire>
+    <Wire UId="473">
+      <IdentCon UId="51" />
+      <NameCon UId="212" Name="operand" />
+    </Wire>
+    <Wire UId="474">
+      <IdentCon UId="52" />
+      <NameCon UId="213" Name="operand" />
+    </Wire>
+    <Wire UId="475">
+      <IdentCon UId="53" />
+      <NameCon UId="214" Name="operand" />
+    </Wire>
+    <Wire UId="476">
+      <IdentCon UId="54" />
+      <NameCon UId="215" Name="operand" />
+    </Wire>
+    <Wire UId="477">
+      <IdentCon UId="55" />
+      <NameCon UId="217" Name="operand" />
+    </Wire>
+    <Wire UId="478">
+      <IdentCon UId="56" />
+      <NameCon UId="218" Name="operand" />
+    </Wire>
+    <Wire UId="479">
+      <IdentCon UId="57" />
+      <NameCon UId="219" Name="operand" />
+    </Wire>
+    <Wire UId="480">
+      <IdentCon UId="58" />
+      <NameCon UId="220" Name="operand" />
+    </Wire>
+    <Wire UId="481">
+      <IdentCon UId="59" />
+      <NameCon UId="221" Name="operand" />
+    </Wire>
+    <Wire UId="482">
+      <IdentCon UId="60" />
+      <NameCon UId="223" Name="operand" />
+    </Wire>
+    <Wire UId="483">
+      <IdentCon UId="61" />
+      <NameCon UId="224" Name="operand" />
+    </Wire>
+    <Wire UId="484">
+      <IdentCon UId="62" />
+      <NameCon UId="225" Name="operand" />
+    </Wire>
+    <Wire UId="485">
+      <IdentCon UId="63" />
+      <NameCon UId="226" Name="operand" />
+    </Wire>
+    <Wire UId="486">
+      <IdentCon UId="64" />
+      <NameCon UId="227" Name="operand" />
+    </Wire>
+    <Wire UId="487">
+      <IdentCon UId="65" />
+      <NameCon UId="229" Name="operand" />
+    </Wire>
+    <Wire UId="488">
+      <IdentCon UId="66" />
+      <NameCon UId="230" Name="operand" />
+    </Wire>
+    <Wire UId="489">
+      <IdentCon UId="67" />
+      <NameCon UId="231" Name="operand" />
+    </Wire>
+    <Wire UId="490">
+      <IdentCon UId="68" />
+      <NameCon UId="232" Name="operand" />
+    </Wire>
+    <Wire UId="491">
+      <IdentCon UId="69" />
+      <NameCon UId="233" Name="operand" />
+    </Wire>
+    <Wire UId="492">
+      <IdentCon UId="70" />
+      <NameCon UId="235" Name="operand" />
+    </Wire>
+    <Wire UId="493">
+      <IdentCon UId="71" />
+      <NameCon UId="236" Name="operand" />
+    </Wire>
+    <Wire UId="494">
+      <IdentCon UId="72" />
+      <NameCon UId="237" Name="operand" />
+    </Wire>
+    <Wire UId="495">
+      <IdentCon UId="73" />
+      <NameCon UId="238" Name="operand" />
+    </Wire>
+    <Wire UId="496">
+      <IdentCon UId="74" />
+      <NameCon UId="239" Name="operand" />
+    </Wire>
+    <Wire UId="497">
+      <IdentCon UId="75" />
+      <NameCon UId="241" Name="operand" />
+    </Wire>
+    <Wire UId="498">
+      <IdentCon UId="76" />
+      <NameCon UId="242" Name="operand" />
+    </Wire>
+    <Wire UId="499">
+      <IdentCon UId="77" />
+      <NameCon UId="243" Name="operand" />
+    </Wire>
+    <Wire UId="500">
+      <IdentCon UId="78" />
+      <NameCon UId="244" Name="operand" />
+    </Wire>
+    <Wire UId="501">
+      <IdentCon UId="79" />
+      <NameCon UId="245" Name="operand" />
+    </Wire>
+    <Wire UId="502">
+      <IdentCon UId="80" />
+      <NameCon UId="247" Name="operand" />
+    </Wire>
+    <Wire UId="503">
+      <IdentCon UId="81" />
+      <NameCon UId="248" Name="operand" />
+    </Wire>
+    <Wire UId="504">
+      <IdentCon UId="82" />
+      <NameCon UId="249" Name="operand" />
+    </Wire>
+    <Wire UId="505">
+      <IdentCon UId="83" />
+      <NameCon UId="250" Name="operand" />
+    </Wire>
+    <Wire UId="506">
+      <IdentCon UId="84" />
+      <NameCon UId="251" Name="operand" />
+    </Wire>
+    <Wire UId="507">
+      <IdentCon UId="85" />
+      <NameCon UId="253" Name="operand" />
+    </Wire>
+    <Wire UId="508">
+      <IdentCon UId="86" />
+      <NameCon UId="254" Name="operand" />
+    </Wire>
+    <Wire UId="509">
+      <IdentCon UId="87" />
+      <NameCon UId="255" Name="operand" />
+    </Wire>
+    <Wire UId="510">
+      <IdentCon UId="88" />
+      <NameCon UId="256" Name="operand" />
+    </Wire>
+    <Wire UId="511">
+      <IdentCon UId="89" />
+      <NameCon UId="257" Name="operand" />
+    </Wire>
+    <Wire UId="512">
+      <IdentCon UId="90" />
+      <NameCon UId="259" Name="operand" />
+    </Wire>
+    <Wire UId="513">
+      <IdentCon UId="91" />
+      <NameCon UId="260" Name="operand" />
+    </Wire>
+    <Wire UId="514">
+      <IdentCon UId="92" />
+      <NameCon UId="261" Name="operand" />
+    </Wire>
+    <Wire UId="515">
+      <IdentCon UId="93" />
+      <NameCon UId="262" Name="operand" />
+    </Wire>
+    <Wire UId="516">
+      <IdentCon UId="94" />
+      <NameCon UId="263" Name="operand" />
+    </Wire>
+    <Wire UId="517">
+      <IdentCon UId="95" />
+      <NameCon UId="265" Name="operand" />
+    </Wire>
+    <Wire UId="518">
+      <IdentCon UId="96" />
+      <NameCon UId="266" Name="operand" />
+    </Wire>
+    <Wire UId="519">
+      <IdentCon UId="97" />
+      <NameCon UId="267" Name="operand" />
+    </Wire>
+    <Wire UId="520">
+      <IdentCon UId="98" />
+      <NameCon UId="268" Name="operand" />
+    </Wire>
+    <Wire UId="521">
+      <IdentCon UId="99" />
+      <NameCon UId="269" Name="operand" />
+    </Wire>
+    <Wire UId="522">
+      <IdentCon UId="100" />
+      <NameCon UId="271" Name="operand" />
+    </Wire>
+    <Wire UId="523">
+      <IdentCon UId="101" />
+      <NameCon UId="272" Name="operand" />
+    </Wire>
+    <Wire UId="524">
+      <IdentCon UId="102" />
+      <NameCon UId="273" Name="operand" />
+    </Wire>
+    <Wire UId="525">
+      <IdentCon UId="103" />
+      <NameCon UId="274" Name="operand" />
+    </Wire>
+    <Wire UId="526">
+      <IdentCon UId="104" />
+      <NameCon UId="275" Name="operand" />
+    </Wire>
+    <Wire UId="527">
+      <IdentCon UId="105" />
+      <NameCon UId="277" Name="operand" />
+    </Wire>
+    <Wire UId="528">
+      <IdentCon UId="106" />
+      <NameCon UId="278" Name="operand" />
+    </Wire>
+    <Wire UId="529">
+      <IdentCon UId="107" />
+      <NameCon UId="279" Name="operand" />
+    </Wire>
+    <Wire UId="530">
+      <IdentCon UId="108" />
+      <NameCon UId="280" Name="operand" />
+    </Wire>
+    <Wire UId="531">
+      <IdentCon UId="109" />
+      <NameCon UId="281" Name="operand" />
+    </Wire>
+    <Wire UId="532">
+      <IdentCon UId="110" />
+      <NameCon UId="283" Name="operand" />
+    </Wire>
+    <Wire UId="533">
+      <IdentCon UId="111" />
+      <NameCon UId="284" Name="operand" />
+    </Wire>
+    <Wire UId="534">
+      <IdentCon UId="112" />
+      <NameCon UId="285" Name="operand" />
+    </Wire>
+    <Wire UId="535">
+      <IdentCon UId="113" />
+      <NameCon UId="286" Name="operand" />
+    </Wire>
+    <Wire UId="536">
+      <IdentCon UId="114" />
+      <NameCon UId="287" Name="operand" />
+    </Wire>
+    <Wire UId="537">
+      <IdentCon UId="115" />
+      <NameCon UId="289" Name="operand" />
+    </Wire>
+    <Wire UId="538">
+      <IdentCon UId="116" />
+      <NameCon UId="290" Name="operand" />
+    </Wire>
+    <Wire UId="539">
+      <IdentCon UId="117" />
+      <NameCon UId="291" Name="operand" />
+    </Wire>
+    <Wire UId="540">
+      <IdentCon UId="118" />
+      <NameCon UId="292" Name="operand" />
+    </Wire>
+    <Wire UId="541">
+      <IdentCon UId="119" />
+      <NameCon UId="293" Name="operand" />
+    </Wire>
+    <Wire UId="542">
+      <IdentCon UId="120" />
+      <NameCon UId="295" Name="operand" />
+    </Wire>
+    <Wire UId="543">
+      <IdentCon UId="121" />
+      <NameCon UId="296" Name="operand" />
+    </Wire>
+    <Wire UId="544">
+      <IdentCon UId="122" />
+      <NameCon UId="297" Name="operand" />
+    </Wire>
+    <Wire UId="545">
+      <IdentCon UId="123" />
+      <NameCon UId="298" Name="operand" />
+    </Wire>
+    <Wire UId="546">
+      <IdentCon UId="124" />
+      <NameCon UId="299" Name="operand" />
+    </Wire>
+    <Wire UId="547">
+      <IdentCon UId="125" />
+      <NameCon UId="301" Name="operand" />
+    </Wire>
+    <Wire UId="548">
+      <IdentCon UId="126" />
+      <NameCon UId="302" Name="operand" />
+    </Wire>
+    <Wire UId="549">
+      <IdentCon UId="127" />
+      <NameCon UId="303" Name="operand" />
+    </Wire>
+    <Wire UId="550">
+      <IdentCon UId="128" />
+      <NameCon UId="304" Name="operand" />
+    </Wire>
+    <Wire UId="551">
+      <IdentCon UId="129" />
+      <NameCon UId="305" Name="operand" />
+    </Wire>
+    <Wire UId="552">
+      <IdentCon UId="130" />
+      <NameCon UId="307" Name="operand" />
+    </Wire>
+    <Wire UId="553">
+      <IdentCon UId="131" />
+      <NameCon UId="308" Name="operand" />
+    </Wire>
+    <Wire UId="554">
+      <IdentCon UId="132" />
+      <NameCon UId="309" Name="operand" />
+    </Wire>
+    <Wire UId="555">
+      <IdentCon UId="133" />
+      <NameCon UId="310" Name="operand" />
+    </Wire>
+    <Wire UId="556">
+      <IdentCon UId="134" />
+      <NameCon UId="311" Name="operand" />
+    </Wire>
+    <Wire UId="557">
+      <IdentCon UId="135" />
+      <NameCon UId="313" Name="operand" />
+    </Wire>
+    <Wire UId="558">
+      <IdentCon UId="136" />
+      <NameCon UId="314" Name="operand" />
+    </Wire>
+    <Wire UId="559">
+      <IdentCon UId="137" />
+      <NameCon UId="315" Name="operand" />
+    </Wire>
+    <Wire UId="560">
+      <IdentCon UId="138" />
+      <NameCon UId="316" Name="operand" />
+    </Wire>
+    <Wire UId="561">
+      <IdentCon UId="139" />
+      <NameCon UId="317" Name="operand" />
+    </Wire>
+    <Wire UId="562">
+      <IdentCon UId="140" />
+      <NameCon UId="319" Name="operand" />
+    </Wire>
+    <Wire UId="563">
+      <IdentCon UId="141" />
+      <NameCon UId="320" Name="一层到位" />
+    </Wire>
+    <Wire UId="564">
+      <IdentCon UId="142" />
+      <NameCon UId="320" Name="二层到位" />
+    </Wire>
+    <Wire UId="565">
+      <IdentCon UId="143" />
+      <NameCon UId="320" Name="三层到位" />
+    </Wire>
+    <Wire UId="566">
+      <IdentCon UId="144" />
+      <NameCon UId="320" Name="四层到位" />
+    </Wire>
+    <Wire UId="567">
+      <IdentCon UId="145" />
+      <NameCon UId="320" Name="五层到位" />
+    </Wire>
+    <Wire UId="568">
+      <IdentCon UId="146" />
+      <NameCon UId="320" Name="一层内选" />
+    </Wire>
+    <Wire UId="569">
+      <IdentCon UId="147" />
+      <NameCon UId="320" Name="二层内选" />
+    </Wire>
+    <Wire UId="570">
+      <IdentCon UId="148" />
+      <NameCon UId="320" Name="三层内选" />
+    </Wire>
+    <Wire UId="571">
+      <IdentCon UId="149" />
+      <NameCon UId="320" Name="四层内选" />
+    </Wire>
+    <Wire UId="572">
+      <IdentCon UId="150" />
+      <NameCon UId="320" Name="五层内选" />
+    </Wire>
+    <Wire UId="573">
+      <IdentCon UId="151" />
+      <NameCon UId="320" Name="一层上呼" />
+    </Wire>
+    <Wire UId="574">
+      <IdentCon UId="152" />
+      <NameCon UId="320" Name="二层上呼" />
+    </Wire>
+    <Wire UId="575">
+      <IdentCon UId="153" />
+      <NameCon UId="320" Name="三层上呼" />
+    </Wire>
+    <Wire UId="576">
+      <IdentCon UId="154" />
+      <NameCon UId="320" Name="四层上呼" />
+    </Wire>
+    <Wire UId="577">
+      <IdentCon UId="155" />
+      <NameCon UId="320" Name="二层下呼" />
+    </Wire>
+    <Wire UId="578">
+      <IdentCon UId="156" />
+      <NameCon UId="320" Name="三层下呼" />
+    </Wire>
+    <Wire UId="579">
+      <IdentCon UId="157" />
+      <NameCon UId="320" Name="四层下呼" />
+    </Wire>
+    <Wire UId="580">
+      <IdentCon UId="158" />
+      <NameCon UId="320" Name="五层下呼" />
+    </Wire>
+    <Wire UId="581">
+      <IdentCon UId="159" />
+      <NameCon UId="320" Name="关门到位" />
+    </Wire>
+    <Wire UId="582">
+      <IdentCon UId="160" />
+      <NameCon UId="320" Name="开门按钮" />
+    </Wire>
+    <Wire UId="583">
+      <IdentCon UId="161" />
+      <NameCon UId="320" Name="关门按钮" />
+    </Wire>
+    <Wire UId="584">
+      <IdentCon UId="162" />
+      <NameCon UId="320" Name="上行优先" />
+    </Wire>
+    <Wire UId="585">
+      <IdentCon UId="163" />
+      <NameCon UId="320" Name="下行优先" />
+    </Wire>
+    <Wire UId="586">
+      <IdentCon UId="164" />
+      <NameCon UId="320" Name="故障复位" />
+    </Wire>
+    <Wire UId="587">
+      <NameCon UId="320" Name="轿厢上升" />
+      <IdentCon UId="165" />
+    </Wire>
+    <Wire UId="588">
+      <NameCon UId="320" Name="轿厢下降" />
+      <IdentCon UId="166" />
+    </Wire>
+    <Wire UId="589">
+      <NameCon UId="320" Name="开门" />
+      <IdentCon UId="167" />
+    </Wire>
+    <Wire UId="590">
+      <NameCon UId="320" Name="关门" />
+      <IdentCon UId="168" />
+    </Wire>
+    <Wire UId="591">
+      <NameCon UId="320" Name="故障报警" />
+      <IdentCon UId="169" />
+    </Wire>
+    <Wire UId="592">
+      <NameCon UId="320" Name="楼层个位" />
+      <IdentCon UId="170" />
+    </Wire>
+    <Wire UId="593">
+      <NameCon UId="320" Name="楼层二位" />
+      <IdentCon UId="171" />
+    </Wire>
+    <Wire UId="594">
+      <NameCon UId="320" Name="楼层四位" />
+      <IdentCon UId="172" />
+    </Wire>
+    <Wire UId="595">
+      <NameCon UId="320" Name="上行指示" />
+      <IdentCon UId="173" />
+    </Wire>
+    <Wire UId="596">
+      <NameCon UId="320" Name="下行指示" />
+      <IdentCon UId="174" />
+    </Wire>
+    <Wire UId="597">
+      <NameCon UId="320" Name="当前楼层" />
+      <IdentCon UId="175" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>默认读现场输入。面板试验仅供离线教学，在同一扫描内先选择信号再调用控制块。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>输入选择与五层电梯集选调度控制</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="8" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="9" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text>主程序</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.OB>
+</Document>

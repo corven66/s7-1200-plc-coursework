@@ -1,0 +1,8 @@
+﻿OB1 主程序  LAD  1 段
+  块调用：FB 出入库控制
+DB1 出入库实例  DB  0 段
+FB1 出入库控制  LAD  4 段
+  指令：Add、CTUD、Coil、Contact、Div、Eq、Ge、Gt、Lt、Move、Mul、Ne、O、RCoil、SCoil、Sub、TON
+  位选择：个位字码.%x0、个位字码.%x1、个位字码.%x2、个位字码.%x3、十位字码.%x0、十位字码.%x1、十位字码.%x2、十位字码.%x3
+合计 5 段，上限 8 段。通过
+核对给定 XML 和程序块清单。需另验导出来源、工程编译、功能及课件授课范围。

@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>车辆出入库控制台</title>
+<style>
+:root {
+  --ink: #142c3a;
+  --muted: #526975;
+  --line: #cfdce2;
+  --bg: #edf2f4;
+  --navy: #112a3a;
+  --panel: #163345;
+  --teal: #0b7a6e;
+  --blue: #1a6396;
+  --amber: #c77c14;
+  --red: #c93b32;
+  --mono: "Cascadia Mono", Consolas, "Courier New", ui-monospace, monospace;
+  font: 14.5px/1.5 "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+h1, h2, h3, p { margin: 0; }
+button, select { font: inherit; }
+
+.mast {
+  background: linear-gradient(90deg, #102a3a 0%, #173b4f 100%);
+  color: #fff;
+  border-bottom: 3px solid #2fc4b2;
+}
+.shell {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+  padding-inline: clamp(14px, 2.4vw, 36px);
+}
+.mast-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+  padding-block: 10px;
+}
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: #1d4959; border: 1px solid #3f7a89;
+  display: grid; place-items: center;
+  font: 700 18px/1 var(--mono); color: #7ef2df;
+  box-shadow: inset 0 0 12px #091c2680;
+}
+.brand h1 { font-size: clamp(19px, 1.9vw, 25px); font-weight: 700; letter-spacing: .03em; }
+.brand p { font: 11.5px/1.4 var(--mono); color: #b9d7df; margin-top: 2px; }
+.mast-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px; border-radius: 5px;
+  font-size: 12px; font-weight: 650;
+  border: 1px solid #457282; background: #1a4052; color: #d5f6f2;
+}
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: #49e6c4; box-shadow: 0 0 7px #49e6c4; }
+.run-pill.stopped { background: #452c2b; border-color: #9e5c57; color: #ffd9d6; }
+.run-pill.stopped i { background: #ff7369; box-shadow: none; }
+
+main.shell { padding-block: 18px 22px; display: grid; gap: 16px; }
+.top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(350px, 1fr);
+  gap: 16px;
+}
+.bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1080px) {
+  .top-grid, .bottom-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #1231420a;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 13px 18px; border-bottom: 1px solid #e3ecee;
+}
+.card-head h2 { font-size: 16.5px; font-weight: 700; }
+.sub { font-size: 12px; color: var(--muted); }
+
+/* Left Dark Process & Dual CD4511 Display Card */
+.card.process {
+  background: var(--navy);
+  border-color: #1f4559;
+  color: #eef8fa;
+  display: flex;
+  flex-direction: column;
+}
+.card.process .card-head { border-bottom-color: #23495d; }
+.card.process .sub { color: #a9c6d0; }
+
+.hardware-bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 14px 18px;
+  background: #0d2230;
+  border-bottom: 1px solid #224457;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .hardware-bar { grid-template-columns: 1fr; }
+}
+.led-housing {
+  display: flex; align-items: center; gap: 14px;
+  background: #08151e;
+  border: 2px solid #2f5366;
+  border-radius: 10px;
+  padding: 10px 16px;
+  box-shadow: inset 0 2px 12px #00000090;
+}
+.digits-pair { display: flex; gap: 10px; align-items: center; }
+.digit-box { text-align: center; }
+.digit-box svg { width: 58px; height: 92px; display: block; }
+.digit-box span { display: block; font: 10.5px/1.2 var(--mono); color: #8cb2c0; margin-top: 4px; }
+.seg { fill: #232f38; transition: fill 80ms ease; }
+.seg.on { fill: #ff3b2f; filter: drop-shadow(0 0 5px #ff493d99); }
+
+.lamps-col { display: grid; gap: 7px; padding-left: 8px; border-left: 1px solid #234253; }
+.lamp-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: #c7dfe7; white-space: nowrap;
+}
+.lamp-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #283a44; border: 1.5px solid #587382;
+  flex: none;
+}
+.lamp-item.on-amber .lamp-dot { background: #ffc233; border-color: #ffe28a; box-shadow: 0 0 9px #ffb81c; }
+.lamp-item.on-green .lamp-dot { background: #2ce08b; border-color: #98f7c8; box-shadow: 0 0 9px #2ce08b; }
+.lamp-item.on-red .lamp-dot { background: #ff4d42; border-color: #ffa6a1; box-shadow: 0 0 9px #ff4d42; }
+.lamp-item code { font: 11px var(--mono); color: #8fb4c2; }
+
+.bcd-panel {
+  display: grid;
+  gap: 8px;
+  background: #132c3d;
+  border: 1px solid #294d61;
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+.bcd-title {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #b7d5df; font-weight: 650;
+}
+.bcd-title code { font: 11.5px var(--mono); color: #7cead9; }
+.bcd-row {
+  display: grid;
+  grid-template-columns: 98px repeat(4, minmax(0, 1fr)) 100px;
+  gap: 5px;
+  align-items: center;
+}
+.bcd-chip-name { font-size: 11px; color: #d6ecf2; font-weight: 650; }
+.bcd-chip-name small { display: block; font: 9.8px var(--mono); color: #8ab0bf; font-weight: 400; }
+.bit-cell {
+  background: #0d212e; border: 1px solid #2d5063; border-radius: 5px;
+  padding: 4px 3px; text-align: center; font: 10px/1.25 var(--mono); color: #90b1bf;
+  white-space: nowrap;
+}
+.bit-cell b { display: block; font-size: 13px; color: #6c8b99; margin-top: 1px; }
+.bit-cell.high { background: #134a46; border-color: #3cc7b4; color: #c7faf1; }
+.bit-cell.high b { color: #64f7df; }
+.seg-code {
+  font: 11px/1.3 var(--mono); color: #ffd98a;
+  background: #0d212e; border: 1px solid #2d5063; border-radius: 5px;
+  padding: 5px 7px; text-align: center;
+}
+
+/* Garage Channel SVG Stage */
+.stage-wrap { padding: 12px 18px 10px; position: relative; }
+.lane-svg {
+  width: 100%; height: auto; max-height: 255px;
+  display: block; border-radius: 9px;
+  background: #153142; border: 1px solid #2a4e63;
+}
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 11px 18px 14px;
+  background: #132d3e;
+  border-top: 1px solid #24485c;
+}
+.tele-box {
+  background: #19394d; border: 1px solid #2e556b; border-radius: 7px;
+  padding: 7px 10px;
+}
+.tele-box span { display: block; font-size: 11px; color: #a7c5d0; }
+.tele-box strong { font: 700 16px/1.35 var(--mono); color: #effafa; }
+.tele-box small { font: 10.5px var(--mono); color: #84b5; color: #89b2c1; margin-left: 4px; }
+
+/* Right Operator Control Card */
+.controls-body { padding: 14px 18px; display: grid; gap: 13px; }
+.group-label {
+  font-size: 12.5px; font-weight: 700; color: #1b3b4b;
+  margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+}
+.group-label code { font: 11px var(--mono); color: var(--muted); font-weight: 400; }
+
+.btn-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.btn-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.scenario-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+
+button.ctrl {
+  cursor: pointer;
+  border: 1px solid #c3d3da;
+  background: #f9fbfc;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-weight: 650;
+  font-size: 13px;
+  transition: all 120ms ease;
+}
+button.ctrl:hover:not(:disabled) { border-color: #0e8779; background: #eef8f6; }
+button.ctrl:disabled { opacity: 0.55; cursor: not-allowed; }
+button.ctrl small { display: block; font: 10.5px var(--mono); color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+button.btn-start { background: #0b7a6e; color: #fff; border-color: #096359; }
+button.btn-start:hover:not(:disabled) { background: #0d8f81; }
+button.btn-start small { color: #c7f5ee; }
+
+button.btn-stop { background: #fff3f2; color: #9c2b23; border-color: #deb0ac; }
+button.btn-stop:hover:not(:disabled) { background: #ffe5e2; border-color: #c9564e; }
+button.btn-stop small { color: #a85650; }
+
+button.btn-reset { background: #f0f6fb; color: #164e7d; border-color: #b5cde0; }
+button.btn-reset:hover:not(:disabled) { background: #e1effa; border-color: #3a7db5; }
+button.btn-reset small { color: #477194; }
+
+.mode-switch {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: #ebf1f3; padding: 3px; border-radius: 8px; gap: 3px;
+}
+.mode-switch button {
+  border: 1px solid transparent; background: transparent;
+  border-radius: 6px; padding: 7px 8px; cursor: pointer;
+  font-size: 12.5px; color: #4e6570; font-weight: 600;
+}
+.mode-switch button.active {
+  background: #fff; border-color: #b4cad1; color: #0b5d54;
+  font-weight: 700; box-shadow: 0 1px 3px #0e2c3a14;
+}
+
+.mode-hint {
+  background: #f2f8f7; border-left: 3px solid var(--teal);
+  padding: 7px 10px; border-radius: 4px; font-size: 12px; color: #1b4a45;
+}
+
+button.scen {
+  text-align: left; padding: 7px 10px;
+  border: 1px solid #c9d8de; border-radius: 7px;
+  background: #fff; cursor: pointer;
+}
+button.scen:hover:not(:disabled) { border-color: #0b7a6e; background: #f1faf8; }
+button.scen strong { display: block; font-size: 12.5px; color: #143242; }
+button.scen span { display: block; font: 10.5px var(--mono); color: #546d79; margin-top: 1px; }
+button.scen.anti { background: #fffaf5; border-color: #e3cbb3; }
+button.scen.anti:hover:not(:disabled) { border-color: #c77c14; background: #fff3e6; }
+
+button.sensor-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 11px; border-radius: 7px; cursor: pointer;
+  border: 1px solid #c5d4db; background: #f8fbfc; font-size: 12.5px; font-weight: 650;
+}
+button.sensor-toggle .badge {
+  font: 700 11px var(--mono); padding: 2px 7px; border-radius: 4px;
+  background: #e3ecee; color: #47606b;
+}
+button.sensor-toggle.blocked {
+  background: #fff0ee; border-color: #d9534f; color: #91231e;
+}
+button.sensor-toggle.blocked .badge {
+  background: #d9534f; color: #fff;
+}
+
+.preset-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px dashed #d7e2e7;
+}
+.preset-bar span { font-size: 12px; color: var(--muted); }
+.preset-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+.preset-btns button {
+  font: 11.5px var(--mono); padding: 3px 8px; border-radius: 5px;
+  border: 1px solid #c4d3da; background: #f7fafb; cursor: pointer; color: #204050;
+}
+.preset-btns button:hover { border-color: #0b7a6e; background: #e8f6f4; }
+
+/* Bottom Cards: Real-time Signal Trace & Event Log */
+.trace-wrap { padding: 12px 18px 14px; }
+#traceCanvas {
+  width: 100%; height: 195px; display: block;
+  background: #f9fbfc; border: 1px solid #d5e1e6; border-radius: 8px;
+}
+.tag-mini-table {
+  width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;
+}
+.tag-mini-table th, .tag-mini-table td {
+  border: 1px solid #d9e4e8; padding: 5px 8px; text-align: left;
+}
+.tag-mini-table th { background: #eef4f6; font-weight: 700; color: #1b3948; }
+.tag-mini-table code { font: 11.5px var(--mono); color: #0c6359; }
+
+.log-list {
+  list-style: none; margin: 0; padding: 10px 16px;
+  max-height: 310px; overflow-y: auto; display: grid; gap: 6px;
+}
+.log-list li {
+  display: grid; grid-template-columns: 74px 1fr; gap: 8px;
+  padding: 6px 9px; border-radius: 6px;
+  background: #f6f9fa; border-left: 3px solid #7d97a3;
+  font-size: 12.5px;
+}
+.log-list li.plus { background: #edf8f5; border-left-color: #0b7a6e; }
+.log-list li.minus { background: #eef5fb; border-left-color: #1a6396; }
+.log-list li.warn { background: #fff7ed; border-left-color: #d07d1b; }
+.log-list time { font: 11px/1.5 var(--mono); color: #58707c; }
+footer.foot {
+  text-align: center; font-size: 12px; color: var(--muted);
+  padding-bottom: 14px;
+}
+
+:root{--ink:#23342e;--muted:#596761;--line:#d3dcd6;--bg:#f5f6f3}
+.shell{width:min(960px,100%);padding-inline:clamp(15px,4vw,38px)}
+.mast{background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.mast-in{min-height:90px}.brand h1{font-size:24px;letter-spacing:0}.brand p{font:13px/1.6 inherit;font-family:inherit;color:var(--muted);margin-top:3px}
+.run-pill{border:1px solid #bbd1c3;border-radius:4px;background:#edf5ed;color:#23563a;font-size:14px;white-space:nowrap}
+.run-pill i{background:#39824f;box-shadow:none}.run-pill.stopped{color:#73483c;background:#f7f1ed;border-color:#dac6bd}.run-pill.stopped i{background:#966351}
+main.shell{padding-block:24px;gap:13px}.board{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.board>section{padding:22px 24px;min-width:0}.board>section+section{border-left:1px solid var(--line)}
+h2{font-size:17px;font-weight:650}.readout{display:flex;align-items:baseline;gap:8px;margin:9px 0 14px}.readout strong{font:600 62px/1.12 var(--mono);letter-spacing:-.065em;color:#244f3c}.readout small{color:var(--muted);font-size:15px}.field{display:grid;gap:7px;margin-top:15px}.field-label,.current-state{color:#44554b;font-size:14px}
+.sensor-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.sensor-strip .sensor-toggle{display:grid;justify-content:start;gap:2px;border:1px solid #d6ddd7;border-radius:4px;background:#f8faf7;font-weight:500;padding:8px 12px}.sensor-strip .badge{padding:0;font:600 13px/1.6 inherit;font-family:inherit;color:#4a5b50;background:none}.sensor-strip .blocked{border-color:#ab7233;background:#fff6df}.sensor-strip .blocked .badge{background:none;color:#7a4b17}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode-switch{display:grid;grid-template-columns:1fr 1fr;background:#edf0ec;padding:2px;gap:2px;border:1px solid #d7ded7;border-radius:4px}.mode-switch button{min-height:35px;font-size:14px;padding:4px;border-radius:2px}.mode-switch button.active{background:#e1efe4;border:1px solid #789b82;color:#205634;box-shadow:none}
+.btn-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button.ctrl,.drive{min-height:38px;padding:7px 11px;border-radius:4px;font:600 14px/1.4 inherit;font-family:inherit;cursor:pointer;box-shadow:none}
+button.btn-start,.drive{background:#315c42;border:1px solid #315c42;color:white}.drive{margin-top:16px;width:100%;font-size:15px}
+button.btn-stop{background:white;color:#884233;border:1px solid #caa499}button.btn-reset{background:white;color:#35453a;border:1px solid #b4c1b6}
+.drive:disabled{background:#dde3db;border-color:#dde3db;color:#647063;cursor:default}
+details.extra{background:white;border:1px solid var(--line);border-radius:5px;min-width:0}
+details.extra>summary{cursor:pointer;font-size:14px;font-weight:600;padding:13px 18px;color:#394c40}
+.extra-content{display:grid;gap:14px;padding:4px 16px 16px;min-width:0}.extra-content>*{min-width:0}
+.extra-content .stage-wrap{background:#153042;border-radius:4px}.extra-content .hardware-bar{color:#ecf6f6;border-radius:4px;grid-template-columns:1fr}.extra-content .led-housing{justify-content:center}
+.diagnostic-readings{display:flex;flex-wrap:wrap;gap:12px}.diagnostic-readings span{font-size:13px}.extra .card{border-radius:4px;box-shadow:none}.extra .bottom-grid{display:grid;grid-template-columns:1fr}
+.trace-wrap,.hardware-bar,.stage-wrap{overflow-x:auto}.extra .bcd-row{min-width:360px}.extra .bcd-panel{overflow-x:auto}.foot{font-size:12px}.sim-speed{display:flex;align-items:center;gap:8px}
+:focus-visible{outline:3px solid #39709b;outline-offset:2px}
+@media(max-width:650px){.board{grid-template-columns:1fr}.board>section{padding:15px 16px}.board>section+section{border-left:0;border-top:1px solid var(--line)}.mast-in{min-height:72px}.brand h1{font-size:20px}.readout{margin:3px 0}.readout strong{font-size:46px}.sensor-strip{margin-top:9px}main.shell{padding-block:14px}.field{margin-top:10px}.drive{margin-top:11px}.extra .hardware-bar{padding:10px}.extra .trace-wrap{padding:8px}.extra-content{padding:4px 8px 10px}.extra .card-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell mast-in"><div class="brand"><div><h1>车辆出入库控制台</h1><p>PLC 课程实验 · 本地仿真</p></div></div><span id="runPill" class="pill run-pill"><i></i><span id="runPillText">运行中</span></span></div></header>
+<main class="shell">
+<div class="board">
+  <section aria-label="车库状态"><h2>在库车辆</h2><p class="readout"><strong id="valCount">00</strong><small>辆 / 99 辆</small></p>
+    <p class="current-state" id="valState">通道空闲</p>
+    <div class="sensor-strip">
+      <button class="sensor-toggle" type="button" id="btnSq1" title="切换外侧传感器遮挡"><span>外侧传感器 1</span><span class="badge" id="sq1Badge">未遮挡</span></button>
+      <button class="sensor-toggle" type="button" id="btnSq2" title="切换内侧传感器遮挡"><span>内侧传感器 2</span><span class="badge" id="sq2Badge">未遮挡</span></button>
+    </div>
+  </section>
+  <section aria-label="操作面板"><h2>操作面板</h2>
+    <div class="field"><div class="btn-row3"><button class="ctrl btn-start" type="button" id="btnStart">启动</button><button class="ctrl btn-stop" type="button" id="btnStop">停止</button><button class="ctrl btn-reset" type="button" id="btnClear">清零</button></div></div>
+    <div class="mode-row">
+      <div class="field"><span class="field-label">作业方式</span><div class="mode-switch" role="group" aria-label="作业方式"><button id="swEntry" type="button">入库</button><button id="swExit" type="button">出库</button></div></div>
+      <div class="field"><span class="field-label">行驶方向</span><div class="mode-switch" role="group" aria-label="行驶方向"><button id="swFwd" type="button">前进</button><button id="swRev" type="button">后退</button></div></div>
+    </div>
+    <button type="button" class="drive" id="driveOnce">模拟通行一次</button>
+  </section>
+</div>
+<details class="extra"><summary>通行演示与边界测试</summary><div class="extra-content">
+<label class="sim-speed">演示速度 <select id="speedSel" aria-label="动画演示速度">
+            <option value="1">1.0× 标准</option>
+            <option value="1.8">1.8× 快速</option>
+            <option value="0.6">0.6× 慢放教学</option></select></label>
+<div class="stage-wrap">
+        <svg class="lane-svg" viewBox="0 0 880 250" id="laneSvg" aria-label="车库门道双光电传感器动态仿真画布">
+          <defs>
+            <pattern id="wallPat" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#537285" stroke-width="2.5"/>
+            </pattern>
+          </defs>
+          <!-- Exterior Zone -->
+          <rect x="14" y="42" width="190" height="166" rx="6" fill="#1b3a4d" stroke="#2f566d"/>
+          <text x="105" y="68" font-size="13" font-weight="700" fill="#b7d7e3" text-anchor="middle">车库外侧引道</text>
+          <text x="105" y="194" font-size="11" fill="#84a9b8" text-anchor="middle">← 出库驶离方向</text>
+
+          <!-- Doorway Road Surface -->
+          <rect x="204" y="54" width="430" height="142" fill="#234357"/>
+          <line x1="28" y1="125" x2="695" y2="125" stroke="#6a8fa1" stroke-width="2" stroke-dasharray="12 9"/>
+
+          <!-- Channel Concrete Walls -->
+          <rect x="204" y="32" width="430" height="22" fill="url(#wallPat)" stroke="#6c92a6" stroke-width="1.5"/>
+          <rect x="204" y="196" width="430" height="22" fill="url(#wallPat)" stroke="#6c92a6" stroke-width="1.5"/>
+
+          <!-- Interior Garage Zone -->
+          <rect x="634" y="24" width="232" height="202" rx="8" fill="#133a3c" stroke="#2f857b" stroke-width="2"/>
+          <text x="750" y="50" font-size="13.5" font-weight="700" fill="#9cf2e4" text-anchor="middle">车库内侧停车区</text>
+          <text x="750" y="70" font-size="11.5" fill="#77c7bb" text-anchor="middle" id="svgBayText">当前在库：00 / 99 辆</text>
+          <!-- Mini parked cars preview -->
+          <g id="parkedIcons" transform="translate(656, 84)"></g>
+          <text x="750" y="210" font-size="11" fill="#7ec9be" text-anchor="middle">入库驶入方向 →</text>
+
+          <!-- 1# Sensor SQ1 at x = 325 -->
+          <rect x="255" y="7" width="140" height="21" rx="4" fill="#2a1c21" stroke="#e0564e" stroke-width="1.3"/>
+          <text x="325" y="22" font-size="11" font-weight="700" fill="#ff9d97" text-anchor="middle">1#传感器 SQ1 (%I0.5)</text>
+          <rect x="311" y="34" width="28" height="18" rx="3" fill="#d94a43"/>
+          <text x="325" y="47" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">T1</text>
+          <rect x="311" y="198" width="28" height="18" rx="3" fill="#d94a43"/>
+          <text x="325" y="211" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">R1</text>
+          <line id="beam1" x1="325" y1="52" x2="325" y2="198" stroke="#ff4d42" stroke-width="3" stroke-dasharray="6 4"/>
+          <text id="beam1State" x="325" y="236" font-size="11" font-weight="700" fill="#9ec0ce" text-anchor="middle">1# 未遮挡 (0)</text>
+
+          <!-- 2# Sensor SQ2 at x = 515 -->
+          <rect x="445" y="7" width="140" height="21" rx="4" fill="#132e31" stroke="#2fc4b2" stroke-width="1.3"/>
+          <text x="515" y="22" font-size="11" font-weight="700" fill="#8df5e6" text-anchor="middle">2#传感器 SQ2 (%I0.6)</text>
+          <rect x="501" y="34" width="28" height="18" rx="3" fill="#169c8c"/>
+          <text x="515" y="47" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">T2</text>
+          <rect x="501" y="198" width="28" height="18" rx="3" fill="#169c8c"/>
+          <text x="515" y="211" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">R2</text>
+          <line id="beam2" x1="515" y1="52" x2="515" y2="198" stroke="#2ce0c8" stroke-width="3" stroke-dasharray="6 4"/>
+          <text id="beam2State" x="515" y="236" font-size="11" font-weight="700" fill="#9ec0ce" text-anchor="middle">2# 未遮挡 (0)</text>
+
+          <!-- Animated Vehicle Group (width = 240 so it overlaps x=325 and x=515 realistic d < L) -->
+          <g id="carGroup" transform="translate(36, 92)">
+            <rect x="0" y="0" width="236" height="66" rx="14" fill="#32739e" stroke="#d8f0ff" stroke-width="2"/>
+            <rect x="38" y="8" width="136" height="50" rx="8" fill="#1f4e6e" stroke="#8cc5e8" stroke-width="1.2"/>
+            <polygon id="carWindshieldFront" points="174,10 206,16 206,50 174,56" fill="#bfe6ff"/>
+            <polygon id="carWindshieldRear" points="38,11 16,16 16,50 38,55" fill="#8ab8d6"/>
+            <rect id="lampRightTop" x="227" y="9" width="7" height="12" rx="2" fill="#ffe680"/>
+            <rect id="lampRightBot" x="227" y="45" width="7" height="12" rx="2" fill="#ffe680"/>
+            <rect id="lampLeftTop" x="2" y="9" width="6" height="12" rx="2" fill="#ff655c"/>
+            <rect id="lampLeftBot" x="2" y="45" width="6" height="12" rx="2" fill="#ff655c"/>
+            <text id="carLabel" x="98" y="38" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">测试车辆 →</text>
+          </g>
+        </svg>
+      </div>
+<p class="mode-hint" id="modeRuleHint"></p>
+<!-- 6 One-Click Teaching Scenarios -->
+        <div>
+          <div class="group-label"><span>通行与折返测试</span><code>自动驱动小车与光束</code></div>
+          <div class="scenario-grid">
+            <button type="button" class="scen" data-scen="1">
+              <strong>① 入库前进 (1#→2#)</strong>
+              <span>10004=1, 10005=1 → CU 加 1</span>
+            </button>
+            <button type="button" class="scen" data-scen="2">
+              <strong>② 入库后退 (2#→1#)</strong>
+              <span>10004=1, 10005=0 → CD 减 1</span>
+            </button>
+            <button type="button" class="scen" data-scen="3">
+              <strong>③ 出库前进 (2#→1#)</strong>
+              <span>10004=0, 10005=1 → CD 减 1</span>
+            </button>
+            <button type="button" class="scen" data-scen="4">
+              <strong>④ 出库后退 (1#→2#)</strong>
+              <span>10004=0, 10005=0 → CU 加 1</span>
+            </button>
+            <button type="button" class="scen anti" data-scen="5">
+              <strong>⑤ 单过 1# 折返 (防误计)</strong>
+              <span>仅遮挡 1# 后退回 → 0 脉冲不动作</span>
+            </button>
+            <button type="button" class="scen anti" data-scen="6">
+              <strong>⑥ 半途退回 1# (防误计)</strong>
+              <span>1#→触2#→退回1#离开 → 不计数</span>
+            </button>
+          </div>
+        </div><div class="preset-bar">
+          <span>边界快速置数（测试空库 00 / 满库 99）：</span>
+          <div class="preset-btns">
+            <button type="button" data-preset="0">置 00 (空库)</button>
+            <button type="button" data-preset="8">置 08</button>
+            <button type="button" data-preset="25">置 25</button>
+            <button type="button" data-preset="98">置 98</button>
+            <button type="button" data-preset="99">置 99 (满库)</button>
+          </div>
+        </div>
+</div></details>
+<details class="extra"><summary>数码管、信号波形与记录</summary><div class="extra-content">
+<div class="diagnostic-readings"><span id="valMode"></span><span id="stateBadge"></span><span>累计加计数 <b id="valPlus">0</b></span><span>累计减计数 <b id="valMinus">0</b></span></div>
+<div class="hardware-bar">
+        <div class="led-housing">
+          <div class="digits-pair" aria-label="两位数码管在库车辆显示">
+            <div class="digit-box">
+              <svg viewBox="0 0 54 86" id="svgTens">
+                <polygon class="seg" data-s="a" points="11,6 43,6 38,13 16,13"/>
+                <polygon class="seg" data-s="b" points="44,8 49,13 46,40 40,37 42,14"/>
+                <polygon class="seg" data-s="c" points="40,47 46,44 43,73 37,78 38,49"/>
+                <polygon class="seg" data-s="d" points="12,73 36,73 41,80 7,80"/>
+                <polygon class="seg" data-s="e" points="8,44 14,47 12,72 6,77"/>
+                <polygon class="seg" data-s="f" points="12,9 17,14 15,37 9,40"/>
+                <polygon class="seg" data-s="g" points="12,42 17,38 37,38 42,42 37,46 17,46"/>
+              </svg>
+              <span>十位 DS2 (%MW26)</span>
+            </div>
+            <div class="digit-box">
+              <svg viewBox="0 0 54 86" id="svgOnes">
+                <polygon class="seg" data-s="a" points="11,6 43,6 38,13 16,13"/>
+                <polygon class="seg" data-s="b" points="44,8 49,13 46,40 40,37 42,14"/>
+                <polygon class="seg" data-s="c" points="40,47 46,44 43,73 37,78 38,49"/>
+                <polygon class="seg" data-s="d" points="12,73 36,73 41,80 7,80"/>
+                <polygon class="seg" data-s="e" points="8,44 14,47 12,72 6,77"/>
+                <polygon class="seg" data-s="f" points="12,9 17,14 15,37 9,40"/>
+                <polygon class="seg" data-s="g" points="12,42 17,38 37,38 42,42 37,46 17,46"/>
+              </svg>
+              <span>个位 DS1 (%MW28)</span>
+            </div>
+          </div>
+
+          <div class="lamps-col">
+            <div class="lamp-item" id="lampEmpty">
+              <span class="lamp-dot"></span>
+              <span>仓库空显示 <code>%Q0.0 (00001)</code></span>
+            </div>
+            <div class="lamp-item" id="lampRun">
+              <span class="lamp-dot"></span>
+              <span>系统运行灯 <code>%Q0.1 (HL2)</code></span>
+            </div>
+            <div class="lamp-item" id="lampFull">
+              <span class="lamp-dot"></span>
+              <span>车库满库灯 <code>%Q0.2 (HL3)</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bcd-panel">
+          <div class="bcd-title">
+            <span>SM 1222 (%QB8) 双片 CD4511 实时译码</span>
+            <code id="qb8Hex">%QB8 = 2#0000_0000 (16#00)</code>
+          </div>
+          <div class="bcd-row" id="bcdTensRow">
+            <div class="bcd-chip-name">U2 十位 (DCBA)<small>%Q8.7~%Q8.4</small></div>
+            <div class="bit-cell" data-bit="7">Q8.7<b>0</b></div>
+            <div class="bit-cell" data-bit="6">Q8.6<b>0</b></div>
+            <div class="bit-cell" data-bit="5">Q8.5<b>0</b></div>
+            <div class="bit-cell" data-bit="4">Q8.4<b>0</b></div>
+            <div class="seg-code" id="tensSegText">a~g: 1111110</div>
+          </div>
+          <div class="bcd-row" id="bcdOnesRow">
+            <div class="bcd-chip-name">U1 个位 (DCBA)<small>%Q8.3~%Q8.0</small></div>
+            <div class="bit-cell" data-bit="3">Q8.3<b>0</b></div>
+            <div class="bit-cell" data-bit="2">Q8.2<b>0</b></div>
+            <div class="bit-cell" data-bit="1">Q8.1<b>0</b></div>
+            <div class="bit-cell" data-bit="0">Q8.0<b>0</b></div>
+            <div class="seg-code" id="onesSegText">a~g: 1111110</div>
+          </div>
+        </div>
+      </div><div class="bottom-grid">
+    <section class="card" aria-label="实时信号时序波形与PLC变量监视">
+      <div class="card-head">
+        <div>
+          <h2>光电传感器与 CTUD 加减计数脉冲实时示波器</h2>
+          <p class="sub">同步记录 SQ1 (%I0.5)、SQ2 (%I0.6)、通行状态 (%MW30) 与 CU/CD 单周期触发脉冲</p>
+        </div>
+        <code class="sub" id="scanCounterText">PLC 扫描周期：#0</code>
+      </div>
+      <div class="trace-wrap">
+        <canvas id="traceCanvas" width="760" height="195"></canvas>
+        <table class="tag-mini-table" aria-label="PLC关键变量实时监视表">
+          <thead>
+            <tr><th>PLC 中文变量</th><th>地址 / 任务码</th><th>当前值</th><th>工程含义</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>仓库空显示 / 运行 / 满库</td><td><code>%Q0.0(00001) / %Q0.1 / %Q0.2</code></td><td id="tblQ0">1 / 1 / 0</td><td>CV=0 空库亮；CV=99 满库禁加</td></tr>
+            <tr><td>3号槽 LED 数码管输出</td><td><code>%QB8 (%Q8.7~%Q8.0)</code></td><td id="tblQB8">16#00 (00辆)</td><td>高4位十位BCD，低4位个位BCD</td></tr>
+            <tr><td>双传感器有效输入</td><td><code>%I0.5(10006) / %I0.6(10007)</code></td><td id="tblSensors">SQ1=0, SQ2=0</td><td>遮挡=1(+24V)，未遮挡=0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="PLC扫描事件与计数判定日志">
+      <div class="card-head">
+        <div>
+          <h2>PLC 状态机与计数器事件日志</h2>
+          <p class="sub">记录每次传感器边沿、方向状态迁移与防误计拦截结果</p>
+        </div>
+        <button type="button" class="ctrl" id="btnClearLog" style="padding:3px 9px;font-size:12px">清空日志</button>
+      </div>
+      <ol class="log-list" id="logList"></ol>
+    </section>
+  </div>
+</div></details>
+</main>
+<script>
+(() => {
+  // CD4511 standard 7-segment truth table for digits 0..9
+  const SEG_MAP = {
+    0: "abcdef",
+    1: "bc",
+    2: "abged",
+    3: "abgcd",
+    4: "fgbc",
+    5: "afgcd",
+    6: "afedcg",
+    7: "abc",
+    8: "abcdefg",
+    9: "abfgcd"
+  };
+
+  const STATE_NAMES = {
+    0: "0: 通道空闲",
+    1: "1: 1#触发待2#",
+    2: "2: 已到2#待驶离",
+    3: "3: 2#触发待1#",
+    4: "4: 已到1#待驶离"
+  };
+
+  // Equivalent PLC Process Image & FB1 Instance DB (DB1)
+  const plc = {
+    running: true,     // %Q0.1 / 运行状态 (default started for instant interactive teaching)
+    entryMode: true,   // %I0.3 (10004): true = 入库("1"), false = 出库("0")
+    fwdMode: true,     // %I0.4 (10005): true = 前进("1"), false = 后退("0")
+    sq1: false,        // %I0.5 (10006): 1# outer photoelectric sensor
+    sq2: false,        // %I0.6 (10007): 2# inner photoelectric sensor
+    state: 0,          // %MW30: 0..4 directional passage state machine
+    retreating: false, // FB1 NW11/NW14 半途退回标志
+    tonIn: false,      // FB1 NW6 15s TON 使能
+    tonEtMs: 0,        // FB1 NW6 15s TON 当前计时 (0..15000 ms)
+    count: 8,          // %MW24: CV in-garage vehicle count (0..99), initialized to 08 for clear display
+    tens: 0,           // %MW26
+    ones: 8,           // %MW28
+    totalPlus: 0,      // %MW32
+    totalMinus: 0,     // %MW34
+    qEmpty: false,     // %Q0.0 (00001)
+    qFull: false,      // %Q0.2
+    qb8: 0x08,         // %QB8 (%Q8.7..%Q8.0)
+    lastPulse: 0,      // +1 for CU, -1 for CD, 0 none (for oscilloscope spike)
+    pulseHoldFrames: 0,
+    scanCount: 0
+  };
+
+  // Vehicle animation state (lane coordinate x for car left edge; car width = 236; beam1=325, beam2=515)
+  const car = {
+    x: 24,             // resting outside on left (24 + 236 = 260 < 325)
+    facingRight: true,
+    label: "待命车辆",
+    animating: false,
+    keyframes: [],
+    segIndex: 0,
+    segStart: 0
+  };
+
+  const history = [];
+  const MAX_TRACE = 170;
+
+  function nowStamp() {
+    const d = new Date();
+    return d.toTimeString().slice(0, 8);
+  }
+
+  function addLog(text, kind = "info") {
+    const list = document.getElementById("logList");
+    const li = document.createElement("li");
+    if (kind !== "info") li.className = kind;
+    const t = document.createElement("time");
+    t.textContent = nowStamp();
+    const s = document.createElement("span");
+    s.textContent = text;
+    li.append(t, s);
+    list.prepend(li);
+    while (list.children.length > 40) list.removeChild(list.lastChild);
+  }
+
+  // Exact OB1 (13 networks) + FB1 (26 networks) Cyclic Scan Step
+  function plcScanStep(cmd = {}, dtMs = 55) {
+    plc.scanCount++;
+    let cuPulse = false;
+    let cdPulse = false;
+
+    if (cmd.stop) {
+      plc.running = false;
+      plc.state = 0;
+      plc.retreating = false;
+      plc.tonIn = false;
+      plc.tonEtMs = 0;
+      addLog("按下停止按钮 SB2 (%I0.1=1)：系统停机，运行指示灯 %Q0.1 熄灭，通道状态机复位（保留当前在库数）。", "warn");
+    } else if (cmd.start) {
+      plc.running = true;
+      plc.state = 0;
+      plc.retreating = false;
+      plc.tonIn = false;
+      plc.tonEtMs = 0;
+      addLog("按下启动按钮 SB1 (%I0.0=1)：上升沿自锁置位系统运行 (%Q0.1=1)。", "plus");
+    }
+
+    if (cmd.modeChanged && plc.state !== 0) {
+      plc.state = 0;
+      plc.retreating = false;
+      plc.tonIn = false;
+      plc.tonEtMs = 0;
+      addLog("FB1 网络 4/16 换模保护：作业或方向旋钮切换，已自动清除未完成通行步。", "warn");
+    }
+
+    if (cmd.clear) {
+      plc.count = 0;
+      plc.totalPlus = 0;
+      plc.totalMinus = 0;
+      plc.state = 0;
+      plc.retreating = false;
+      plc.tonIn = false;
+      plc.tonEtMs = 0;
+      addLog("按下清零按钮 SB3 (%I0.2=1)：CTUD 计数器复位 CV=00，仓库空显示 %Q0.0(00001) 点亮！", "minus");
+    }
+
+    // FB1 Network 6: Single-sensor release 15s TON passage timeout protection
+    const s1 = plc.sq1;
+    const s2 = plc.sq2;
+    const tonCond = plc.running && (plc.state === 1 || plc.state === 3) && (!plc.retreating) && (!s1) && (!s2);
+    let tonQ = false;
+    if (!tonCond) {
+      plc.tonEtMs = 0;
+    } else {
+      if (plc.tonIn && plc.tonEtMs === 0) {
+        addLog(`单传感器遮挡后已释放 (状态=${plc.state})：计数器不动作(0脉冲)，启动 FB1 网络 6 的 15s TON 超时保护计时（兼容短车跨距）。`, "warn");
+      }
+      plc.tonEtMs = !plc.tonIn ? 0 : Math.min(15000, plc.tonEtMs + dtMs);
+      tonQ = plc.tonEtMs >= 15000;
+    }
+    plc.tonIn = tonCond;
+
+    // FB1 Networks 7..16: Directional 2-sensor anti-miscount state machine
+    if (plc.running) {
+      const prev = plc.state;
+
+      if (tonQ) {
+        plc.state = 0;
+        plc.retreating = false;
+        plc.tonIn = false;
+        plc.tonEtMs = 0;
+        addLog("FB1 网络 6/16 超时保护：单传感器释放满 15s 未到达第二传感器，TON 自动复位通行状态至 0（0脉冲不计数）！", "warn");
+      } else if (prev === 0) {
+        if (s1 && !s2) {
+          plc.state = 1;
+          plc.retreating = false;
+          addLog("1#传感器 (%I0.5) 先遮挡：状态 0→1（1#触发待2#，FB1 网络 8）。");
+        } else if (s2 && !s1) {
+          plc.state = 3;
+          plc.retreating = false;
+          addLog("2#传感器 (%I0.6) 先遮挡：状态 0→3（2#触发待1#，FB1 网络 9）。");
+        }
+      } else if (prev === 1) {
+        if (s2) {
+          plc.state = 2;
+          plc.retreating = false;
+          addLog("车辆抵达 2#传感器 (%I0.6=1)：状态 1→2（已到2#待驶离，FB1 网络 10）。");
+        } else if (plc.retreating && !s1 && !s2) {
+          plc.state = 0;
+          plc.retreating = false;
+          addLog("防误计拦截（FB1 网络 11/16）：半途退回 1# 后彻底驶离门道，状态 1→0，计数器不动作 (0脉冲)！", "warn");
+        }
+      } else if (prev === 2) {
+        if (s1 && !s2) {
+          plc.state = 1;
+          plc.retreating = true;
+          addLog("监测到半途倒退（FB1 网络 11）：车辆脱离 2# 退回仅遮挡 1#，状态 2→1 并置位半途退回标志。", "warn");
+        } else if (!s1 && !s2) {
+          plc.state = 0;
+          plc.retreating = false;
+          const expects12Plus = (plc.entryMode && plc.fwdMode) || (!plc.entryMode && !plc.fwdMode);
+          if (expects12Plus) {
+            if (plc.count < 99) {
+              plc.count++;
+              plc.totalPlus++;
+              cuPulse = true;
+              const mName = plc.entryMode ? "入库前进" : "出库后退";
+              addLog(`【${mName}】1#→2# 完整驶离（FB1 网络 12/17/19）：触发 CU 加 1，在库车辆 CV = ${String(plc.count).padStart(2, "0")} 辆。`, "plus");
+            } else {
+              addLog("满库上限联锁（FB1 网络 17/26）：在库车辆已达 99 辆 (%Q0.2=1)，禁止继续加计数！", "warn");
+            }
+          } else {
+            addLog("方向与当前模式不匹配：完成 1#→2# 但当前旋钮期待 2#→1#，不产生计数脉冲。", "warn");
+          }
+        }
+      } else if (prev === 3) {
+        if (s1) {
+          plc.state = 4;
+          plc.retreating = false;
+          addLog("车辆抵达 1#传感器 (%I0.5=1)：状态 3→4（已到1#待驶离，FB1 网络 13）。");
+        } else if (plc.retreating && !s1 && !s2) {
+          plc.state = 0;
+          plc.retreating = false;
+          addLog("防误计拦截（FB1 网络 14/16）：半途退回 2# 后彻底退回库内，状态 3→0，计数器不动作 (0脉冲)！", "warn");
+        }
+      } else if (prev === 4) {
+        if (!s1 && s2) {
+          plc.state = 3;
+          plc.retreating = true;
+          addLog("监测到半途折返（FB1 网络 14）：车辆脱离 1# 退回仅遮挡 2#，状态 4→3 并置位半途退回标志。", "warn");
+        } else if (!s1 && !s2) {
+          plc.state = 0;
+          plc.retreating = false;
+          const expects21Minus = (!plc.entryMode && plc.fwdMode) || (plc.entryMode && !plc.fwdMode);
+          if (expects21Minus) {
+            if (plc.count > 0) {
+              plc.count--;
+              plc.totalMinus++;
+              cdPulse = true;
+              const mName = plc.entryMode ? "入库后退" : "出库前进";
+              addLog(`【${mName}】2#→1# 完整驶离（FB1 网络 15/18/19）：触发 CD 减 1，在库车辆 CV = ${String(plc.count).padStart(2, "0")} 辆。`, "minus");
+            } else {
+              addLog("零库位下限联锁（FB1 网络 18/26）：当前仓库为空 (CV=00, %Q0.0=1)，禁止减为负数！", "warn");
+            }
+          } else {
+            addLog("方向与当前模式不匹配：完成 2#→1# 但当前旋钮期待 1#→2#，不产生计数脉冲。", "warn");
+          }
+        }
+      }
+    }
+
+    // Update outputs: %Q0.0 (Empty), %Q0.2 (Full), %MW26/%MW28, and %QB8 Dual CD4511 8421 BCD outputs
+    plc.qEmpty = (plc.count === 0);
+    plc.qFull = (plc.count >= 99);
+    plc.tens = Math.floor(plc.count / 10) % 10;
+    plc.ones = plc.count % 10;
+    plc.qb8 = ((plc.tens & 0x0F) << 4) | (plc.ones & 0x0F);
+
+    if (cuPulse) {
+      plc.lastPulse = 1;
+      plc.pulseHoldFrames = 7;
+    } else if (cdPulse) {
+      plc.lastPulse = -1;
+      plc.pulseHoldFrames = 7;
+    } else if (plc.pulseHoldFrames > 0) {
+      plc.pulseHoldFrames--;
+      if (plc.pulseHoldFrames === 0) plc.lastPulse = 0;
+    }
+
+    renderUI();
+  }
+
+  function updateDigitSVG(svgId, digit) {
+    const active = SEG_MAP[digit] || "";
+    document.querySelectorAll(`#${svgId} .seg`).forEach(poly => {
+      const s = poly.getAttribute("data-s");
+      poly.classList.toggle("on", active.includes(s));
+    });
+    return ["a","b","c","d","e","f","g"].map(ch => active.includes(ch) ? "1" : "0").join("");
+  }
+
+  function renderParkedCars(n) {
+    const g = document.getElementById("parkedIcons");
+    const show = Math.min(n, 12);
+    let html = "";
+    for (let i = 0; i < 12; i++) {
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      const x = col * 48;
+      const y = row * 34;
+      const filled = i < show;
+      html += `<rect x="${x}" y="${y}" width="38" height="24" rx="4" fill="${filled ? '#2bb5a0' : '#184749'}" stroke="${filled ? '#aef7eb' : '#2a6668'}" stroke-width="1.2"/>`;
+    }
+    g.innerHTML = html;
+  }
+
+  function renderUI() {
+    const tensBits = updateDigitSVG("svgTens", plc.tens);
+    const onesBits = updateDigitSVG("svgOnes", plc.ones);
+    document.getElementById("tensSegText").textContent = `a~g: ${tensBits}`;
+    document.getElementById("onesSegText").textContent = `a~g: ${onesBits}`;
+
+    // BCD Bit cells %Q8.7 .. %Q8.0
+    document.querySelectorAll(".bit-cell").forEach(cell => {
+      const bit = Number(cell.getAttribute("data-bit"));
+      const high = ((plc.qb8 >> bit) & 1) === 1;
+      cell.classList.toggle("high", high);
+      cell.querySelector("b").textContent = high ? "1" : "0";
+    });
+    const hiNib = (plc.tens & 0xF).toString(2).padStart(4, "0");
+    const loNib = (plc.ones & 0xF).toString(2).padStart(4, "0");
+    const hexStr = plc.qb8.toString(16).toUpperCase().padStart(2, "0");
+    document.getElementById("qb8Hex").textContent = `%QB8 = 2#${hiNib}_${loNib} (16#${hexStr})`;
+
+    // Status lamps
+    document.getElementById("lampEmpty").className = "lamp-item" + (plc.qEmpty ? " on-amber" : "");
+    document.getElementById("lampRun").className = "lamp-item" + (plc.running ? " on-green" : "");
+    document.getElementById("lampFull").className = "lamp-item" + (plc.qFull ? " on-red" : "");
+
+    const runPill = document.getElementById("runPill");
+    runPill.classList.toggle("stopped", !plc.running);
+    document.getElementById("runPillText").textContent = plc.running ? "运行中" : "已停止";
+    const tonSuffix = plc.tonIn ? ` · TON ${(plc.tonEtMs / 1000).toFixed(1)}/15.0s` : (plc.retreating ? " · 半途退回" : "");
+    document.getElementById("stateBadge").textContent = `状态 %MW30 = ${STATE_NAMES[plc.state]}${tonSuffix}`;
+
+    // Lane beams & vehicle graphic
+    const b1 = document.getElementById("beam1");
+    const b2 = document.getElementById("beam2");
+    b1.setAttribute("stroke", plc.sq1 ? "#ff9f1c" : "#ff4d42");
+    b1.setAttribute("stroke-dasharray", plc.sq1 ? "2 6" : "6 4");
+    b1.setAttribute("opacity", plc.sq1 ? "0.45" : "1");
+    b2.setAttribute("stroke", plc.sq2 ? "#ff9f1c" : "#2ce0c8");
+    b2.setAttribute("stroke-dasharray", plc.sq2 ? "2 6" : "6 4");
+    b2.setAttribute("opacity", plc.sq2 ? "0.45" : "1");
+
+    const b1Txt = document.getElementById("beam1State");
+    b1Txt.textContent = plc.sq1 ? "1# 遮挡触发 (1)" : "1# 未遮挡 (0)";
+    b1Txt.setAttribute("fill", plc.sq1 ? "#ffd166" : "#9ec0ce");
+
+    const b2Txt = document.getElementById("beam2State");
+    b2Txt.textContent = plc.sq2 ? "2# 遮挡触发 (1)" : "2# 未遮挡 (0)";
+    b2Txt.setAttribute("fill", plc.sq2 ? "#ffd166" : "#9ec0ce");
+
+    const cg = document.getElementById("carGroup");
+    cg.setAttribute("transform", `translate(${car.x.toFixed(1)}, 92)`);
+    document.getElementById("carLabel").textContent = car.label;
+
+    const countStr = String(plc.count).padStart(2, "0");
+    document.getElementById("svgBayText").textContent = `当前在库：${countStr} / 99 辆`;
+    renderParkedCars(plc.count);
+
+    // Telemetry boxes
+    document.getElementById("valCount").textContent = countStr;
+    document.getElementById("valMode").textContent = `${plc.entryMode ? "入库(1)" : "出库(0)"} · ${plc.fwdMode ? "前进(1)" : "后退(0)"}`;
+    document.getElementById("valState").textContent = ["通道空闲", "已通过传感器 1，等待传感器 2", "已通过传感器 2，等待驶离", "已通过传感器 2，等待传感器 1", "已通过传感器 1，等待驶离"][plc.state];
+    const go = document.getElementById("driveOnce");
+    go.disabled = !plc.running || car.animating;
+    go.textContent = car.animating ? "车辆通行中…" : "模拟通行一次";
+    document.getElementById("valPlus").textContent = String(plc.totalPlus);
+    document.getElementById("valMinus").textContent = String(plc.totalMinus);
+
+    // Mode buttons & rule hint
+    document.getElementById("swEntry").classList.toggle("active", plc.entryMode);
+    document.getElementById("swExit").classList.toggle("active", !plc.entryMode);
+    document.getElementById("swFwd").classList.toggle("active", plc.fwdMode);
+    document.getElementById("swRev").classList.toggle("active", !plc.fwdMode);
+
+    for (const key of ["swEntry", "swExit", "swFwd", "swRev"]) {
+      const button = document.getElementById(key);
+      button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+    }
+    let ruleText = "";
+    if (plc.entryMode && plc.fwdMode) {
+      ruleText = "当前规则：【入库+前进】(10004=1, 10005=1) → 经过 1#→2# 传感器驶离后计数器加 1；单过一个传感器不动作。";
+    } else if (plc.entryMode && !plc.fwdMode) {
+      ruleText = "当前规则：【入库+后退】(10004=1, 10005=0) → 经过 2#→1# 传感器驶离后计数器减 1；单过一个传感器不动作。";
+    } else if (!plc.entryMode && plc.fwdMode) {
+      ruleText = "当前规则：【出库+前进】(10004=0, 10005=1) → 经过 2#→1# 传感器驶离后计数器减 1；单过一个传感器不动作。";
+    } else {
+      ruleText = "当前规则：【出库+后退】(10004=0, 10005=0) → 经过 1#→2# 传感器驶离后计数器加 1；单过一个传感器不动作。";
+    }
+    document.getElementById("modeRuleHint").textContent = ruleText;
+
+    // Manual sensor buttons
+    const bSq1 = document.getElementById("btnSq1");
+    bSq1.classList.toggle("blocked", plc.sq1);
+    document.getElementById("sq1Badge").textContent = plc.sq1 ? "已遮挡" : "未遮挡";
+
+    const bSq2 = document.getElementById("btnSq2");
+    bSq2.classList.toggle("blocked", plc.sq2);
+    document.getElementById("sq2Badge").textContent = plc.sq2 ? "已遮挡" : "未遮挡";
+
+    // Mini watch table
+    document.getElementById("tblQ0").textContent = `${plc.qEmpty ? 1 : 0} / ${plc.running ? 1 : 0} / ${plc.qFull ? 1 : 0}`;
+    document.getElementById("tblQB8").textContent = `16#${hexStr} (十位=${plc.tens}, 个位=${plc.ones} → ${countStr}辆)`;
+    document.getElementById("tblSensors").textContent = `SQ1=${plc.sq1 ? 1 : 0}, SQ2=${plc.sq2 ? 1 : 0}`;
+    document.getElementById("scanCounterText").textContent = `PLC 扫描周期：#${plc.scanCount}`;
+  }
+
+  // Push trace sample and draw 4-channel oscilloscope
+  function pushTraceAndDraw() {
+    history.push({
+      sq1: plc.sq1 ? 1 : 0,
+      sq2: plc.sq2 ? 1 : 0,
+      state: plc.state,
+      pulse: plc.lastPulse
+    });
+    if (history.length > MAX_TRACE) history.shift();
+
+    const cvs = document.getElementById("traceCanvas");
+    const ctx = cvs.getContext("2d");
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const lx = 108, rx = W - 14;
+    const span = rx - lx;
+
+    // Grid background
+    ctx.fillStyle = "#f9fbfc";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#e4edf0";
+    ctx.lineWidth = 1;
+    for (let gx = lx; gx <= rx; gx += 40) {
+      ctx.beginPath(); ctx.moveTo(gx, 8); ctx.lineTo(gx, H - 8); ctx.stroke();
+    }
+
+    const lanes = [
+      { label: "1# SQ1 (%I0.5)", yLo: 40, yHi: 18, color: "#d94a43", key: "sq1" },
+      { label: "2# SQ2 (%I0.6)", yLo: 88, yHi: 66, color: "#0b7a6e", key: "sq2" },
+      { label: "状态 (%MW30)",   yLo: 138, yHi: 112, color: "#6b4ca8", key: "state" },
+      { label: "CU(+1)/CD(-1)", yLo: 172, yHi: 154, color: "#1a6396", key: "pulse" }
+    ];
+
+    ctx.font = "600 11.5px 'Microsoft YaHei', sans-serif";
+    lanes.forEach(ln => {
+      ctx.fillStyle = "#203a48";
+      ctx.fillText(ln.label, 10, (ln.yLo + ln.yHi) / 2 + 4);
+      ctx.strokeStyle = "#dce6ea";
+      ctx.beginPath(); ctx.moveTo(lx, ln.yLo); ctx.lineTo(rx, ln.yLo); ctx.stroke();
+    });
+
+    if (history.length < 2) return;
+
+    const xOf = idx => lx + (idx / (MAX_TRACE - 1)) * span;
+
+    // Draw SQ1 & SQ2 digital waveforms
+    ["sq1", "sq2"].forEach((k, idx) => {
+      const ln = lanes[idx];
+      ctx.strokeStyle = ln.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      history.forEach((pt, i) => {
+        const x = xOf(i);
+        const y = pt[k] ? ln.yHi : ln.yLo;
+        if (i === 0) ctx.moveTo(x, y);
+        else {
+          const prevY = history[i - 1][k] ? ln.yHi : ln.yLo;
+          ctx.lineTo(x, prevY);
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.stroke();
+    });
+
+    // Draw State (0..4) stepped level
+    ctx.strokeStyle = "#6b4ca8";
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    history.forEach((pt, i) => {
+      const x = xOf(i);
+      const y = 138 - (pt.state / 4) * 26;
+      if (i === 0) ctx.moveTo(x, y);
+      else {
+        const py = 138 - (history[i - 1].state / 4) * 26;
+        ctx.lineTo(x, py);
+        ctx.lineTo(x, y);
+      }
+    });
+    ctx.stroke();
+
+    // Draw CU (+1 up green) / CD (-1 down blue) baseline at y=170
+    const midY = 170;
+    ctx.strokeStyle = "#cfdce2";
+    ctx.beginPath(); ctx.moveTo(lx, midY); ctx.lineTo(rx, midY); ctx.stroke();
+    history.forEach((pt, i) => {
+      if (pt.pulse === 0) return;
+      const x = xOf(i);
+      ctx.strokeStyle = pt.pulse > 0 ? "#0b7a6e" : "#1a6396";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x, midY);
+      ctx.lineTo(x, pt.pulse > 0 ? midY - 17 : midY + 15);
+      ctx.stroke();
+    });
+  }
+
+  // Update sensor occlusion from car physical coordinate during scenario animation
+  // Beam1 = 325, Beam2 = 515, Car width = 236 (so [car.x, car.x + 236])
+  function syncSensorsFromCar() {
+    const left = car.x;
+    const right = car.x + 236;
+    const n1 = (left <= 325 && right >= 325);
+    const n2 = (left <= 515 && right >= 515);
+    const changed = (n1 !== plc.sq1 || n2 !== plc.sq2);
+    plc.sq1 = n1;
+    plc.sq2 = n2;
+    if (changed) plcScanStep();
+    else renderUI();
+  }
+
+  function runScenario(id) {
+    if (car.animating) return;
+    if (!plc.running) {
+      plc.running = true;
+      addLog("演示自动唤醒：已自动置系统为运行状态 (%Q0.1=1)。", "plus");
+    }
+    plc.sq1 = false;
+    plc.sq2 = false;
+    plc.state = 0;
+    plc.retreating = false;
+    plc.tonIn = false;
+    plc.tonEtMs = 0;
+
+    const speed = Number(document.getElementById("speedSel").value) || 1;
+    const d = ms => ms / speed;
+
+    // X positions (car width = 236; Beam1 = 325, Beam2 = 515):
+    // Outside clear: x = 36   -> [36..272]  (SQ1=0, SQ2=0)
+    // Only 1# blocked: x = 160 -> [160..396] (SQ1=1, SQ2=0)
+    // Both 1# & 2# blocked: x = 305 -> [305..541] (SQ1=1, SQ2=1)
+    // Only 2# blocked: x = 440 -> [440..676] (SQ1=0, SQ2=1)
+    // Inside clear: x = 585   -> [585..821] (SQ1=0, SQ2=0)
+    if (id === 1) {
+      plc.entryMode = true; plc.fwdMode = true;
+      car.label = "入库前进 →";
+      car.x = 36;
+      car.keyframes = [
+        { from: 36, to: 585, dur: d(2300) }
+      ];
+      addLog("启动场景 ①：入库前进 (10004=1, 10005=1)，车辆正向驶过 1# → 2# 光束进入车库。");
+    } else if (id === 2) {
+      plc.entryMode = true; plc.fwdMode = false;
+      car.label = "← 入库后退";
+      car.x = 585;
+      car.keyframes = [
+        { from: 585, to: 36, dur: d(2300) }
+      ];
+      addLog("启动场景 ②：入库后退 (10004=1, 10005=0)，车辆倒车经 2# → 1# 光束退出通道。");
+    } else if (id === 3) {
+      plc.entryMode = false; plc.fwdMode = true;
+      car.label = "← 出库前进";
+      car.x = 585;
+      car.keyframes = [
+        { from: 585, to: 36, dur: d(2300) }
+      ];
+      addLog("启动场景 ③：出库前进 (10004=0, 10005=1)，车辆正向经 2# → 1# 光束驶出车库。");
+    } else if (id === 4) {
+      plc.entryMode = false; plc.fwdMode = false;
+      car.label = "出库后退 →";
+      car.x = 36;
+      car.keyframes = [
+        { from: 36, to: 585, dur: d(2300) }
+      ];
+      addLog("启动场景 ④：出库后退 (10004=0, 10005=0)，车辆倒车经 1# → 2# 光束退回库内。");
+    } else if (id === 5) {
+      car.label = "单过1#折返 ↺";
+      car.x = 36;
+      car.keyframes = [
+        { from: 36, to: 185, dur: d(1050) },
+        { from: 185, to: 185, dur: d(350) },
+        { from: 185, to: 36, dur: d(1050) }
+      ];
+      addLog("启动场景 ⑤（防误计）：车辆仅遮挡 1#传感器后倒车折返，未触及 2#传感器。");
+    } else if (id === 6) {
+      car.label = "半途退回1# ↺";
+      car.x = 36;
+      car.keyframes = [
+        { from: 36, to: 310, dur: d(1200) },
+        { from: 310, to: 310, dur: d(380) },
+        { from: 310, to: 36, dur: d(1250) }
+      ];
+      addLog("启动场景 ⑥（防误计）：车辆经 1# 车头触及 2# 后，未驶入库内而是原路倒退回 1# 外侧。");
+    }
+
+    renderUI();
+    car.animating = true;
+    car.segIndex = 0;
+    car.segStart = performance.now();
+    document.querySelectorAll("button.scen").forEach(b => b.disabled = true);
+  }
+
+  function tick(now) {
+    if (car.animating) {
+      const seg = car.keyframes[car.segIndex];
+      const t = Math.min(1, (now - car.segStart) / seg.dur);
+      // Smooth easeInOutQuad
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      car.x = seg.from + (seg.to - seg.from) * e;
+      syncSensorsFromCar();
+
+      if (t >= 1) {
+        car.segIndex++;
+        car.segStart = now;
+        if (car.segIndex >= car.keyframes.length) {
+          car.animating = false;
+          document.querySelectorAll("button.scen").forEach(b => b.disabled = false);
+        }
+      }
+    } else {
+      plcScanStep();
+    }
+    pushTraceAndDraw();
+  }
+
+  // Bind Controls
+  document.getElementById("driveOnce").addEventListener("click", () => {
+    if (!plc.running || car.animating) return;
+    const scenario = plc.entryMode ? (plc.fwdMode ? 1 : 2) : (plc.fwdMode ? 3 : 4);
+    runScenario(scenario);
+    renderUI();
+  });
+  document.getElementById("btnStart").addEventListener("click", () => plcScanStep({ start: true }));
+  document.getElementById("btnStop").addEventListener("click", () => plcScanStep({ stop: true }));
+  document.getElementById("btnClear").addEventListener("click", () => plcScanStep({ clear: true }));
+
+  document.getElementById("swEntry").addEventListener("click", () => {
+    const changed = !plc.entryMode;
+    plc.entryMode = true;
+    addLog("旋钮 SA1 (%I0.3 / 10004) 切换为 “1”：入库操作模式。");
+    plcScanStep({ modeChanged: changed }, 0);
+  });
+  document.getElementById("swExit").addEventListener("click", () => {
+    const changed = plc.entryMode;
+    plc.entryMode = false;
+    addLog("旋钮 SA1 (%I0.3 / 10004) 切换为 “0”：出库操作模式。");
+    plcScanStep({ modeChanged: changed }, 0);
+  });
+  document.getElementById("swFwd").addEventListener("click", () => {
+    const changed = !plc.fwdMode;
+    plc.fwdMode = true;
+    addLog("旋钮 SA2 (%I0.4 / 10005) 切换为 “1”：前进操作方向。");
+    plcScanStep({ modeChanged: changed }, 0);
+  });
+  document.getElementById("swRev").addEventListener("click", () => {
+    const changed = plc.fwdMode;
+    plc.fwdMode = false;
+    addLog("旋钮 SA2 (%I0.4 / 10005) 切换为 “0”：后退操作方向。");
+    plcScanStep({ modeChanged: changed }, 0);
+  });
+
+  document.querySelectorAll("button.scen").forEach(btn => {
+    btn.addEventListener("click", () => runScenario(Number(btn.getAttribute("data-scen"))));
+  });
+
+  document.getElementById("btnSq1").addEventListener("click", () => {
+    if (car.animating) return;
+    plc.sq1 = !plc.sq1;
+    if (plc.sq1 && !plc.sq2) car.x = 165;
+    else if (plc.sq1 && plc.sq2) car.x = 305;
+    else if (!plc.sq1 && plc.sq2) car.x = 440;
+    else car.x = 36;
+    car.label = "手动传感器测试";
+    plcScanStep();
+  });
+
+  document.getElementById("btnSq2").addEventListener("click", () => {
+    if (car.animating) return;
+    plc.sq2 = !plc.sq2;
+    if (plc.sq1 && !plc.sq2) car.x = 165;
+    else if (plc.sq1 && plc.sq2) car.x = 305;
+    else if (!plc.sq1 && plc.sq2) car.x = 440;
+    else car.x = 36;
+    car.label = "手动传感器测试";
+    plcScanStep();
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = Number(btn.getAttribute("data-preset"));
+      plc.count = v;
+      plc.state = 0;
+      plc.sq1 = false;
+      plc.sq2 = false;
+      car.x = 36;
+      addLog(`教学快速置数：在库车辆数 CV 设为 ${String(v).padStart(2, "0")} 辆。`, v === 0 || v === 99 ? "warn" : "info");
+      plcScanStep();
+    });
+  });
+
+  document.getElementById("btnClearLog").addEventListener("click", () => {
+    document.getElementById("logList").innerHTML = "";
+    addLog("事件日志已清空。");
+  });
+
+  // Seed initial waveform & preview mode if requested via ?preview=1
+  addLog("离线教学控制台初始化完成：CPU 1214C 运行中 (%Q0.1=1)，当前在库车辆 CV = 08 辆 (%QB8 = 16#08)。", "plus");
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("preview") === "1") {
+    // Pre-populate realistic multi-cycle oscilloscope history ending cleanly at CV = 08 (DS2='0', DS1='8', %QB8=16#08)!
+    plc.count = 6;
+    plc.state = 0;
+    plc.retreating = false;
+    plc.tonIn = false;
+    plc.tonEtMs = 0;
+    renderUI();
+    const script = [
+      // 1) Normal Entry Forward 1#->2# (+1: 06 -> 07)
+      ...Array(10).fill([0, 0, 100]),
+      ...Array(14).fill([1, 0, 100]),
+      ...Array(14).fill([1, 1, 100]),
+      ...Array(14).fill([0, 1, 100]),
+      ...Array(16).fill([0, 0, 100]),
+      // 2) Single sensor 1# fold-back + 15s TON timeout reset (stays 07, 0 pulse!)
+      ...Array(16).fill([1, 0, 100]),
+      ...Array(16).fill([0, 0, 1000]),
+      // 3) Normal Entry Forward 1#->2# (+1: 07 -> 08)
+      ...Array(14).fill([1, 0, 100]),
+      ...Array(14).fill([1, 1, 100]),
+      ...Array(14).fill([0, 1, 100]),
+      ...Array(16).fill([0, 0, 100]),
+      // 4) Next vehicle currently traversing 1# & 2# overlap while CV displays 08!
+      ...Array(12).fill([1, 0, 100]),
+      ...Array(10).fill([1, 1, 100])
+    ];
+    script.forEach(([s1, s2, dt]) => {
+      plc.sq1 = Boolean(s1);
+      plc.sq2 = Boolean(s2);
+      plcScanStep({}, dt);
+      pushTraceAndDraw();
+    });
+    car.x = 305;
+    car.label = "入库前进 → (双光束交叠)";
+    renderUI();
+  } else {
+    for (let i = 0; i < 45; i++) pushTraceAndDraw();
+    renderUI();
+    setInterval(() => tick(performance.now()), 55);
+  }
+})();
+</script>
+</body>
+</html>

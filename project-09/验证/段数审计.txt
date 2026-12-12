@@ -1,0 +1,8 @@
+OB1 主程序  LAD  1 段
+  指令：Coil、Contact、O
+  块调用：FB 控制逻辑
+DB1 控制实例  DB  0 段
+FB1 控制逻辑  LAD  5 段
+  指令：Add、Coil、Contact、Eq、Ge、Gt、Move、O
+合计 6 段，上限 8 段。通过
+核对给定 XML 和程序块清单。需另验导出来源、工程编译、功能及课件授课范围。

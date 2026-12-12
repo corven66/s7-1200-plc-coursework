@@ -1,0 +1,2 @@
+﻿Offline LAD verification PASSED: 4 networks, 5602 scans, 100/100 BCD values verified.
+PASS

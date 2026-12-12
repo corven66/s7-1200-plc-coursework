@@ -1,0 +1,19 @@
+Initial
+Protection=None Access=FullAccess
+Compile 水塔水位控制站 Warning errors=0 warnings=1
+Warning CPU_1214C does not contain a configured protection level
+Warning Compiling finished (errors: 0; warnings: 1)
+Compile 水塔水位操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+Restored
+Protection=None Access=FullAccess
+Compile 水塔水位控制站 Success errors=0 warnings=0
+Compile 水塔水位操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+DONE

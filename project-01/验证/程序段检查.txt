@@ -1,0 +1,10 @@
+﻿OB1 主程序  LAD  2 段
+  指令：Coil、Contact、Convert、Div、Eq、Gt、Lt、Move、O、RCoil
+  块调用：FB 喷泉控制
+  类型转换：Convert DInt → Int
+DB1 喷泉实例  DB  0 段
+FB1 喷泉控制  LAD  6 段
+  指令：Add、Coil、Contact、Eq、Ge、Gt、Lt、Move、O、RCoil、SCoil、TON
+  位选择：阀门码.%x0、阀门码.%x1、阀门码.%x2、阀门码.%x3
+合计 8 段，上限 8 段。通过
+核对给定 XML 和程序块清单。需另验导出来源、工程编译、功能及课件授课范围。

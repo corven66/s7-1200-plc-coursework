@@ -1,0 +1,232 @@
+﻿FUNCTION_BLOCK "FB_Fountain"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+   VAR_INPUT
+      StartPB : Bool;
+      StopPB : Bool;
+      Continuous : Bool;
+      Select1 : Bool;
+      Select2 : Bool;
+      Select3 : Bool;
+      Select4 : Bool;
+      Permit : Bool;
+   END_VAR
+   VAR_OUTPUT
+      Valve1 : Bool;
+      Valve2 : Bool;
+      Valve3 : Bool;
+      Valve4 : Bool;
+   END_VAR
+   VAR
+      Running : Bool;
+      SelectedPattern : Int;
+      SelectionInvalid : Bool;
+      ActivePattern : Int;
+      Stage : Int;
+      CycleET : Time;
+      CyclePT : Time;
+      Mask : Byte;
+      CompletedCycles : DInt;
+      StartArmed : Bool;
+      BankB : Bool;
+      TimerA : TON_TIME;
+      TimerB : TON_TIME;
+   END_VAR
+   VAR_TEMP
+      StartPulse : Bool;
+      SelectedPT : Time;
+      TimeA : Time;
+      TimeB : Time;
+   END_VAR
+BEGIN
+    // Accept only one contact of the four-position selector.
+    #SelectedPattern := 0;
+    #SelectedPT := T#0s;
+    IF #Select1 AND NOT #Select2 AND NOT #Select3 AND NOT #Select4 THEN
+        #SelectedPattern := 1;
+        #SelectedPT := T#24s;
+    ELSIF NOT #Select1 AND #Select2 AND NOT #Select3 AND NOT #Select4 THEN
+        #SelectedPattern := 2;
+        #SelectedPT := T#36s;
+    ELSIF NOT #Select1 AND NOT #Select2 AND #Select3 AND NOT #Select4 THEN
+        #SelectedPattern := 3;
+        #SelectedPT := T#45s;
+    ELSIF NOT #Select1 AND NOT #Select2 AND NOT #Select3 AND #Select4 THEN
+        #SelectedPattern := 4;
+        #SelectedPT := T#79s;
+    END_IF;
+    #SelectionInvalid := (#SelectedPattern = 0);
+
+    // A held button at CPU start, during a stop or during protection reset
+    // must be released before another start can be accepted.
+    #StartPulse := #StartPB AND #StartArmed;
+    #StartArmed := NOT #StartPB;
+    IF #StopPB OR NOT #Permit THEN
+        #Running := FALSE;
+    ELSIF NOT #Running AND #StartPulse AND NOT #SelectionInvalid THEN
+        #ActivePattern := #SelectedPattern;
+        #CyclePT := #SelectedPT;
+        #CompletedCycles := 0;
+        // The previous single cycle can have ended as recently as last scan.
+        // Take the other bank so its accumulated time cannot leak into this start.
+        #BankB := NOT #BankB;
+        #Running := TRUE;
+    END_IF;
+
+    // Only one bank times a cycle. Its partner has already reset and can take over
+    // at the next boundary. Both IEC timer instances are called once every scan.
+    #TimerA(IN := #Running AND NOT #BankB, PT := T#79s, ET => #TimeA);
+    #TimerB(IN := #Running AND #BankB, PT := T#79s, ET => #TimeB);
+    IF #BankB THEN
+        #CycleET := #TimeB;
+    ELSE
+        #CycleET := #TimeA;
+    END_IF;
+    IF #Running AND (#CycleET >= #CyclePT) THEN
+        IF #CompletedCycles < DINT#2147483647 THEN
+            #CompletedCycles := #CompletedCycles + 1;
+        END_IF;
+        IF #Continuous AND NOT #SelectionInvalid THEN
+            #ActivePattern := #SelectedPattern;
+            #CyclePT := #SelectedPT;
+            #BankB := NOT #BankB;
+            #CycleET := T#0s;
+        ELSE
+            #Running := FALSE;
+        END_IF;
+    END_IF;
+
+    IF NOT #Running THEN
+        #CycleET := T#0s;
+        #CyclePT := T#0s;
+        #ActivePattern := 0;
+        #Stage := 0;
+        #Mask := BYTE#16#00;
+    ELSE
+        CASE #ActivePattern OF
+            1:
+                IF #CycleET < T#2s THEN
+                    #Stage := 1;
+                    #Mask := BYTE#16#08;
+                ELSIF #CycleET < T#4s THEN
+                    #Stage := 2;
+                    #Mask := BYTE#16#0C;
+                ELSIF #CycleET < T#6s THEN
+                    #Stage := 3;
+                    #Mask := BYTE#16#0E;
+                ELSE
+                    #Stage := 4;
+                    #Mask := BYTE#16#0F;
+                END_IF;
+            2:
+                IF #CycleET < T#2s THEN
+                    #Stage := 1;
+                    #Mask := BYTE#16#01;
+                ELSIF #CycleET < T#4s THEN
+                    #Stage := 2;
+                    #Mask := BYTE#16#03;
+                ELSIF #CycleET < T#6s THEN
+                    #Stage := 3;
+                    #Mask := BYTE#16#07;
+                ELSE
+                    #Stage := 4;
+                    #Mask := BYTE#16#0F;
+                END_IF;
+            3:
+                IF #CycleET < T#3s THEN
+                    #Stage := 1;
+                    #Mask := BYTE#16#05;
+                ELSIF #CycleET < T#6s THEN
+                    #Stage := 2;
+                    #Mask := BYTE#16#0A;
+                ELSIF #CycleET < T#9s THEN
+                    #Stage := 3;
+                    #Mask := BYTE#16#05;
+                ELSIF #CycleET < T#12s THEN
+                    #Stage := 4;
+                    #Mask := BYTE#16#0A;
+                ELSIF #CycleET < T#15s THEN
+                    #Stage := 5;
+                    #Mask := BYTE#16#05;
+                ELSE
+                    #Stage := 6;
+                    #Mask := BYTE#16#0F;
+                END_IF;
+            4:
+                IF #CycleET < T#2s THEN
+                    #Stage := 1;
+                    #Mask := BYTE#16#01;
+                ELSIF #CycleET < T#4s THEN
+                    #Stage := 2;
+                    #Mask := BYTE#16#03;
+                ELSIF #CycleET < T#6s THEN
+                    #Stage := 3;
+                    #Mask := BYTE#16#07;
+                ELSIF #CycleET < T#36s THEN
+                    #Stage := 4;
+                    #Mask := BYTE#16#0F;
+                ELSIF #CycleET < T#38s THEN
+                    #Stage := 5;
+                    #Mask := BYTE#16#0E;
+                ELSIF #CycleET < T#40s THEN
+                    #Stage := 6;
+                    #Mask := BYTE#16#0C;
+                ELSIF #CycleET < T#42s THEN
+                    #Stage := 7;
+                    #Mask := BYTE#16#08;
+                ELSIF #CycleET < T#43s THEN
+                    #Stage := 8;
+                    #Mask := BYTE#16#00;
+                ELSIF #CycleET < T#45s THEN
+                    #Stage := 9;
+                    #Mask := BYTE#16#08;
+                ELSIF #CycleET < T#47s THEN
+                    #Stage := 10;
+                    #Mask := BYTE#16#0C;
+                ELSIF #CycleET < T#49s THEN
+                    #Stage := 11;
+                    #Mask := BYTE#16#0E;
+                ELSE
+                    #Stage := 12;
+                    #Mask := BYTE#16#0F;
+                END_IF;
+            ELSE
+                #Running := FALSE;
+                #CycleET := T#0s;
+                #CyclePT := T#0s;
+                #ActivePattern := 0;
+                #Stage := 0;
+                #Mask := BYTE#16#00;
+        END_CASE;
+    END_IF;
+    #Valve1 := (#Mask AND BYTE#16#01) <> BYTE#16#00;
+    #Valve2 := (#Mask AND BYTE#16#02) <> BYTE#16#00;
+    #Valve3 := (#Mask AND BYTE#16#04) <> BYTE#16#00;
+    #Valve4 := (#Mask AND BYTE#16#08) <> BYTE#16#00;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "DB_Fountain"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+NON_RETAIN
+"FB_Fountain"
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+    "DB_Fountain"(StartPB := "Start",
+                  StopPB := "Stop",
+                  Continuous := "Continuous",
+                  Select1 := "Select1",
+                  Select2 := "Select2",
+                  Select3 := "Select3",
+                  Select4 := "Select4",
+                  Permit := "Permit",
+                  Valve1 => "Valve1",
+                  Valve2 => "Valve2",
+                  Valve3 => "Valve3",
+                  Valve4 => "Valve4");
+END_ORGANIZATION_BLOCK

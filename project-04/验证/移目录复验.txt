@@ -1,0 +1,17 @@
+﻿open 五工位装卸料小车
+Protection=None Access=FullAccess
+Compile 五工位装卸料小车控制站 Success errors=0 warnings=0
+Compile 五工位装卸料小车操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+retrieve 五工位装卸料小车
+Protection=None Access=FullAccess
+Compile 五工位装卸料小车控制站 Success errors=0 warnings=0
+Compile 五工位装卸料小车操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+PASS

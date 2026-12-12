@@ -1,0 +1,3 @@
+﻿{"result": "PASS", "total_test_sequences": 1039, "total_compared_scans": 8950, "compiled_networks": 6}
+57344 cases passed
+PASS

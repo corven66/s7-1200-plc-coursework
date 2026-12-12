@@ -1,0 +1,17 @@
+﻿open 三层货梯外呼控制
+Protection=None Access=FullAccess
+Compile 三层货梯外呼控制控制站 Success errors=0 warnings=0
+Compile 三层货梯外呼控制操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+retrieve 三层货梯外呼控制
+Protection=None Access=FullAccess
+Compile 三层货梯外呼控制控制站 Success errors=0 warnings=0
+Compile 三层货梯外呼控制操作站 Success errors=0 warnings=0
+Block 控制逻辑 1 LAD
+Block 控制实例 1 DB
+Block 主程序 1 LAD
+HMI 设备总览
+PASS

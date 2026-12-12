@@ -1,0 +1,17 @@
+﻿open 彩灯广告屏
+Protection=None Access=FullAccess
+Compile 彩灯控制站 Success errors=0 warnings=0
+Compile 广告屏操作站 Success errors=0 warnings=0
+Block 广告屏控制 1 LAD
+Block 广告屏实例 1 DB
+Block 主程序 1 LAD
+HMI 彩灯总览
+retrieve 彩灯广告屏
+Protection=None Access=FullAccess
+Compile 彩灯控制站 Success errors=0 warnings=0
+Compile 广告屏操作站 Success errors=0 warnings=0
+Block 广告屏控制 1 LAD
+Block 广告屏实例 1 DB
+Block 主程序 1 LAD
+HMI 彩灯总览
+PASS

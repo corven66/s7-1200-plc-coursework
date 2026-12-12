@@ -1,0 +1,5245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <DocumentInfo>
+    <Created>2026-12-12T02:00:48.7434889Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, G220, S200, S210</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>1.0</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="启动按钮" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">启动按钮，按下为 1</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="停止按钮" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">停止按钮，按下为 1</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="连续方式" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">1 连续运行，0 单周期</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="选择花样一" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">花样 1 选择接点</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="选择花样二" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">花样 2 选择接点</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="选择花样三" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">花样 3 选择接点</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="选择花样四" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">花样 4 选择接点</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="运行许可" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">运行许可，失效当扫停机</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+  <Section Name="Output">
+    <Member Name="一号阀" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">阀 1 输出，1 开启</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="二号阀" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">阀 2 输出，1 开启</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="三号阀" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">阀 3 输出，1 开启</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="四号阀" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">阀 4 输出，1 开启</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="正在运行" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">程序运行状态</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="候选花样" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">选择开关当前给出的唯一花样，0 表示无效</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="选档无效" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">选择开关全断或多位同时接通</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="执行花样" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本轮已锁存花样</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="阶段号" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本轮花样阶段，停机为 0</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="周期用时" Datatype="Time" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本轮已用时间</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="周期设定" Datatype="Time" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本轮锁存周期</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="阀门码" Datatype="Byte" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">低四位自低至高依次对应阀 1 至阀 4</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="完成周期数" Datatype="DInt" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">自接受启动以来完整结束的周期数</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="启动已就绪" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">上一扫描按钮已松开</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="使用乙计时器" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">0 选择甲计时器，1 选择乙计时器</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="甲计时器" Datatype="TON_TIME" Version="1.0" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">甲计时器 多重实例</MultiLanguageText>
+      </Comment>
+      <Sections>
+        <Section Name="None">
+          <Member Name="PT" Datatype="Time" />
+          <Member Name="ET" Datatype="Time" />
+          <Member Name="IN" Datatype="Bool" />
+          <Member Name="Q" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="乙计时器" Datatype="TON_TIME" Version="1.0" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">乙计时器 多重实例</MultiLanguageText>
+      </Comment>
+      <Sections>
+        <Section Name="None">
+          <Member Name="PT" Datatype="Time" />
+          <Member Name="ET" Datatype="Time" />
+          <Member Name="IN" Datatype="Bool" />
+          <Member Name="Q" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+  <Section Name="Temp">
+    <Member Name="启动脉冲" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">启动新按下沿，仅一拍</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="候选周期" Datatype="Time">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">候选花样所对应的周期</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="甲计时用时" Datatype="Time">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">甲计时器 的已用时间输出</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="乙计时用时" Datatype="Time">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">乙计时器 的已用时间输出</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="接受启动" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本扫描接受启动</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="周期到达" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本扫描到达本轮终点</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="进入下一周期" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">本扫描进入下一个连续周期</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+  <Section Name="Constant" />
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>喷泉控制</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+      <UDABlockProperties />
+      <UDAEnableTagReadback>false</UDAEnableTagReadback>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text>四种花样喷泉的选择、双定时器换周、阶段控制及阀输出。</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="TypedConstant" UId="21">
+      <Constant>
+        <ConstantValue>INT#0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="22">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="23">
+      <Constant>
+        <ConstantValue>T#0s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="24">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="25">
+      <Symbol>
+        <Component Name="选择花样一" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="选择花样二" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="27">
+      <Symbol>
+        <Component Name="选择花样三" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="28">
+      <Symbol>
+        <Component Name="选择花样四" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="29">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="30">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="31">
+      <Constant>
+        <ConstantValue>T#24s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="32">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="33">
+      <Symbol>
+        <Component Name="选择花样一" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="34">
+      <Symbol>
+        <Component Name="选择花样二" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="35">
+      <Symbol>
+        <Component Name="选择花样三" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="36">
+      <Symbol>
+        <Component Name="选择花样四" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="37">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="38">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="39">
+      <Constant>
+        <ConstantValue>T#36s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="40">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="41">
+      <Symbol>
+        <Component Name="选择花样一" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="42">
+      <Symbol>
+        <Component Name="选择花样二" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="43">
+      <Symbol>
+        <Component Name="选择花样三" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="44">
+      <Symbol>
+        <Component Name="选择花样四" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="45">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="46">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="47">
+      <Constant>
+        <ConstantValue>T#45s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="48">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="49">
+      <Symbol>
+        <Component Name="选择花样一" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="50">
+      <Symbol>
+        <Component Name="选择花样二" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="51">
+      <Symbol>
+        <Component Name="选择花样三" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="52">
+      <Symbol>
+        <Component Name="选择花样四" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="53">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="54">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="55">
+      <Constant>
+        <ConstantValue>T#79s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="56">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="57">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="58">
+      <Constant>
+        <ConstantValue>INT#0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="59">
+      <Symbol>
+        <Component Name="选档无效" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="60">
+      <Symbol>
+        <Component Name="启动按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="61">
+      <Symbol>
+        <Component Name="启动已就绪" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="62">
+      <Symbol>
+        <Component Name="启动脉冲" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="63">
+      <Symbol>
+        <Component Name="启动按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="64">
+      <Symbol>
+        <Component Name="启动已就绪" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="65">
+      <Symbol>
+        <Component Name="停止按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="66">
+      <Symbol>
+        <Component Name="运行许可" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="67">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="68">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="69">
+      <Symbol>
+        <Component Name="运行许可" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="70">
+      <Symbol>
+        <Component Name="停止按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="71">
+      <Symbol>
+        <Component Name="启动脉冲" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="72">
+      <Symbol>
+        <Component Name="选档无效" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="73">
+      <Symbol>
+        <Component Name="接受启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="74">
+      <Symbol>
+        <Component Name="接受启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="75">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="76">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="77">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="78">
+      <Symbol>
+        <Component Name="周期设定" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="79">
+      <Constant>
+        <ConstantValue>DINT#0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="80">
+      <Symbol>
+        <Component Name="完成周期数" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="81">
+      <Symbol>
+        <Component Name="接受启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="82">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Part Name="Move" UId="83" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="84" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="85" />
+    <Part Name="Contact" UId="86">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="87">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="88">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="89" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="90" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="91">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="92" />
+    <Part Name="Contact" UId="93">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="94">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="95" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="96" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="97">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="98">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="99" />
+    <Part Name="Contact" UId="100">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="101" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="102" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="103">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="104">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="105">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="106" />
+    <Part Name="Move" UId="107" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="108" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="109">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="110" />
+    <Part Name="Contact" UId="111" />
+    <Part Name="Contact" UId="112" />
+    <Part Name="Coil" UId="113" />
+    <Part Name="Contact" UId="114">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Coil" UId="115" />
+    <Part Name="Contact" UId="116" />
+    <Part Name="Contact" UId="117">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="O" UId="118">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="RCoil" UId="119" />
+    <Part Name="Contact" UId="120">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="121" />
+    <Part Name="Contact" UId="122">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="123" />
+    <Part Name="Contact" UId="124">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Coil" UId="125" />
+    <Part Name="Contact" UId="126" />
+    <Part Name="Move" UId="127" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="128" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="129" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="130" />
+    <Part Name="SCoil" UId="131" />
+  </Parts>
+  <Wires>
+    <Wire UId="132">
+      <Powerrail />
+      <NameCon UId="83" Name="en" />
+      <NameCon UId="84" Name="en" />
+      <NameCon UId="85" Name="in" />
+      <NameCon UId="91" Name="in" />
+      <NameCon UId="97" Name="in" />
+      <NameCon UId="103" Name="in" />
+      <NameCon UId="109" Name="pre" />
+      <NameCon UId="111" Name="in" />
+      <NameCon UId="114" Name="in" />
+      <NameCon UId="116" Name="in" />
+      <NameCon UId="117" Name="in" />
+      <NameCon UId="120" Name="in" />
+      <NameCon UId="126" Name="in" />
+      <NameCon UId="130" Name="in" />
+    </Wire>
+    <Wire UId="133">
+      <IdentCon UId="21" />
+      <NameCon UId="83" Name="in" />
+    </Wire>
+    <Wire UId="134">
+      <NameCon UId="83" Name="out1" />
+      <IdentCon UId="22" />
+    </Wire>
+    <Wire UId="135">
+      <IdentCon UId="23" />
+      <NameCon UId="84" Name="in" />
+    </Wire>
+    <Wire UId="136">
+      <NameCon UId="84" Name="out1" />
+      <IdentCon UId="24" />
+    </Wire>
+    <Wire UId="137">
+      <IdentCon UId="25" />
+      <NameCon UId="85" Name="operand" />
+    </Wire>
+    <Wire UId="138">
+      <IdentCon UId="26" />
+      <NameCon UId="86" Name="operand" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="85" Name="out" />
+      <NameCon UId="86" Name="in" />
+    </Wire>
+    <Wire UId="140">
+      <IdentCon UId="27" />
+      <NameCon UId="87" Name="operand" />
+    </Wire>
+    <Wire UId="141">
+      <NameCon UId="86" Name="out" />
+      <NameCon UId="87" Name="in" />
+    </Wire>
+    <Wire UId="142">
+      <IdentCon UId="28" />
+      <NameCon UId="88" Name="operand" />
+    </Wire>
+    <Wire UId="143">
+      <NameCon UId="87" Name="out" />
+      <NameCon UId="88" Name="in" />
+    </Wire>
+    <Wire UId="144">
+      <NameCon UId="88" Name="out" />
+      <NameCon UId="89" Name="en" />
+      <NameCon UId="90" Name="en" />
+    </Wire>
+    <Wire UId="145">
+      <IdentCon UId="29" />
+      <NameCon UId="89" Name="in" />
+    </Wire>
+    <Wire UId="146">
+      <NameCon UId="89" Name="out1" />
+      <IdentCon UId="30" />
+    </Wire>
+    <Wire UId="147">
+      <IdentCon UId="31" />
+      <NameCon UId="90" Name="in" />
+    </Wire>
+    <Wire UId="148">
+      <NameCon UId="90" Name="out1" />
+      <IdentCon UId="32" />
+    </Wire>
+    <Wire UId="149">
+      <IdentCon UId="33" />
+      <NameCon UId="91" Name="operand" />
+    </Wire>
+    <Wire UId="150">
+      <IdentCon UId="34" />
+      <NameCon UId="92" Name="operand" />
+    </Wire>
+    <Wire UId="151">
+      <NameCon UId="91" Name="out" />
+      <NameCon UId="92" Name="in" />
+    </Wire>
+    <Wire UId="152">
+      <IdentCon UId="35" />
+      <NameCon UId="93" Name="operand" />
+    </Wire>
+    <Wire UId="153">
+      <NameCon UId="92" Name="out" />
+      <NameCon UId="93" Name="in" />
+    </Wire>
+    <Wire UId="154">
+      <IdentCon UId="36" />
+      <NameCon UId="94" Name="operand" />
+    </Wire>
+    <Wire UId="155">
+      <NameCon UId="93" Name="out" />
+      <NameCon UId="94" Name="in" />
+    </Wire>
+    <Wire UId="156">
+      <NameCon UId="94" Name="out" />
+      <NameCon UId="95" Name="en" />
+      <NameCon UId="96" Name="en" />
+    </Wire>
+    <Wire UId="157">
+      <IdentCon UId="37" />
+      <NameCon UId="95" Name="in" />
+    </Wire>
+    <Wire UId="158">
+      <NameCon UId="95" Name="out1" />
+      <IdentCon UId="38" />
+    </Wire>
+    <Wire UId="159">
+      <IdentCon UId="39" />
+      <NameCon UId="96" Name="in" />
+    </Wire>
+    <Wire UId="160">
+      <NameCon UId="96" Name="out1" />
+      <IdentCon UId="40" />
+    </Wire>
+    <Wire UId="161">
+      <IdentCon UId="41" />
+      <NameCon UId="97" Name="operand" />
+    </Wire>
+    <Wire UId="162">
+      <IdentCon UId="42" />
+      <NameCon UId="98" Name="operand" />
+    </Wire>
+    <Wire UId="163">
+      <NameCon UId="97" Name="out" />
+      <NameCon UId="98" Name="in" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="43" />
+      <NameCon UId="99" Name="operand" />
+    </Wire>
+    <Wire UId="165">
+      <NameCon UId="98" Name="out" />
+      <NameCon UId="99" Name="in" />
+    </Wire>
+    <Wire UId="166">
+      <IdentCon UId="44" />
+      <NameCon UId="100" Name="operand" />
+    </Wire>
+    <Wire UId="167">
+      <NameCon UId="99" Name="out" />
+      <NameCon UId="100" Name="in" />
+    </Wire>
+    <Wire UId="168">
+      <NameCon UId="100" Name="out" />
+      <NameCon UId="101" Name="en" />
+      <NameCon UId="102" Name="en" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="45" />
+      <NameCon UId="101" Name="in" />
+    </Wire>
+    <Wire UId="170">
+      <NameCon UId="101" Name="out1" />
+      <IdentCon UId="46" />
+    </Wire>
+    <Wire UId="171">
+      <IdentCon UId="47" />
+      <NameCon UId="102" Name="in" />
+    </Wire>
+    <Wire UId="172">
+      <NameCon UId="102" Name="out1" />
+      <IdentCon UId="48" />
+    </Wire>
+    <Wire UId="173">
+      <IdentCon UId="49" />
+      <NameCon UId="103" Name="operand" />
+    </Wire>
+    <Wire UId="174">
+      <IdentCon UId="50" />
+      <NameCon UId="104" Name="operand" />
+    </Wire>
+    <Wire UId="175">
+      <NameCon UId="103" Name="out" />
+      <NameCon UId="104" Name="in" />
+    </Wire>
+    <Wire UId="176">
+      <IdentCon UId="51" />
+      <NameCon UId="105" Name="operand" />
+    </Wire>
+    <Wire UId="177">
+      <NameCon UId="104" Name="out" />
+      <NameCon UId="105" Name="in" />
+    </Wire>
+    <Wire UId="178">
+      <IdentCon UId="52" />
+      <NameCon UId="106" Name="operand" />
+    </Wire>
+    <Wire UId="179">
+      <NameCon UId="105" Name="out" />
+      <NameCon UId="106" Name="in" />
+    </Wire>
+    <Wire UId="180">
+      <NameCon UId="106" Name="out" />
+      <NameCon UId="107" Name="en" />
+      <NameCon UId="108" Name="en" />
+    </Wire>
+    <Wire UId="181">
+      <IdentCon UId="53" />
+      <NameCon UId="107" Name="in" />
+    </Wire>
+    <Wire UId="182">
+      <NameCon UId="107" Name="out1" />
+      <IdentCon UId="54" />
+    </Wire>
+    <Wire UId="183">
+      <IdentCon UId="55" />
+      <NameCon UId="108" Name="in" />
+    </Wire>
+    <Wire UId="184">
+      <NameCon UId="108" Name="out1" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="185">
+      <IdentCon UId="57" />
+      <NameCon UId="109" Name="in1" />
+    </Wire>
+    <Wire UId="186">
+      <IdentCon UId="58" />
+      <NameCon UId="109" Name="in2" />
+    </Wire>
+    <Wire UId="187">
+      <IdentCon UId="59" />
+      <NameCon UId="110" Name="operand" />
+    </Wire>
+    <Wire UId="188">
+      <NameCon UId="109" Name="out" />
+      <NameCon UId="110" Name="in" />
+    </Wire>
+    <Wire UId="189">
+      <IdentCon UId="60" />
+      <NameCon UId="111" Name="operand" />
+    </Wire>
+    <Wire UId="190">
+      <IdentCon UId="61" />
+      <NameCon UId="112" Name="operand" />
+    </Wire>
+    <Wire UId="191">
+      <NameCon UId="111" Name="out" />
+      <NameCon UId="112" Name="in" />
+    </Wire>
+    <Wire UId="192">
+      <IdentCon UId="62" />
+      <NameCon UId="113" Name="operand" />
+    </Wire>
+    <Wire UId="193">
+      <NameCon UId="112" Name="out" />
+      <NameCon UId="113" Name="in" />
+    </Wire>
+    <Wire UId="194">
+      <IdentCon UId="63" />
+      <NameCon UId="114" Name="operand" />
+    </Wire>
+    <Wire UId="195">
+      <IdentCon UId="64" />
+      <NameCon UId="115" Name="operand" />
+    </Wire>
+    <Wire UId="196">
+      <NameCon UId="114" Name="out" />
+      <NameCon UId="115" Name="in" />
+    </Wire>
+    <Wire UId="197">
+      <IdentCon UId="65" />
+      <NameCon UId="116" Name="operand" />
+    </Wire>
+    <Wire UId="198">
+      <IdentCon UId="66" />
+      <NameCon UId="117" Name="operand" />
+    </Wire>
+    <Wire UId="199">
+      <NameCon UId="116" Name="out" />
+      <NameCon UId="118" Name="in1" />
+    </Wire>
+    <Wire UId="200">
+      <NameCon UId="117" Name="out" />
+      <NameCon UId="118" Name="in2" />
+    </Wire>
+    <Wire UId="201">
+      <IdentCon UId="67" />
+      <NameCon UId="119" Name="operand" />
+    </Wire>
+    <Wire UId="202">
+      <NameCon UId="118" Name="out" />
+      <NameCon UId="119" Name="in" />
+    </Wire>
+    <Wire UId="203">
+      <IdentCon UId="68" />
+      <NameCon UId="120" Name="operand" />
+    </Wire>
+    <Wire UId="204">
+      <IdentCon UId="69" />
+      <NameCon UId="121" Name="operand" />
+    </Wire>
+    <Wire UId="205">
+      <NameCon UId="120" Name="out" />
+      <NameCon UId="121" Name="in" />
+    </Wire>
+    <Wire UId="206">
+      <IdentCon UId="70" />
+      <NameCon UId="122" Name="operand" />
+    </Wire>
+    <Wire UId="207">
+      <NameCon UId="121" Name="out" />
+      <NameCon UId="122" Name="in" />
+    </Wire>
+    <Wire UId="208">
+      <IdentCon UId="71" />
+      <NameCon UId="123" Name="operand" />
+    </Wire>
+    <Wire UId="209">
+      <NameCon UId="122" Name="out" />
+      <NameCon UId="123" Name="in" />
+    </Wire>
+    <Wire UId="210">
+      <IdentCon UId="72" />
+      <NameCon UId="124" Name="operand" />
+    </Wire>
+    <Wire UId="211">
+      <NameCon UId="123" Name="out" />
+      <NameCon UId="124" Name="in" />
+    </Wire>
+    <Wire UId="212">
+      <IdentCon UId="73" />
+      <NameCon UId="125" Name="operand" />
+    </Wire>
+    <Wire UId="213">
+      <NameCon UId="124" Name="out" />
+      <NameCon UId="125" Name="in" />
+    </Wire>
+    <Wire UId="214">
+      <IdentCon UId="74" />
+      <NameCon UId="126" Name="operand" />
+    </Wire>
+    <Wire UId="215">
+      <NameCon UId="126" Name="out" />
+      <NameCon UId="127" Name="en" />
+      <NameCon UId="128" Name="en" />
+      <NameCon UId="129" Name="en" />
+    </Wire>
+    <Wire UId="216">
+      <IdentCon UId="75" />
+      <NameCon UId="127" Name="in" />
+    </Wire>
+    <Wire UId="217">
+      <NameCon UId="127" Name="out1" />
+      <IdentCon UId="76" />
+    </Wire>
+    <Wire UId="218">
+      <IdentCon UId="77" />
+      <NameCon UId="128" Name="in" />
+    </Wire>
+    <Wire UId="219">
+      <NameCon UId="128" Name="out1" />
+      <IdentCon UId="78" />
+    </Wire>
+    <Wire UId="220">
+      <IdentCon UId="79" />
+      <NameCon UId="129" Name="in" />
+    </Wire>
+    <Wire UId="221">
+      <NameCon UId="129" Name="out1" />
+      <IdentCon UId="80" />
+    </Wire>
+    <Wire UId="222">
+      <IdentCon UId="81" />
+      <NameCon UId="130" Name="operand" />
+    </Wire>
+    <Wire UId="223">
+      <IdentCon UId="82" />
+      <NameCon UId="131" Name="operand" />
+    </Wire>
+    <Wire UId="224">
+      <NameCon UId="130" Name="out" />
+      <NameCon UId="131" Name="in" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>清零本扫描的候选花样和周期。仅选花样 1 时登记 24 s 周期。仅选花样 2 时登记 36 s 周期。仅选花样 3 时登记 45 s 周期。仅选花样 4 时登记 79 s 周期。判定选档无效。识别启动按钮的新按下沿。按钮松开后重新允许启动。停止按钮或运行许可失效时立即停机。待机且许可、选档均有效时接受启动。新启动时锁存花样和周期，并清零完成次数。置位运行状态。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>选择花样、允许启动与停止</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="8" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LocalVariable" UId="21">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="22">
+      <Symbol>
+        <Component Name="接受启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="23">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="24">
+      <Symbol>
+        <Component Name="接受启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="25">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="27">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="28">
+      <Constant>
+        <ConstantValue>T#79s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="29">
+      <Symbol>
+        <Component Name="甲计时用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="30">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="31">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="32">
+      <Constant>
+        <ConstantValue>T#79s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="33">
+      <Symbol>
+        <Component Name="乙计时用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="34">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="35">
+      <Symbol>
+        <Component Name="甲计时用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="36">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="37">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="38">
+      <Symbol>
+        <Component Name="乙计时用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="39">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="40">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="41">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="42">
+      <Symbol>
+        <Component Name="周期设定" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="43">
+      <Symbol>
+        <Component Name="周期到达" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="44">
+      <Symbol>
+        <Component Name="周期到达" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="45">
+      <Symbol>
+        <Component Name="完成周期数" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="46">
+      <Constant>
+        <ConstantValue>DINT#2147483647</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="47">
+      <Symbol>
+        <Component Name="完成周期数" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="48">
+      <Constant>
+        <ConstantValue>DINT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="49">
+      <Symbol>
+        <Component Name="完成周期数" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="50">
+      <Symbol>
+        <Component Name="周期到达" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="51">
+      <Symbol>
+        <Component Name="连续方式" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="52">
+      <Symbol>
+        <Component Name="选档无效" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="53">
+      <Symbol>
+        <Component Name="进入下一周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="54">
+      <Symbol>
+        <Component Name="进入下一周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="55">
+      <Symbol>
+        <Component Name="候选花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="56">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="57">
+      <Symbol>
+        <Component Name="候选周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="58">
+      <Symbol>
+        <Component Name="周期设定" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="59">
+      <Constant>
+        <ConstantValue>T#0s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="60">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="61">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="62">
+      <Symbol>
+        <Component Name="进入下一周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="63">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="64">
+      <Symbol>
+        <Component Name="进入下一周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="65">
+      <Symbol>
+        <Component Name="使用乙计时器" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="66">
+      <Symbol>
+        <Component Name="周期到达" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="67">
+      <Symbol>
+        <Component Name="进入下一周期" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="68">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="69">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="70">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="71">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="72">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="73">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="74">
+      <Symbol>
+        <Component Name="正在运行" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="75">
+      <Constant>
+        <ConstantValue>T#0s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="76">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="77">
+      <Symbol>
+        <Component Name="周期设定" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="78">
+      <Constant>
+        <ConstantValue>INT#0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="79">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="80">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="81">
+      <Constant>
+        <ConstantValue>BYTE#16#00</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="82">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="83" />
+    <Part Name="Contact" UId="84">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="85">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="86" />
+    <Part Name="O" UId="87">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="88" />
+    <Part Name="Contact" UId="89" />
+    <Part Name="Contact" UId="90">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="TON" Version="1.0" UId="91">
+      <Instance Scope="LocalVariable" UId="92">
+        <Component Name="甲计时器" />
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="93" />
+    <Part Name="Contact" UId="94" />
+    <Part Name="TON" Version="1.0" UId="95">
+      <Instance Scope="LocalVariable" UId="96">
+        <Component Name="乙计时器" />
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="97">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="98" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="99" />
+    <Part Name="Move" UId="100" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="101" />
+    <Part Name="Ge" UId="102">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="103" />
+    <Part Name="Contact" UId="104" />
+    <Part Name="Lt" UId="105">
+      <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+    </Part>
+    <Part Name="Add" UId="106" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="107" />
+    <Part Name="Contact" UId="108" />
+    <Part Name="Contact" UId="109">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Coil" UId="110" />
+    <Part Name="Contact" UId="111" />
+    <Part Name="Move" UId="112" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="113" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="114" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="115" />
+    <Part Name="Contact" UId="116">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="117">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="118" />
+    <Part Name="O" UId="119">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="120" />
+    <Part Name="Contact" UId="121" />
+    <Part Name="Contact" UId="122">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="RCoil" UId="123" />
+    <Part Name="Lt" UId="124">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Gt" UId="125">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="O" UId="126">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="RCoil" UId="127" />
+    <Part Name="Contact" UId="128">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="129" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="130" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="131" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="132">
+      <Powerrail />
+      <NameCon UId="83" Name="in" />
+      <NameCon UId="85" Name="in" />
+      <NameCon UId="89" Name="in" />
+      <NameCon UId="93" Name="in" />
+      <NameCon UId="97" Name="in" />
+      <NameCon UId="99" Name="in" />
+      <NameCon UId="101" Name="in" />
+      <NameCon UId="104" Name="in" />
+      <NameCon UId="107" Name="in" />
+      <NameCon UId="111" Name="in" />
+      <NameCon UId="115" Name="in" />
+      <NameCon UId="117" Name="in" />
+      <NameCon UId="121" Name="in" />
+      <NameCon UId="124" Name="pre" />
+      <NameCon UId="125" Name="pre" />
+      <NameCon UId="128" Name="in" />
+    </Wire>
+    <Wire UId="133">
+      <IdentCon UId="21" />
+      <NameCon UId="83" Name="operand" />
+    </Wire>
+    <Wire UId="134">
+      <IdentCon UId="22" />
+      <NameCon UId="84" Name="operand" />
+    </Wire>
+    <Wire UId="135">
+      <NameCon UId="83" Name="out" />
+      <NameCon UId="84" Name="in" />
+    </Wire>
+    <Wire UId="136">
+      <IdentCon UId="23" />
+      <NameCon UId="85" Name="operand" />
+    </Wire>
+    <Wire UId="137">
+      <IdentCon UId="24" />
+      <NameCon UId="86" Name="operand" />
+    </Wire>
+    <Wire UId="138">
+      <NameCon UId="85" Name="out" />
+      <NameCon UId="86" Name="in" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="84" Name="out" />
+      <NameCon UId="87" Name="in1" />
+    </Wire>
+    <Wire UId="140">
+      <NameCon UId="86" Name="out" />
+      <NameCon UId="87" Name="in2" />
+    </Wire>
+    <Wire UId="141">
+      <IdentCon UId="25" />
+      <NameCon UId="88" Name="operand" />
+    </Wire>
+    <Wire UId="142">
+      <NameCon UId="87" Name="out" />
+      <NameCon UId="88" Name="in" />
+    </Wire>
+    <Wire UId="143">
+      <IdentCon UId="26" />
+      <NameCon UId="89" Name="operand" />
+    </Wire>
+    <Wire UId="144">
+      <IdentCon UId="27" />
+      <NameCon UId="90" Name="operand" />
+    </Wire>
+    <Wire UId="145">
+      <NameCon UId="89" Name="out" />
+      <NameCon UId="90" Name="in" />
+    </Wire>
+    <Wire UId="146">
+      <NameCon UId="90" Name="out" />
+      <NameCon UId="91" Name="IN" />
+    </Wire>
+    <Wire UId="147">
+      <IdentCon UId="28" />
+      <NameCon UId="91" Name="PT" />
+    </Wire>
+    <Wire UId="148">
+      <NameCon UId="91" Name="ET" />
+      <IdentCon UId="29" />
+    </Wire>
+    <Wire UId="149">
+      <IdentCon UId="30" />
+      <NameCon UId="93" Name="operand" />
+    </Wire>
+    <Wire UId="150">
+      <IdentCon UId="31" />
+      <NameCon UId="94" Name="operand" />
+    </Wire>
+    <Wire UId="151">
+      <NameCon UId="93" Name="out" />
+      <NameCon UId="94" Name="in" />
+    </Wire>
+    <Wire UId="152">
+      <NameCon UId="94" Name="out" />
+      <NameCon UId="95" Name="IN" />
+    </Wire>
+    <Wire UId="153">
+      <IdentCon UId="32" />
+      <NameCon UId="95" Name="PT" />
+    </Wire>
+    <Wire UId="154">
+      <NameCon UId="95" Name="ET" />
+      <IdentCon UId="33" />
+    </Wire>
+    <Wire UId="155">
+      <IdentCon UId="34" />
+      <NameCon UId="97" Name="operand" />
+    </Wire>
+    <Wire UId="156">
+      <NameCon UId="97" Name="out" />
+      <NameCon UId="98" Name="en" />
+    </Wire>
+    <Wire UId="157">
+      <IdentCon UId="35" />
+      <NameCon UId="98" Name="in" />
+    </Wire>
+    <Wire UId="158">
+      <NameCon UId="98" Name="out1" />
+      <IdentCon UId="36" />
+    </Wire>
+    <Wire UId="159">
+      <IdentCon UId="37" />
+      <NameCon UId="99" Name="operand" />
+    </Wire>
+    <Wire UId="160">
+      <NameCon UId="99" Name="out" />
+      <NameCon UId="100" Name="en" />
+    </Wire>
+    <Wire UId="161">
+      <IdentCon UId="38" />
+      <NameCon UId="100" Name="in" />
+    </Wire>
+    <Wire UId="162">
+      <NameCon UId="100" Name="out1" />
+      <IdentCon UId="39" />
+    </Wire>
+    <Wire UId="163">
+      <IdentCon UId="40" />
+      <NameCon UId="101" Name="operand" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="41" />
+      <NameCon UId="102" Name="in1" />
+    </Wire>
+    <Wire UId="165">
+      <IdentCon UId="42" />
+      <NameCon UId="102" Name="in2" />
+    </Wire>
+    <Wire UId="166">
+      <NameCon UId="101" Name="out" />
+      <NameCon UId="102" Name="pre" />
+    </Wire>
+    <Wire UId="167">
+      <IdentCon UId="43" />
+      <NameCon UId="103" Name="operand" />
+    </Wire>
+    <Wire UId="168">
+      <NameCon UId="102" Name="out" />
+      <NameCon UId="103" Name="in" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="44" />
+      <NameCon UId="104" Name="operand" />
+    </Wire>
+    <Wire UId="170">
+      <IdentCon UId="45" />
+      <NameCon UId="105" Name="in1" />
+    </Wire>
+    <Wire UId="171">
+      <IdentCon UId="46" />
+      <NameCon UId="105" Name="in2" />
+    </Wire>
+    <Wire UId="172">
+      <NameCon UId="104" Name="out" />
+      <NameCon UId="105" Name="pre" />
+    </Wire>
+    <Wire UId="173">
+      <NameCon UId="105" Name="out" />
+      <NameCon UId="106" Name="en" />
+    </Wire>
+    <Wire UId="174">
+      <IdentCon UId="47" />
+      <NameCon UId="106" Name="in1" />
+    </Wire>
+    <Wire UId="175">
+      <IdentCon UId="48" />
+      <NameCon UId="106" Name="in2" />
+    </Wire>
+    <Wire UId="176">
+      <NameCon UId="106" Name="out" />
+      <IdentCon UId="49" />
+    </Wire>
+    <Wire UId="177">
+      <IdentCon UId="50" />
+      <NameCon UId="107" Name="operand" />
+    </Wire>
+    <Wire UId="178">
+      <IdentCon UId="51" />
+      <NameCon UId="108" Name="operand" />
+    </Wire>
+    <Wire UId="179">
+      <NameCon UId="107" Name="out" />
+      <NameCon UId="108" Name="in" />
+    </Wire>
+    <Wire UId="180">
+      <IdentCon UId="52" />
+      <NameCon UId="109" Name="operand" />
+    </Wire>
+    <Wire UId="181">
+      <NameCon UId="108" Name="out" />
+      <NameCon UId="109" Name="in" />
+    </Wire>
+    <Wire UId="182">
+      <IdentCon UId="53" />
+      <NameCon UId="110" Name="operand" />
+    </Wire>
+    <Wire UId="183">
+      <NameCon UId="109" Name="out" />
+      <NameCon UId="110" Name="in" />
+    </Wire>
+    <Wire UId="184">
+      <IdentCon UId="54" />
+      <NameCon UId="111" Name="operand" />
+    </Wire>
+    <Wire UId="185">
+      <NameCon UId="111" Name="out" />
+      <NameCon UId="112" Name="en" />
+      <NameCon UId="113" Name="en" />
+      <NameCon UId="114" Name="en" />
+    </Wire>
+    <Wire UId="186">
+      <IdentCon UId="55" />
+      <NameCon UId="112" Name="in" />
+    </Wire>
+    <Wire UId="187">
+      <NameCon UId="112" Name="out1" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="188">
+      <IdentCon UId="57" />
+      <NameCon UId="113" Name="in" />
+    </Wire>
+    <Wire UId="189">
+      <NameCon UId="113" Name="out1" />
+      <IdentCon UId="58" />
+    </Wire>
+    <Wire UId="190">
+      <IdentCon UId="59" />
+      <NameCon UId="114" Name="in" />
+    </Wire>
+    <Wire UId="191">
+      <NameCon UId="114" Name="out1" />
+      <IdentCon UId="60" />
+    </Wire>
+    <Wire UId="192">
+      <IdentCon UId="61" />
+      <NameCon UId="115" Name="operand" />
+    </Wire>
+    <Wire UId="193">
+      <IdentCon UId="62" />
+      <NameCon UId="116" Name="operand" />
+    </Wire>
+    <Wire UId="194">
+      <NameCon UId="115" Name="out" />
+      <NameCon UId="116" Name="in" />
+    </Wire>
+    <Wire UId="195">
+      <IdentCon UId="63" />
+      <NameCon UId="117" Name="operand" />
+    </Wire>
+    <Wire UId="196">
+      <IdentCon UId="64" />
+      <NameCon UId="118" Name="operand" />
+    </Wire>
+    <Wire UId="197">
+      <NameCon UId="117" Name="out" />
+      <NameCon UId="118" Name="in" />
+    </Wire>
+    <Wire UId="198">
+      <NameCon UId="116" Name="out" />
+      <NameCon UId="119" Name="in1" />
+    </Wire>
+    <Wire UId="199">
+      <NameCon UId="118" Name="out" />
+      <NameCon UId="119" Name="in2" />
+    </Wire>
+    <Wire UId="200">
+      <IdentCon UId="65" />
+      <NameCon UId="120" Name="operand" />
+    </Wire>
+    <Wire UId="201">
+      <NameCon UId="119" Name="out" />
+      <NameCon UId="120" Name="in" />
+    </Wire>
+    <Wire UId="202">
+      <IdentCon UId="66" />
+      <NameCon UId="121" Name="operand" />
+    </Wire>
+    <Wire UId="203">
+      <IdentCon UId="67" />
+      <NameCon UId="122" Name="operand" />
+    </Wire>
+    <Wire UId="204">
+      <NameCon UId="121" Name="out" />
+      <NameCon UId="122" Name="in" />
+    </Wire>
+    <Wire UId="205">
+      <IdentCon UId="68" />
+      <NameCon UId="123" Name="operand" />
+    </Wire>
+    <Wire UId="206">
+      <NameCon UId="122" Name="out" />
+      <NameCon UId="123" Name="in" />
+    </Wire>
+    <Wire UId="207">
+      <IdentCon UId="69" />
+      <NameCon UId="124" Name="in1" />
+    </Wire>
+    <Wire UId="208">
+      <IdentCon UId="70" />
+      <NameCon UId="124" Name="in2" />
+    </Wire>
+    <Wire UId="209">
+      <IdentCon UId="71" />
+      <NameCon UId="125" Name="in1" />
+    </Wire>
+    <Wire UId="210">
+      <IdentCon UId="72" />
+      <NameCon UId="125" Name="in2" />
+    </Wire>
+    <Wire UId="211">
+      <NameCon UId="124" Name="out" />
+      <NameCon UId="126" Name="in1" />
+    </Wire>
+    <Wire UId="212">
+      <NameCon UId="125" Name="out" />
+      <NameCon UId="126" Name="in2" />
+    </Wire>
+    <Wire UId="213">
+      <IdentCon UId="73" />
+      <NameCon UId="127" Name="operand" />
+    </Wire>
+    <Wire UId="214">
+      <NameCon UId="126" Name="out" />
+      <NameCon UId="127" Name="in" />
+    </Wire>
+    <Wire UId="215">
+      <IdentCon UId="74" />
+      <NameCon UId="128" Name="operand" />
+    </Wire>
+    <Wire UId="216">
+      <NameCon UId="128" Name="out" />
+      <NameCon UId="129" Name="en" />
+      <NameCon UId="130" Name="en" />
+      <NameCon UId="131" Name="en" />
+    </Wire>
+    <Wire UId="217">
+      <IdentCon UId="75" />
+      <NameCon UId="129" Name="in" />
+    </Wire>
+    <Wire UId="218">
+      <NameCon UId="129" Name="out1" />
+      <IdentCon UId="76" />
+    </Wire>
+    <Wire UId="219">
+      <NameCon UId="129" Name="out2" />
+      <IdentCon UId="77" />
+    </Wire>
+    <Wire UId="220">
+      <IdentCon UId="78" />
+      <NameCon UId="130" Name="in" />
+    </Wire>
+    <Wire UId="221">
+      <NameCon UId="130" Name="out1" />
+      <IdentCon UId="79" />
+    </Wire>
+    <Wire UId="222">
+      <NameCon UId="130" Name="out2" />
+      <IdentCon UId="80" />
+    </Wire>
+    <Wire UId="223">
+      <IdentCon UId="81" />
+      <NameCon UId="131" Name="in" />
+    </Wire>
+    <Wire UId="224">
+      <NameCon UId="131" Name="out1" />
+      <IdentCon UId="82" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="9" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>新启动时切换到空闲定时器。甲计时器 计时，乙组工作时甲组复位。乙计时器 计时，甲组工作时乙组复位。使用甲计时器 的已用时间。使用乙计时器 的已用时间。到达本轮周期终点。完成次数加一并限制上限。连续模式且选档有效时允许下一轮。在连续周期边界锁存下一轮花样和周期。连续进入下一轮时交替使用甲、乙计时器。单周期或边界选档无效时结束运行。活动花样超出 1 至 4 时复位运行。停机时清零计时、花样、阶段和阀门码。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="B" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>通电延时、周期完成与连续运行</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="D" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LocalVariable" UId="21">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="22">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="23">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="24">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="25">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="27">
+      <Constant>
+        <ConstantValue>BYTE#16#08</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="28">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="29">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="30">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="31">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="32">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="33">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="34">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="35">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="36">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="37">
+      <Constant>
+        <ConstantValue>BYTE#16#0C</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="38">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="39">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="40">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="41">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="42">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="43">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="44">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="45">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="46">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="47">
+      <Constant>
+        <ConstantValue>BYTE#16#0E</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="48">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="49">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="50">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="51">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="52">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="53">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="54">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="55">
+      <Constant>
+        <ConstantValue>BYTE#16#0F</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="56">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="57">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="58">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="59">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="60">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="61">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="62">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="63">
+      <Constant>
+        <ConstantValue>BYTE#16#01</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="64">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="65">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="66">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="67">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="68">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="69">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="70">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="71">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="72">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="73">
+      <Constant>
+        <ConstantValue>BYTE#16#03</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="74">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="75">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="76">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="77">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="78">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="79">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="80">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="81">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="82">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="83">
+      <Constant>
+        <ConstantValue>BYTE#16#07</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="84">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="85">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="86">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="87">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="88">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="89">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="90">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="91">
+      <Constant>
+        <ConstantValue>BYTE#16#0F</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="92">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Part Name="Eq" UId="93">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="94">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="95" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="96" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="97">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="98">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="99">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="100" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="101" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="102">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="103">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="104">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="105" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="106" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="107">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="108">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="109" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="110" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="111">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="112">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="113" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="114" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="115">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="116">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="117">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="118" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="119" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="120">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="121">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="122">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="123" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="124" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="125">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="126">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="127" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="128" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="129">
+      <Powerrail />
+      <NameCon UId="93" Name="pre" />
+      <NameCon UId="97" Name="pre" />
+      <NameCon UId="102" Name="pre" />
+      <NameCon UId="107" Name="pre" />
+      <NameCon UId="111" Name="pre" />
+      <NameCon UId="115" Name="pre" />
+      <NameCon UId="120" Name="pre" />
+      <NameCon UId="125" Name="pre" />
+    </Wire>
+    <Wire UId="130">
+      <IdentCon UId="21" />
+      <NameCon UId="93" Name="in1" />
+    </Wire>
+    <Wire UId="131">
+      <IdentCon UId="22" />
+      <NameCon UId="93" Name="in2" />
+    </Wire>
+    <Wire UId="132">
+      <IdentCon UId="23" />
+      <NameCon UId="94" Name="in1" />
+    </Wire>
+    <Wire UId="133">
+      <IdentCon UId="24" />
+      <NameCon UId="94" Name="in2" />
+    </Wire>
+    <Wire UId="134">
+      <NameCon UId="93" Name="out" />
+      <NameCon UId="94" Name="pre" />
+    </Wire>
+    <Wire UId="135">
+      <NameCon UId="94" Name="out" />
+      <NameCon UId="95" Name="en" />
+      <NameCon UId="96" Name="en" />
+    </Wire>
+    <Wire UId="136">
+      <IdentCon UId="25" />
+      <NameCon UId="95" Name="in" />
+    </Wire>
+    <Wire UId="137">
+      <NameCon UId="95" Name="out1" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="138">
+      <IdentCon UId="27" />
+      <NameCon UId="96" Name="in" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="96" Name="out1" />
+      <IdentCon UId="28" />
+    </Wire>
+    <Wire UId="140">
+      <IdentCon UId="29" />
+      <NameCon UId="97" Name="in1" />
+    </Wire>
+    <Wire UId="141">
+      <IdentCon UId="30" />
+      <NameCon UId="97" Name="in2" />
+    </Wire>
+    <Wire UId="142">
+      <IdentCon UId="31" />
+      <NameCon UId="98" Name="in1" />
+    </Wire>
+    <Wire UId="143">
+      <IdentCon UId="32" />
+      <NameCon UId="98" Name="in2" />
+    </Wire>
+    <Wire UId="144">
+      <NameCon UId="97" Name="out" />
+      <NameCon UId="98" Name="pre" />
+    </Wire>
+    <Wire UId="145">
+      <IdentCon UId="33" />
+      <NameCon UId="99" Name="in1" />
+    </Wire>
+    <Wire UId="146">
+      <IdentCon UId="34" />
+      <NameCon UId="99" Name="in2" />
+    </Wire>
+    <Wire UId="147">
+      <NameCon UId="98" Name="out" />
+      <NameCon UId="99" Name="pre" />
+    </Wire>
+    <Wire UId="148">
+      <NameCon UId="99" Name="out" />
+      <NameCon UId="100" Name="en" />
+      <NameCon UId="101" Name="en" />
+    </Wire>
+    <Wire UId="149">
+      <IdentCon UId="35" />
+      <NameCon UId="100" Name="in" />
+    </Wire>
+    <Wire UId="150">
+      <NameCon UId="100" Name="out1" />
+      <IdentCon UId="36" />
+    </Wire>
+    <Wire UId="151">
+      <IdentCon UId="37" />
+      <NameCon UId="101" Name="in" />
+    </Wire>
+    <Wire UId="152">
+      <NameCon UId="101" Name="out1" />
+      <IdentCon UId="38" />
+    </Wire>
+    <Wire UId="153">
+      <IdentCon UId="39" />
+      <NameCon UId="102" Name="in1" />
+    </Wire>
+    <Wire UId="154">
+      <IdentCon UId="40" />
+      <NameCon UId="102" Name="in2" />
+    </Wire>
+    <Wire UId="155">
+      <IdentCon UId="41" />
+      <NameCon UId="103" Name="in1" />
+    </Wire>
+    <Wire UId="156">
+      <IdentCon UId="42" />
+      <NameCon UId="103" Name="in2" />
+    </Wire>
+    <Wire UId="157">
+      <NameCon UId="102" Name="out" />
+      <NameCon UId="103" Name="pre" />
+    </Wire>
+    <Wire UId="158">
+      <IdentCon UId="43" />
+      <NameCon UId="104" Name="in1" />
+    </Wire>
+    <Wire UId="159">
+      <IdentCon UId="44" />
+      <NameCon UId="104" Name="in2" />
+    </Wire>
+    <Wire UId="160">
+      <NameCon UId="103" Name="out" />
+      <NameCon UId="104" Name="pre" />
+    </Wire>
+    <Wire UId="161">
+      <NameCon UId="104" Name="out" />
+      <NameCon UId="105" Name="en" />
+      <NameCon UId="106" Name="en" />
+    </Wire>
+    <Wire UId="162">
+      <IdentCon UId="45" />
+      <NameCon UId="105" Name="in" />
+    </Wire>
+    <Wire UId="163">
+      <NameCon UId="105" Name="out1" />
+      <IdentCon UId="46" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="47" />
+      <NameCon UId="106" Name="in" />
+    </Wire>
+    <Wire UId="165">
+      <NameCon UId="106" Name="out1" />
+      <IdentCon UId="48" />
+    </Wire>
+    <Wire UId="166">
+      <IdentCon UId="49" />
+      <NameCon UId="107" Name="in1" />
+    </Wire>
+    <Wire UId="167">
+      <IdentCon UId="50" />
+      <NameCon UId="107" Name="in2" />
+    </Wire>
+    <Wire UId="168">
+      <IdentCon UId="51" />
+      <NameCon UId="108" Name="in1" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="52" />
+      <NameCon UId="108" Name="in2" />
+    </Wire>
+    <Wire UId="170">
+      <NameCon UId="107" Name="out" />
+      <NameCon UId="108" Name="pre" />
+    </Wire>
+    <Wire UId="171">
+      <NameCon UId="108" Name="out" />
+      <NameCon UId="109" Name="en" />
+      <NameCon UId="110" Name="en" />
+    </Wire>
+    <Wire UId="172">
+      <IdentCon UId="53" />
+      <NameCon UId="109" Name="in" />
+    </Wire>
+    <Wire UId="173">
+      <NameCon UId="109" Name="out1" />
+      <IdentCon UId="54" />
+    </Wire>
+    <Wire UId="174">
+      <IdentCon UId="55" />
+      <NameCon UId="110" Name="in" />
+    </Wire>
+    <Wire UId="175">
+      <NameCon UId="110" Name="out1" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="176">
+      <IdentCon UId="57" />
+      <NameCon UId="111" Name="in1" />
+    </Wire>
+    <Wire UId="177">
+      <IdentCon UId="58" />
+      <NameCon UId="111" Name="in2" />
+    </Wire>
+    <Wire UId="178">
+      <IdentCon UId="59" />
+      <NameCon UId="112" Name="in1" />
+    </Wire>
+    <Wire UId="179">
+      <IdentCon UId="60" />
+      <NameCon UId="112" Name="in2" />
+    </Wire>
+    <Wire UId="180">
+      <NameCon UId="111" Name="out" />
+      <NameCon UId="112" Name="pre" />
+    </Wire>
+    <Wire UId="181">
+      <NameCon UId="112" Name="out" />
+      <NameCon UId="113" Name="en" />
+      <NameCon UId="114" Name="en" />
+    </Wire>
+    <Wire UId="182">
+      <IdentCon UId="61" />
+      <NameCon UId="113" Name="in" />
+    </Wire>
+    <Wire UId="183">
+      <NameCon UId="113" Name="out1" />
+      <IdentCon UId="62" />
+    </Wire>
+    <Wire UId="184">
+      <IdentCon UId="63" />
+      <NameCon UId="114" Name="in" />
+    </Wire>
+    <Wire UId="185">
+      <NameCon UId="114" Name="out1" />
+      <IdentCon UId="64" />
+    </Wire>
+    <Wire UId="186">
+      <IdentCon UId="65" />
+      <NameCon UId="115" Name="in1" />
+    </Wire>
+    <Wire UId="187">
+      <IdentCon UId="66" />
+      <NameCon UId="115" Name="in2" />
+    </Wire>
+    <Wire UId="188">
+      <IdentCon UId="67" />
+      <NameCon UId="116" Name="in1" />
+    </Wire>
+    <Wire UId="189">
+      <IdentCon UId="68" />
+      <NameCon UId="116" Name="in2" />
+    </Wire>
+    <Wire UId="190">
+      <NameCon UId="115" Name="out" />
+      <NameCon UId="116" Name="pre" />
+    </Wire>
+    <Wire UId="191">
+      <IdentCon UId="69" />
+      <NameCon UId="117" Name="in1" />
+    </Wire>
+    <Wire UId="192">
+      <IdentCon UId="70" />
+      <NameCon UId="117" Name="in2" />
+    </Wire>
+    <Wire UId="193">
+      <NameCon UId="116" Name="out" />
+      <NameCon UId="117" Name="pre" />
+    </Wire>
+    <Wire UId="194">
+      <NameCon UId="117" Name="out" />
+      <NameCon UId="118" Name="en" />
+      <NameCon UId="119" Name="en" />
+    </Wire>
+    <Wire UId="195">
+      <IdentCon UId="71" />
+      <NameCon UId="118" Name="in" />
+    </Wire>
+    <Wire UId="196">
+      <NameCon UId="118" Name="out1" />
+      <IdentCon UId="72" />
+    </Wire>
+    <Wire UId="197">
+      <IdentCon UId="73" />
+      <NameCon UId="119" Name="in" />
+    </Wire>
+    <Wire UId="198">
+      <NameCon UId="119" Name="out1" />
+      <IdentCon UId="74" />
+    </Wire>
+    <Wire UId="199">
+      <IdentCon UId="75" />
+      <NameCon UId="120" Name="in1" />
+    </Wire>
+    <Wire UId="200">
+      <IdentCon UId="76" />
+      <NameCon UId="120" Name="in2" />
+    </Wire>
+    <Wire UId="201">
+      <IdentCon UId="77" />
+      <NameCon UId="121" Name="in1" />
+    </Wire>
+    <Wire UId="202">
+      <IdentCon UId="78" />
+      <NameCon UId="121" Name="in2" />
+    </Wire>
+    <Wire UId="203">
+      <NameCon UId="120" Name="out" />
+      <NameCon UId="121" Name="pre" />
+    </Wire>
+    <Wire UId="204">
+      <IdentCon UId="79" />
+      <NameCon UId="122" Name="in1" />
+    </Wire>
+    <Wire UId="205">
+      <IdentCon UId="80" />
+      <NameCon UId="122" Name="in2" />
+    </Wire>
+    <Wire UId="206">
+      <NameCon UId="121" Name="out" />
+      <NameCon UId="122" Name="pre" />
+    </Wire>
+    <Wire UId="207">
+      <NameCon UId="122" Name="out" />
+      <NameCon UId="123" Name="en" />
+      <NameCon UId="124" Name="en" />
+    </Wire>
+    <Wire UId="208">
+      <IdentCon UId="81" />
+      <NameCon UId="123" Name="in" />
+    </Wire>
+    <Wire UId="209">
+      <NameCon UId="123" Name="out1" />
+      <IdentCon UId="82" />
+    </Wire>
+    <Wire UId="210">
+      <IdentCon UId="83" />
+      <NameCon UId="124" Name="in" />
+    </Wire>
+    <Wire UId="211">
+      <NameCon UId="124" Name="out1" />
+      <IdentCon UId="84" />
+    </Wire>
+    <Wire UId="212">
+      <IdentCon UId="85" />
+      <NameCon UId="125" Name="in1" />
+    </Wire>
+    <Wire UId="213">
+      <IdentCon UId="86" />
+      <NameCon UId="125" Name="in2" />
+    </Wire>
+    <Wire UId="214">
+      <IdentCon UId="87" />
+      <NameCon UId="126" Name="in1" />
+    </Wire>
+    <Wire UId="215">
+      <IdentCon UId="88" />
+      <NameCon UId="126" Name="in2" />
+    </Wire>
+    <Wire UId="216">
+      <NameCon UId="125" Name="out" />
+      <NameCon UId="126" Name="pre" />
+    </Wire>
+    <Wire UId="217">
+      <NameCon UId="126" Name="out" />
+      <NameCon UId="127" Name="en" />
+      <NameCon UId="128" Name="en" />
+    </Wire>
+    <Wire UId="218">
+      <IdentCon UId="89" />
+      <NameCon UId="127" Name="in" />
+    </Wire>
+    <Wire UId="219">
+      <NameCon UId="127" Name="out1" />
+      <IdentCon UId="90" />
+    </Wire>
+    <Wire UId="220">
+      <IdentCon UId="91" />
+      <NameCon UId="128" Name="in" />
+    </Wire>
+    <Wire UId="221">
+      <NameCon UId="128" Name="out1" />
+      <IdentCon UId="92" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="E" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样 1 第 1 段（0 至 2 s）开阀 4。花样 1 第 2 段（2 至 4 s）开阀 3、4。花样 1 第 3 段（4 至 6 s）开阀 2、3、4。花样 1 第 4 段（6 至 24 s）四阀全开。花样 2 第 1 段（0 至 2 s）开阀 1。花样 2 第 2 段（2 至 4 s）开阀 1、2。花样 2 第 3 段（4 至 6 s）开阀 1、2、3。花样 2 第 4 段（6 至 36 s）四阀全开。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="10" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="11" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样一和二：由内向外、由外向内</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="12" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LocalVariable" UId="21">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="22">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="23">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="24">
+      <Constant>
+        <ConstantValue>T#3s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="25">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="27">
+      <Constant>
+        <ConstantValue>BYTE#16#05</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="28">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="29">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="30">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="31">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="32">
+      <Constant>
+        <ConstantValue>T#3s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="33">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="34">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="35">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="36">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="37">
+      <Constant>
+        <ConstantValue>BYTE#16#0A</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="38">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="39">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="40">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="41">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="42">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="43">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="44">
+      <Constant>
+        <ConstantValue>T#9s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="45">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="46">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="47">
+      <Constant>
+        <ConstantValue>BYTE#16#05</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="48">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="49">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="50">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="51">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="52">
+      <Constant>
+        <ConstantValue>T#9s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="53">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="54">
+      <Constant>
+        <ConstantValue>T#12s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="55">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="56">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="57">
+      <Constant>
+        <ConstantValue>BYTE#16#0A</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="58">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="59">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="60">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="61">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="62">
+      <Constant>
+        <ConstantValue>T#12s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="63">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="64">
+      <Constant>
+        <ConstantValue>T#15s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="65">
+      <Constant>
+        <ConstantValue>INT#5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="66">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="67">
+      <Constant>
+        <ConstantValue>BYTE#16#05</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="68">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="69">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="70">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="71">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="72">
+      <Constant>
+        <ConstantValue>T#15s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="73">
+      <Constant>
+        <ConstantValue>INT#6</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="74">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="75">
+      <Constant>
+        <ConstantValue>BYTE#16#0F</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="76">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Part Name="Eq" UId="77">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="78">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="79" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="80" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="81">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="82">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="83">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="84" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="85" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="86">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="87">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="88">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="89" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="90" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="91">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="92">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="93">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="94" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="95" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="96">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="97">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="98">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="99" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="100" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="101">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="102">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="103" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="104" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="105">
+      <Powerrail />
+      <NameCon UId="77" Name="pre" />
+      <NameCon UId="81" Name="pre" />
+      <NameCon UId="86" Name="pre" />
+      <NameCon UId="91" Name="pre" />
+      <NameCon UId="96" Name="pre" />
+      <NameCon UId="101" Name="pre" />
+    </Wire>
+    <Wire UId="106">
+      <IdentCon UId="21" />
+      <NameCon UId="77" Name="in1" />
+    </Wire>
+    <Wire UId="107">
+      <IdentCon UId="22" />
+      <NameCon UId="77" Name="in2" />
+    </Wire>
+    <Wire UId="108">
+      <IdentCon UId="23" />
+      <NameCon UId="78" Name="in1" />
+    </Wire>
+    <Wire UId="109">
+      <IdentCon UId="24" />
+      <NameCon UId="78" Name="in2" />
+    </Wire>
+    <Wire UId="110">
+      <NameCon UId="77" Name="out" />
+      <NameCon UId="78" Name="pre" />
+    </Wire>
+    <Wire UId="111">
+      <NameCon UId="78" Name="out" />
+      <NameCon UId="79" Name="en" />
+      <NameCon UId="80" Name="en" />
+    </Wire>
+    <Wire UId="112">
+      <IdentCon UId="25" />
+      <NameCon UId="79" Name="in" />
+    </Wire>
+    <Wire UId="113">
+      <NameCon UId="79" Name="out1" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="114">
+      <IdentCon UId="27" />
+      <NameCon UId="80" Name="in" />
+    </Wire>
+    <Wire UId="115">
+      <NameCon UId="80" Name="out1" />
+      <IdentCon UId="28" />
+    </Wire>
+    <Wire UId="116">
+      <IdentCon UId="29" />
+      <NameCon UId="81" Name="in1" />
+    </Wire>
+    <Wire UId="117">
+      <IdentCon UId="30" />
+      <NameCon UId="81" Name="in2" />
+    </Wire>
+    <Wire UId="118">
+      <IdentCon UId="31" />
+      <NameCon UId="82" Name="in1" />
+    </Wire>
+    <Wire UId="119">
+      <IdentCon UId="32" />
+      <NameCon UId="82" Name="in2" />
+    </Wire>
+    <Wire UId="120">
+      <NameCon UId="81" Name="out" />
+      <NameCon UId="82" Name="pre" />
+    </Wire>
+    <Wire UId="121">
+      <IdentCon UId="33" />
+      <NameCon UId="83" Name="in1" />
+    </Wire>
+    <Wire UId="122">
+      <IdentCon UId="34" />
+      <NameCon UId="83" Name="in2" />
+    </Wire>
+    <Wire UId="123">
+      <NameCon UId="82" Name="out" />
+      <NameCon UId="83" Name="pre" />
+    </Wire>
+    <Wire UId="124">
+      <NameCon UId="83" Name="out" />
+      <NameCon UId="84" Name="en" />
+      <NameCon UId="85" Name="en" />
+    </Wire>
+    <Wire UId="125">
+      <IdentCon UId="35" />
+      <NameCon UId="84" Name="in" />
+    </Wire>
+    <Wire UId="126">
+      <NameCon UId="84" Name="out1" />
+      <IdentCon UId="36" />
+    </Wire>
+    <Wire UId="127">
+      <IdentCon UId="37" />
+      <NameCon UId="85" Name="in" />
+    </Wire>
+    <Wire UId="128">
+      <NameCon UId="85" Name="out1" />
+      <IdentCon UId="38" />
+    </Wire>
+    <Wire UId="129">
+      <IdentCon UId="39" />
+      <NameCon UId="86" Name="in1" />
+    </Wire>
+    <Wire UId="130">
+      <IdentCon UId="40" />
+      <NameCon UId="86" Name="in2" />
+    </Wire>
+    <Wire UId="131">
+      <IdentCon UId="41" />
+      <NameCon UId="87" Name="in1" />
+    </Wire>
+    <Wire UId="132">
+      <IdentCon UId="42" />
+      <NameCon UId="87" Name="in2" />
+    </Wire>
+    <Wire UId="133">
+      <NameCon UId="86" Name="out" />
+      <NameCon UId="87" Name="pre" />
+    </Wire>
+    <Wire UId="134">
+      <IdentCon UId="43" />
+      <NameCon UId="88" Name="in1" />
+    </Wire>
+    <Wire UId="135">
+      <IdentCon UId="44" />
+      <NameCon UId="88" Name="in2" />
+    </Wire>
+    <Wire UId="136">
+      <NameCon UId="87" Name="out" />
+      <NameCon UId="88" Name="pre" />
+    </Wire>
+    <Wire UId="137">
+      <NameCon UId="88" Name="out" />
+      <NameCon UId="89" Name="en" />
+      <NameCon UId="90" Name="en" />
+    </Wire>
+    <Wire UId="138">
+      <IdentCon UId="45" />
+      <NameCon UId="89" Name="in" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="89" Name="out1" />
+      <IdentCon UId="46" />
+    </Wire>
+    <Wire UId="140">
+      <IdentCon UId="47" />
+      <NameCon UId="90" Name="in" />
+    </Wire>
+    <Wire UId="141">
+      <NameCon UId="90" Name="out1" />
+      <IdentCon UId="48" />
+    </Wire>
+    <Wire UId="142">
+      <IdentCon UId="49" />
+      <NameCon UId="91" Name="in1" />
+    </Wire>
+    <Wire UId="143">
+      <IdentCon UId="50" />
+      <NameCon UId="91" Name="in2" />
+    </Wire>
+    <Wire UId="144">
+      <IdentCon UId="51" />
+      <NameCon UId="92" Name="in1" />
+    </Wire>
+    <Wire UId="145">
+      <IdentCon UId="52" />
+      <NameCon UId="92" Name="in2" />
+    </Wire>
+    <Wire UId="146">
+      <NameCon UId="91" Name="out" />
+      <NameCon UId="92" Name="pre" />
+    </Wire>
+    <Wire UId="147">
+      <IdentCon UId="53" />
+      <NameCon UId="93" Name="in1" />
+    </Wire>
+    <Wire UId="148">
+      <IdentCon UId="54" />
+      <NameCon UId="93" Name="in2" />
+    </Wire>
+    <Wire UId="149">
+      <NameCon UId="92" Name="out" />
+      <NameCon UId="93" Name="pre" />
+    </Wire>
+    <Wire UId="150">
+      <NameCon UId="93" Name="out" />
+      <NameCon UId="94" Name="en" />
+      <NameCon UId="95" Name="en" />
+    </Wire>
+    <Wire UId="151">
+      <IdentCon UId="55" />
+      <NameCon UId="94" Name="in" />
+    </Wire>
+    <Wire UId="152">
+      <NameCon UId="94" Name="out1" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="153">
+      <IdentCon UId="57" />
+      <NameCon UId="95" Name="in" />
+    </Wire>
+    <Wire UId="154">
+      <NameCon UId="95" Name="out1" />
+      <IdentCon UId="58" />
+    </Wire>
+    <Wire UId="155">
+      <IdentCon UId="59" />
+      <NameCon UId="96" Name="in1" />
+    </Wire>
+    <Wire UId="156">
+      <IdentCon UId="60" />
+      <NameCon UId="96" Name="in2" />
+    </Wire>
+    <Wire UId="157">
+      <IdentCon UId="61" />
+      <NameCon UId="97" Name="in1" />
+    </Wire>
+    <Wire UId="158">
+      <IdentCon UId="62" />
+      <NameCon UId="97" Name="in2" />
+    </Wire>
+    <Wire UId="159">
+      <NameCon UId="96" Name="out" />
+      <NameCon UId="97" Name="pre" />
+    </Wire>
+    <Wire UId="160">
+      <IdentCon UId="63" />
+      <NameCon UId="98" Name="in1" />
+    </Wire>
+    <Wire UId="161">
+      <IdentCon UId="64" />
+      <NameCon UId="98" Name="in2" />
+    </Wire>
+    <Wire UId="162">
+      <NameCon UId="97" Name="out" />
+      <NameCon UId="98" Name="pre" />
+    </Wire>
+    <Wire UId="163">
+      <NameCon UId="98" Name="out" />
+      <NameCon UId="99" Name="en" />
+      <NameCon UId="100" Name="en" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="65" />
+      <NameCon UId="99" Name="in" />
+    </Wire>
+    <Wire UId="165">
+      <NameCon UId="99" Name="out1" />
+      <IdentCon UId="66" />
+    </Wire>
+    <Wire UId="166">
+      <IdentCon UId="67" />
+      <NameCon UId="100" Name="in" />
+    </Wire>
+    <Wire UId="167">
+      <NameCon UId="100" Name="out1" />
+      <IdentCon UId="68" />
+    </Wire>
+    <Wire UId="168">
+      <IdentCon UId="69" />
+      <NameCon UId="101" Name="in1" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="70" />
+      <NameCon UId="101" Name="in2" />
+    </Wire>
+    <Wire UId="170">
+      <IdentCon UId="71" />
+      <NameCon UId="102" Name="in1" />
+    </Wire>
+    <Wire UId="171">
+      <IdentCon UId="72" />
+      <NameCon UId="102" Name="in2" />
+    </Wire>
+    <Wire UId="172">
+      <NameCon UId="101" Name="out" />
+      <NameCon UId="102" Name="pre" />
+    </Wire>
+    <Wire UId="173">
+      <NameCon UId="102" Name="out" />
+      <NameCon UId="103" Name="en" />
+      <NameCon UId="104" Name="en" />
+    </Wire>
+    <Wire UId="174">
+      <IdentCon UId="73" />
+      <NameCon UId="103" Name="in" />
+    </Wire>
+    <Wire UId="175">
+      <NameCon UId="103" Name="out1" />
+      <IdentCon UId="74" />
+    </Wire>
+    <Wire UId="176">
+      <IdentCon UId="75" />
+      <NameCon UId="104" Name="in" />
+    </Wire>
+    <Wire UId="177">
+      <NameCon UId="104" Name="out1" />
+      <IdentCon UId="76" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="13" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="14" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样 3 第 1 段（0 至 3 s）开阀 1、3。花样 3 第 2 段（3 至 6 s）开阀 2、4。花样 3 第 3 段（6 至 9 s）开阀 1、3。花样 3 第 4 段（9 至 12 s）开阀 2、4。花样 3 第 5 段（12 至 15 s）开阀 1、3。花样 3 第 6 段（15 至 45 s）四阀全开。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="15" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="16" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样三：两组喷阀交替</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="17" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LocalVariable" UId="21">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="22">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="23">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="24">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="25">
+      <Constant>
+        <ConstantValue>INT#1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="27">
+      <Constant>
+        <ConstantValue>BYTE#16#01</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="28">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="29">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="30">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="31">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="32">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="33">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="34">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="35">
+      <Constant>
+        <ConstantValue>INT#2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="36">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="37">
+      <Constant>
+        <ConstantValue>BYTE#16#03</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="38">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="39">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="40">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="41">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="42">
+      <Constant>
+        <ConstantValue>T#4s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="43">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="44">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="45">
+      <Constant>
+        <ConstantValue>INT#3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="46">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="47">
+      <Constant>
+        <ConstantValue>BYTE#16#07</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="48">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="49">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="50">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="51">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="52">
+      <Constant>
+        <ConstantValue>T#6s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="53">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="54">
+      <Constant>
+        <ConstantValue>T#36s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="55">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="56">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="57">
+      <Constant>
+        <ConstantValue>BYTE#16#0F</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="58">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="59">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="60">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="61">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="62">
+      <Constant>
+        <ConstantValue>T#36s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="63">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="64">
+      <Constant>
+        <ConstantValue>T#38s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="65">
+      <Constant>
+        <ConstantValue>INT#5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="66">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="67">
+      <Constant>
+        <ConstantValue>BYTE#16#0E</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="68">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="69">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="70">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="71">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="72">
+      <Constant>
+        <ConstantValue>T#38s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="73">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="74">
+      <Constant>
+        <ConstantValue>T#40s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="75">
+      <Constant>
+        <ConstantValue>INT#6</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="76">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="77">
+      <Constant>
+        <ConstantValue>BYTE#16#0C</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="78">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="79">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="80">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="81">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="82">
+      <Constant>
+        <ConstantValue>T#40s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="83">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="84">
+      <Constant>
+        <ConstantValue>T#42s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="85">
+      <Constant>
+        <ConstantValue>INT#7</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="86">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="87">
+      <Constant>
+        <ConstantValue>BYTE#16#08</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="88">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="89">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="90">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="91">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="92">
+      <Constant>
+        <ConstantValue>T#42s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="93">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="94">
+      <Constant>
+        <ConstantValue>T#43s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="95">
+      <Constant>
+        <ConstantValue>INT#8</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="96">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="97">
+      <Constant>
+        <ConstantValue>BYTE#16#00</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="98">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="99">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="100">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="101">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="102">
+      <Constant>
+        <ConstantValue>T#43s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="103">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="104">
+      <Constant>
+        <ConstantValue>T#45s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="105">
+      <Constant>
+        <ConstantValue>INT#9</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="106">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="107">
+      <Constant>
+        <ConstantValue>BYTE#16#08</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="108">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="109">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="110">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="111">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="112">
+      <Constant>
+        <ConstantValue>T#45s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="113">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="114">
+      <Constant>
+        <ConstantValue>T#47s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="115">
+      <Constant>
+        <ConstantValue>INT#10</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="116">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="117">
+      <Constant>
+        <ConstantValue>BYTE#16#0C</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="118">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="119">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="120">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="121">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="122">
+      <Constant>
+        <ConstantValue>T#47s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="123">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="124">
+      <Constant>
+        <ConstantValue>T#49s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="125">
+      <Constant>
+        <ConstantValue>INT#11</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="126">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="127">
+      <Constant>
+        <ConstantValue>BYTE#16#0E</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="128">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="129">
+      <Symbol>
+        <Component Name="执行花样" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="130">
+      <Constant>
+        <ConstantValue>INT#4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="131">
+      <Symbol>
+        <Component Name="周期用时" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="132">
+      <Constant>
+        <ConstantValue>T#49s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="TypedConstant" UId="133">
+      <Constant>
+        <ConstantValue>INT#12</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="134">
+      <Symbol>
+        <Component Name="阶段号" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="135">
+      <Constant>
+        <ConstantValue>BYTE#16#0F</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LocalVariable" UId="136">
+      <Symbol>
+        <Component Name="阀门码" />
+      </Symbol>
+    </Access>
+    <Part Name="Eq" UId="137">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="138">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="139" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="140" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="141">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="142">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="143">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="144" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="145" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="146">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="147">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="148">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="149" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="150" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="151">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="152">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="153">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="154" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="155" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="156">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="157">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="158">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="159" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="160" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="161">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="162">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="163">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="164" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="165" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="166">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="167">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="168">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="169" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="170" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="171">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="172">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="173">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="174" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="175" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="176">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="177">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="178">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="179" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="180" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="181">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="182">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="183">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="184" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="185" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="186">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="187">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Lt" UId="188">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="189" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="190" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="191">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Ge" UId="192">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="193" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="194" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="195">
+      <Powerrail />
+      <NameCon UId="137" Name="pre" />
+      <NameCon UId="141" Name="pre" />
+      <NameCon UId="146" Name="pre" />
+      <NameCon UId="151" Name="pre" />
+      <NameCon UId="156" Name="pre" />
+      <NameCon UId="161" Name="pre" />
+      <NameCon UId="166" Name="pre" />
+      <NameCon UId="171" Name="pre" />
+      <NameCon UId="176" Name="pre" />
+      <NameCon UId="181" Name="pre" />
+      <NameCon UId="186" Name="pre" />
+      <NameCon UId="191" Name="pre" />
+    </Wire>
+    <Wire UId="196">
+      <IdentCon UId="21" />
+      <NameCon UId="137" Name="in1" />
+    </Wire>
+    <Wire UId="197">
+      <IdentCon UId="22" />
+      <NameCon UId="137" Name="in2" />
+    </Wire>
+    <Wire UId="198">
+      <IdentCon UId="23" />
+      <NameCon UId="138" Name="in1" />
+    </Wire>
+    <Wire UId="199">
+      <IdentCon UId="24" />
+      <NameCon UId="138" Name="in2" />
+    </Wire>
+    <Wire UId="200">
+      <NameCon UId="137" Name="out" />
+      <NameCon UId="138" Name="pre" />
+    </Wire>
+    <Wire UId="201">
+      <NameCon UId="138" Name="out" />
+      <NameCon UId="139" Name="en" />
+      <NameCon UId="140" Name="en" />
+    </Wire>
+    <Wire UId="202">
+      <IdentCon UId="25" />
+      <NameCon UId="139" Name="in" />
+    </Wire>
+    <Wire UId="203">
+      <NameCon UId="139" Name="out1" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="204">
+      <IdentCon UId="27" />
+      <NameCon UId="140" Name="in" />
+    </Wire>
+    <Wire UId="205">
+      <NameCon UId="140" Name="out1" />
+      <IdentCon UId="28" />
+    </Wire>
+    <Wire UId="206">
+      <IdentCon UId="29" />
+      <NameCon UId="141" Name="in1" />
+    </Wire>
+    <Wire UId="207">
+      <IdentCon UId="30" />
+      <NameCon UId="141" Name="in2" />
+    </Wire>
+    <Wire UId="208">
+      <IdentCon UId="31" />
+      <NameCon UId="142" Name="in1" />
+    </Wire>
+    <Wire UId="209">
+      <IdentCon UId="32" />
+      <NameCon UId="142" Name="in2" />
+    </Wire>
+    <Wire UId="210">
+      <NameCon UId="141" Name="out" />
+      <NameCon UId="142" Name="pre" />
+    </Wire>
+    <Wire UId="211">
+      <IdentCon UId="33" />
+      <NameCon UId="143" Name="in1" />
+    </Wire>
+    <Wire UId="212">
+      <IdentCon UId="34" />
+      <NameCon UId="143" Name="in2" />
+    </Wire>
+    <Wire UId="213">
+      <NameCon UId="142" Name="out" />
+      <NameCon UId="143" Name="pre" />
+    </Wire>
+    <Wire UId="214">
+      <NameCon UId="143" Name="out" />
+      <NameCon UId="144" Name="en" />
+      <NameCon UId="145" Name="en" />
+    </Wire>
+    <Wire UId="215">
+      <IdentCon UId="35" />
+      <NameCon UId="144" Name="in" />
+    </Wire>
+    <Wire UId="216">
+      <NameCon UId="144" Name="out1" />
+      <IdentCon UId="36" />
+    </Wire>
+    <Wire UId="217">
+      <IdentCon UId="37" />
+      <NameCon UId="145" Name="in" />
+    </Wire>
+    <Wire UId="218">
+      <NameCon UId="145" Name="out1" />
+      <IdentCon UId="38" />
+    </Wire>
+    <Wire UId="219">
+      <IdentCon UId="39" />
+      <NameCon UId="146" Name="in1" />
+    </Wire>
+    <Wire UId="220">
+      <IdentCon UId="40" />
+      <NameCon UId="146" Name="in2" />
+    </Wire>
+    <Wire UId="221">
+      <IdentCon UId="41" />
+      <NameCon UId="147" Name="in1" />
+    </Wire>
+    <Wire UId="222">
+      <IdentCon UId="42" />
+      <NameCon UId="147" Name="in2" />
+    </Wire>
+    <Wire UId="223">
+      <NameCon UId="146" Name="out" />
+      <NameCon UId="147" Name="pre" />
+    </Wire>
+    <Wire UId="224">
+      <IdentCon UId="43" />
+      <NameCon UId="148" Name="in1" />
+    </Wire>
+    <Wire UId="225">
+      <IdentCon UId="44" />
+      <NameCon UId="148" Name="in2" />
+    </Wire>
+    <Wire UId="226">
+      <NameCon UId="147" Name="out" />
+      <NameCon UId="148" Name="pre" />
+    </Wire>
+    <Wire UId="227">
+      <NameCon UId="148" Name="out" />
+      <NameCon UId="149" Name="en" />
+      <NameCon UId="150" Name="en" />
+    </Wire>
+    <Wire UId="228">
+      <IdentCon UId="45" />
+      <NameCon UId="149" Name="in" />
+    </Wire>
+    <Wire UId="229">
+      <NameCon UId="149" Name="out1" />
+      <IdentCon UId="46" />
+    </Wire>
+    <Wire UId="230">
+      <IdentCon UId="47" />
+      <NameCon UId="150" Name="in" />
+    </Wire>
+    <Wire UId="231">
+      <NameCon UId="150" Name="out1" />
+      <IdentCon UId="48" />
+    </Wire>
+    <Wire UId="232">
+      <IdentCon UId="49" />
+      <NameCon UId="151" Name="in1" />
+    </Wire>
+    <Wire UId="233">
+      <IdentCon UId="50" />
+      <NameCon UId="151" Name="in2" />
+    </Wire>
+    <Wire UId="234">
+      <IdentCon UId="51" />
+      <NameCon UId="152" Name="in1" />
+    </Wire>
+    <Wire UId="235">
+      <IdentCon UId="52" />
+      <NameCon UId="152" Name="in2" />
+    </Wire>
+    <Wire UId="236">
+      <NameCon UId="151" Name="out" />
+      <NameCon UId="152" Name="pre" />
+    </Wire>
+    <Wire UId="237">
+      <IdentCon UId="53" />
+      <NameCon UId="153" Name="in1" />
+    </Wire>
+    <Wire UId="238">
+      <IdentCon UId="54" />
+      <NameCon UId="153" Name="in2" />
+    </Wire>
+    <Wire UId="239">
+      <NameCon UId="152" Name="out" />
+      <NameCon UId="153" Name="pre" />
+    </Wire>
+    <Wire UId="240">
+      <NameCon UId="153" Name="out" />
+      <NameCon UId="154" Name="en" />
+      <NameCon UId="155" Name="en" />
+    </Wire>
+    <Wire UId="241">
+      <IdentCon UId="55" />
+      <NameCon UId="154" Name="in" />
+    </Wire>
+    <Wire UId="242">
+      <NameCon UId="154" Name="out1" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="243">
+      <IdentCon UId="57" />
+      <NameCon UId="155" Name="in" />
+    </Wire>
+    <Wire UId="244">
+      <NameCon UId="155" Name="out1" />
+      <IdentCon UId="58" />
+    </Wire>
+    <Wire UId="245">
+      <IdentCon UId="59" />
+      <NameCon UId="156" Name="in1" />
+    </Wire>
+    <Wire UId="246">
+      <IdentCon UId="60" />
+      <NameCon UId="156" Name="in2" />
+    </Wire>
+    <Wire UId="247">
+      <IdentCon UId="61" />
+      <NameCon UId="157" Name="in1" />
+    </Wire>
+    <Wire UId="248">
+      <IdentCon UId="62" />
+      <NameCon UId="157" Name="in2" />
+    </Wire>
+    <Wire UId="249">
+      <NameCon UId="156" Name="out" />
+      <NameCon UId="157" Name="pre" />
+    </Wire>
+    <Wire UId="250">
+      <IdentCon UId="63" />
+      <NameCon UId="158" Name="in1" />
+    </Wire>
+    <Wire UId="251">
+      <IdentCon UId="64" />
+      <NameCon UId="158" Name="in2" />
+    </Wire>
+    <Wire UId="252">
+      <NameCon UId="157" Name="out" />
+      <NameCon UId="158" Name="pre" />
+    </Wire>
+    <Wire UId="253">
+      <NameCon UId="158" Name="out" />
+      <NameCon UId="159" Name="en" />
+      <NameCon UId="160" Name="en" />
+    </Wire>
+    <Wire UId="254">
+      <IdentCon UId="65" />
+      <NameCon UId="159" Name="in" />
+    </Wire>
+    <Wire UId="255">
+      <NameCon UId="159" Name="out1" />
+      <IdentCon UId="66" />
+    </Wire>
+    <Wire UId="256">
+      <IdentCon UId="67" />
+      <NameCon UId="160" Name="in" />
+    </Wire>
+    <Wire UId="257">
+      <NameCon UId="160" Name="out1" />
+      <IdentCon UId="68" />
+    </Wire>
+    <Wire UId="258">
+      <IdentCon UId="69" />
+      <NameCon UId="161" Name="in1" />
+    </Wire>
+    <Wire UId="259">
+      <IdentCon UId="70" />
+      <NameCon UId="161" Name="in2" />
+    </Wire>
+    <Wire UId="260">
+      <IdentCon UId="71" />
+      <NameCon UId="162" Name="in1" />
+    </Wire>
+    <Wire UId="261">
+      <IdentCon UId="72" />
+      <NameCon UId="162" Name="in2" />
+    </Wire>
+    <Wire UId="262">
+      <NameCon UId="161" Name="out" />
+      <NameCon UId="162" Name="pre" />
+    </Wire>
+    <Wire UId="263">
+      <IdentCon UId="73" />
+      <NameCon UId="163" Name="in1" />
+    </Wire>
+    <Wire UId="264">
+      <IdentCon UId="74" />
+      <NameCon UId="163" Name="in2" />
+    </Wire>
+    <Wire UId="265">
+      <NameCon UId="162" Name="out" />
+      <NameCon UId="163" Name="pre" />
+    </Wire>
+    <Wire UId="266">
+      <NameCon UId="163" Name="out" />
+      <NameCon UId="164" Name="en" />
+      <NameCon UId="165" Name="en" />
+    </Wire>
+    <Wire UId="267">
+      <IdentCon UId="75" />
+      <NameCon UId="164" Name="in" />
+    </Wire>
+    <Wire UId="268">
+      <NameCon UId="164" Name="out1" />
+      <IdentCon UId="76" />
+    </Wire>
+    <Wire UId="269">
+      <IdentCon UId="77" />
+      <NameCon UId="165" Name="in" />
+    </Wire>
+    <Wire UId="270">
+      <NameCon UId="165" Name="out1" />
+      <IdentCon UId="78" />
+    </Wire>
+    <Wire UId="271">
+      <IdentCon UId="79" />
+      <NameCon UId="166" Name="in1" />
+    </Wire>
+    <Wire UId="272">
+      <IdentCon UId="80" />
+      <NameCon UId="166" Name="in2" />
+    </Wire>
+    <Wire UId="273">
+      <IdentCon UId="81" />
+      <NameCon UId="167" Name="in1" />
+    </Wire>
+    <Wire UId="274">
+      <IdentCon UId="82" />
+      <NameCon UId="167" Name="in2" />
+    </Wire>
+    <Wire UId="275">
+      <NameCon UId="166" Name="out" />
+      <NameCon UId="167" Name="pre" />
+    </Wire>
+    <Wire UId="276">
+      <IdentCon UId="83" />
+      <NameCon UId="168" Name="in1" />
+    </Wire>
+    <Wire UId="277">
+      <IdentCon UId="84" />
+      <NameCon UId="168" Name="in2" />
+    </Wire>
+    <Wire UId="278">
+      <NameCon UId="167" Name="out" />
+      <NameCon UId="168" Name="pre" />
+    </Wire>
+    <Wire UId="279">
+      <NameCon UId="168" Name="out" />
+      <NameCon UId="169" Name="en" />
+      <NameCon UId="170" Name="en" />
+    </Wire>
+    <Wire UId="280">
+      <IdentCon UId="85" />
+      <NameCon UId="169" Name="in" />
+    </Wire>
+    <Wire UId="281">
+      <NameCon UId="169" Name="out1" />
+      <IdentCon UId="86" />
+    </Wire>
+    <Wire UId="282">
+      <IdentCon UId="87" />
+      <NameCon UId="170" Name="in" />
+    </Wire>
+    <Wire UId="283">
+      <NameCon UId="170" Name="out1" />
+      <IdentCon UId="88" />
+    </Wire>
+    <Wire UId="284">
+      <IdentCon UId="89" />
+      <NameCon UId="171" Name="in1" />
+    </Wire>
+    <Wire UId="285">
+      <IdentCon UId="90" />
+      <NameCon UId="171" Name="in2" />
+    </Wire>
+    <Wire UId="286">
+      <IdentCon UId="91" />
+      <NameCon UId="172" Name="in1" />
+    </Wire>
+    <Wire UId="287">
+      <IdentCon UId="92" />
+      <NameCon UId="172" Name="in2" />
+    </Wire>
+    <Wire UId="288">
+      <NameCon UId="171" Name="out" />
+      <NameCon UId="172" Name="pre" />
+    </Wire>
+    <Wire UId="289">
+      <IdentCon UId="93" />
+      <NameCon UId="173" Name="in1" />
+    </Wire>
+    <Wire UId="290">
+      <IdentCon UId="94" />
+      <NameCon UId="173" Name="in2" />
+    </Wire>
+    <Wire UId="291">
+      <NameCon UId="172" Name="out" />
+      <NameCon UId="173" Name="pre" />
+    </Wire>
+    <Wire UId="292">
+      <NameCon UId="173" Name="out" />
+      <NameCon UId="174" Name="en" />
+      <NameCon UId="175" Name="en" />
+    </Wire>
+    <Wire UId="293">
+      <IdentCon UId="95" />
+      <NameCon UId="174" Name="in" />
+    </Wire>
+    <Wire UId="294">
+      <NameCon UId="174" Name="out1" />
+      <IdentCon UId="96" />
+    </Wire>
+    <Wire UId="295">
+      <IdentCon UId="97" />
+      <NameCon UId="175" Name="in" />
+    </Wire>
+    <Wire UId="296">
+      <NameCon UId="175" Name="out1" />
+      <IdentCon UId="98" />
+    </Wire>
+    <Wire UId="297">
+      <IdentCon UId="99" />
+      <NameCon UId="176" Name="in1" />
+    </Wire>
+    <Wire UId="298">
+      <IdentCon UId="100" />
+      <NameCon UId="176" Name="in2" />
+    </Wire>
+    <Wire UId="299">
+      <IdentCon UId="101" />
+      <NameCon UId="177" Name="in1" />
+    </Wire>
+    <Wire UId="300">
+      <IdentCon UId="102" />
+      <NameCon UId="177" Name="in2" />
+    </Wire>
+    <Wire UId="301">
+      <NameCon UId="176" Name="out" />
+      <NameCon UId="177" Name="pre" />
+    </Wire>
+    <Wire UId="302">
+      <IdentCon UId="103" />
+      <NameCon UId="178" Name="in1" />
+    </Wire>
+    <Wire UId="303">
+      <IdentCon UId="104" />
+      <NameCon UId="178" Name="in2" />
+    </Wire>
+    <Wire UId="304">
+      <NameCon UId="177" Name="out" />
+      <NameCon UId="178" Name="pre" />
+    </Wire>
+    <Wire UId="305">
+      <NameCon UId="178" Name="out" />
+      <NameCon UId="179" Name="en" />
+      <NameCon UId="180" Name="en" />
+    </Wire>
+    <Wire UId="306">
+      <IdentCon UId="105" />
+      <NameCon UId="179" Name="in" />
+    </Wire>
+    <Wire UId="307">
+      <NameCon UId="179" Name="out1" />
+      <IdentCon UId="106" />
+    </Wire>
+    <Wire UId="308">
+      <IdentCon UId="107" />
+      <NameCon UId="180" Name="in" />
+    </Wire>
+    <Wire UId="309">
+      <NameCon UId="180" Name="out1" />
+      <IdentCon UId="108" />
+    </Wire>
+    <Wire UId="310">
+      <IdentCon UId="109" />
+      <NameCon UId="181" Name="in1" />
+    </Wire>
+    <Wire UId="311">
+      <IdentCon UId="110" />
+      <NameCon UId="181" Name="in2" />
+    </Wire>
+    <Wire UId="312">
+      <IdentCon UId="111" />
+      <NameCon UId="182" Name="in1" />
+    </Wire>
+    <Wire UId="313">
+      <IdentCon UId="112" />
+      <NameCon UId="182" Name="in2" />
+    </Wire>
+    <Wire UId="314">
+      <NameCon UId="181" Name="out" />
+      <NameCon UId="182" Name="pre" />
+    </Wire>
+    <Wire UId="315">
+      <IdentCon UId="113" />
+      <NameCon UId="183" Name="in1" />
+    </Wire>
+    <Wire UId="316">
+      <IdentCon UId="114" />
+      <NameCon UId="183" Name="in2" />
+    </Wire>
+    <Wire UId="317">
+      <NameCon UId="182" Name="out" />
+      <NameCon UId="183" Name="pre" />
+    </Wire>
+    <Wire UId="318">
+      <NameCon UId="183" Name="out" />
+      <NameCon UId="184" Name="en" />
+      <NameCon UId="185" Name="en" />
+    </Wire>
+    <Wire UId="319">
+      <IdentCon UId="115" />
+      <NameCon UId="184" Name="in" />
+    </Wire>
+    <Wire UId="320">
+      <NameCon UId="184" Name="out1" />
+      <IdentCon UId="116" />
+    </Wire>
+    <Wire UId="321">
+      <IdentCon UId="117" />
+      <NameCon UId="185" Name="in" />
+    </Wire>
+    <Wire UId="322">
+      <NameCon UId="185" Name="out1" />
+      <IdentCon UId="118" />
+    </Wire>
+    <Wire UId="323">
+      <IdentCon UId="119" />
+      <NameCon UId="186" Name="in1" />
+    </Wire>
+    <Wire UId="324">
+      <IdentCon UId="120" />
+      <NameCon UId="186" Name="in2" />
+    </Wire>
+    <Wire UId="325">
+      <IdentCon UId="121" />
+      <NameCon UId="187" Name="in1" />
+    </Wire>
+    <Wire UId="326">
+      <IdentCon UId="122" />
+      <NameCon UId="187" Name="in2" />
+    </Wire>
+    <Wire UId="327">
+      <NameCon UId="186" Name="out" />
+      <NameCon UId="187" Name="pre" />
+    </Wire>
+    <Wire UId="328">
+      <IdentCon UId="123" />
+      <NameCon UId="188" Name="in1" />
+    </Wire>
+    <Wire UId="329">
+      <IdentCon UId="124" />
+      <NameCon UId="188" Name="in2" />
+    </Wire>
+    <Wire UId="330">
+      <NameCon UId="187" Name="out" />
+      <NameCon UId="188" Name="pre" />
+    </Wire>
+    <Wire UId="331">
+      <NameCon UId="188" Name="out" />
+      <NameCon UId="189" Name="en" />
+      <NameCon UId="190" Name="en" />
+    </Wire>
+    <Wire UId="332">
+      <IdentCon UId="125" />
+      <NameCon UId="189" Name="in" />
+    </Wire>
+    <Wire UId="333">
+      <NameCon UId="189" Name="out1" />
+      <IdentCon UId="126" />
+    </Wire>
+    <Wire UId="334">
+      <IdentCon UId="127" />
+      <NameCon UId="190" Name="in" />
+    </Wire>
+    <Wire UId="335">
+      <NameCon UId="190" Name="out1" />
+      <IdentCon UId="128" />
+    </Wire>
+    <Wire UId="336">
+      <IdentCon UId="129" />
+      <NameCon UId="191" Name="in1" />
+    </Wire>
+    <Wire UId="337">
+      <IdentCon UId="130" />
+      <NameCon UId="191" Name="in2" />
+    </Wire>
+    <Wire UId="338">
+      <IdentCon UId="131" />
+      <NameCon UId="192" Name="in1" />
+    </Wire>
+    <Wire UId="339">
+      <IdentCon UId="132" />
+      <NameCon UId="192" Name="in2" />
+    </Wire>
+    <Wire UId="340">
+      <NameCon UId="191" Name="out" />
+      <NameCon UId="192" Name="pre" />
+    </Wire>
+    <Wire UId="341">
+      <NameCon UId="192" Name="out" />
+      <NameCon UId="193" Name="en" />
+      <NameCon UId="194" Name="en" />
+    </Wire>
+    <Wire UId="342">
+      <IdentCon UId="133" />
+      <NameCon UId="193" Name="in" />
+    </Wire>
+    <Wire UId="343">
+      <NameCon UId="193" Name="out1" />
+      <IdentCon UId="134" />
+    </Wire>
+    <Wire UId="344">
+      <IdentCon UId="135" />
+      <NameCon UId="194" Name="in" />
+    </Wire>
+    <Wire UId="345">
+      <NameCon UId="194" Name="out1" />
+      <IdentCon UId="136" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="18" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="19" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样 4 第 1 段（0 至 2 s）开阀 1。花样 4 第 2 段（2 至 4 s）开阀 1、2。花样 4 第 3 段（4 至 6 s）开阀 1、2、3。花样 4 第 4 段（6 至 36 s）四阀全开。花样 4 第 5 段（36 至 38 s）开阀 2、3、4。花样 4 第 6 段（38 至 40 s）开阀 3、4。花样 4 第 7 段（40 至 42 s）开阀 4。花样 4 第 8 段（42 至 43 s）全关。花样 4 第 9 段（43 至 45 s）开阀 4。花样 4 第 10 段（45 至 47 s）开阀 3、4。花样 4 第 11 段（47 至 49 s）开阀 2、3、4。花样 4 第 12 段（49 至 79 s）四阀全开。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="1A" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="1B" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>花样四：叠加、收束与往返</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="1C" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LocalVariable" UId="21">
+      <Symbol>
+        <Component Name="阀门码" SliceAccessModifier="x0" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="22">
+      <Symbol>
+        <Component Name="一号阀" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="23">
+      <Symbol>
+        <Component Name="阀门码" SliceAccessModifier="x1" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="24">
+      <Symbol>
+        <Component Name="二号阀" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="25">
+      <Symbol>
+        <Component Name="阀门码" SliceAccessModifier="x2" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="26">
+      <Symbol>
+        <Component Name="三号阀" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="27">
+      <Symbol>
+        <Component Name="阀门码" SliceAccessModifier="x3" />
+      </Symbol>
+    </Access>
+    <Access Scope="LocalVariable" UId="28">
+      <Symbol>
+        <Component Name="四号阀" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="29" />
+    <Part Name="Coil" UId="30" />
+    <Part Name="Contact" UId="31" />
+    <Part Name="Coil" UId="32" />
+    <Part Name="Contact" UId="33" />
+    <Part Name="Coil" UId="34" />
+    <Part Name="Contact" UId="35" />
+    <Part Name="Coil" UId="36" />
+  </Parts>
+  <Wires>
+    <Wire UId="37">
+      <Powerrail />
+      <NameCon UId="29" Name="in" />
+      <NameCon UId="31" Name="in" />
+      <NameCon UId="33" Name="in" />
+      <NameCon UId="35" Name="in" />
+    </Wire>
+    <Wire UId="38">
+      <IdentCon UId="21" />
+      <NameCon UId="29" Name="operand" />
+    </Wire>
+    <Wire UId="39">
+      <IdentCon UId="22" />
+      <NameCon UId="30" Name="operand" />
+    </Wire>
+    <Wire UId="40">
+      <NameCon UId="29" Name="out" />
+      <NameCon UId="30" Name="in" />
+    </Wire>
+    <Wire UId="41">
+      <IdentCon UId="23" />
+      <NameCon UId="31" Name="operand" />
+    </Wire>
+    <Wire UId="42">
+      <IdentCon UId="24" />
+      <NameCon UId="32" Name="operand" />
+    </Wire>
+    <Wire UId="43">
+      <NameCon UId="31" Name="out" />
+      <NameCon UId="32" Name="in" />
+    </Wire>
+    <Wire UId="44">
+      <IdentCon UId="25" />
+      <NameCon UId="33" Name="operand" />
+    </Wire>
+    <Wire UId="45">
+      <IdentCon UId="26" />
+      <NameCon UId="34" Name="operand" />
+    </Wire>
+    <Wire UId="46">
+      <NameCon UId="33" Name="out" />
+      <NameCon UId="34" Name="in" />
+    </Wire>
+    <Wire UId="47">
+      <IdentCon UId="27" />
+      <NameCon UId="35" Name="operand" />
+    </Wire>
+    <Wire UId="48">
+      <IdentCon UId="28" />
+      <NameCon UId="36" Name="operand" />
+    </Wire>
+    <Wire UId="49">
+      <NameCon UId="35" Name="out" />
+      <NameCon UId="36" Name="in" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="1D" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="1E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>阀 1 输出。阀 2 输出。阀 3 输出。阀 4 输出。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="1F" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="20" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>四个喷阀的输出线圈</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="21" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="22" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text>花样喷泉顺序控制</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>

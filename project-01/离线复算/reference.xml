@@ -1,0 +1,2933 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <DocumentInfo>
+    <Created>2026-12-09T04:27:17.5295496Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayVersion>V18</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>1.0</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="StartPB" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="StopPB" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Continuous" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Select1" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Select2" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Select3" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Select4" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Permit" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="Output">
+    <Member Name="Valve1" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve2" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve3" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve4" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="Running" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="SelectedPattern" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="SelectionInvalid" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="ActivePattern" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Stage" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="CycleET" Datatype="Time" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="CyclePT" Datatype="Time" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Mask" Datatype="Byte" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="CompletedCycles" Datatype="DInt" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="StartArmed" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="BankB" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="TimerA" Datatype="TON_TIME" Version="1.0" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="PT" Datatype="Time" />
+          <Member Name="ET" Datatype="Time" />
+          <Member Name="IN" Datatype="Bool" />
+          <Member Name="Q" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="TimerB" Datatype="TON_TIME" Version="1.0" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="PT" Datatype="Time" />
+          <Member Name="ET" Datatype="Time" />
+          <Member Name="IN" Datatype="Bool" />
+          <Member Name="Q" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+  <Section Name="Temp">
+    <Member Name="StartPulse" Datatype="Bool" />
+    <Member Name="SelectedPT" Datatype="Time" />
+    <Member Name="TimeA" Datatype="Time" />
+    <Member Name="TimeB" Datatype="Time" />
+  </Section>
+  <Section Name="Constant" />
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>FB_Fountain</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>SCL</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+      <UDABlockProperties />
+      <UDAEnableTagReadback>false</UDAEnableTagReadback>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><StructuredText xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/StructuredText/v3">
+  <Blank Num="4" UId="21" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="22">
+    <Text UId="23"> Accept only one contact of the four-position selector.</Text>
+  </LineComment>
+  <NewLine Num="1" UId="24" />
+  <Blank Num="4" UId="25" />
+  <Access Scope="LocalVariable" UId="26">
+    <Symbol UId="27">
+      <Component Name="SelectedPattern" UId="28" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="29" />
+  <Token Text=":=" UId="30" />
+  <Blank Num="1" UId="31" />
+  <Access Scope="LiteralConstant" UId="32">
+    <Constant UId="33">
+      <ConstantValue UId="35">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="36" />
+  <NewLine Num="1" UId="37" />
+  <Blank Num="4" UId="38" />
+  <Access Scope="LocalVariable" UId="39">
+    <Symbol UId="40">
+      <Component Name="SelectedPT" UId="41" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="42" />
+  <Token Text=":=" UId="43" />
+  <Blank Num="1" UId="44" />
+  <Access Scope="TypedConstant" UId="45">
+    <Constant UId="46">
+      <ConstantValue UId="47">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="48" />
+  <NewLine Num="1" UId="49" />
+  <Blank Num="4" UId="50" />
+  <Token Text="IF" UId="51" />
+  <Blank Num="1" UId="52" />
+  <Access Scope="LocalVariable" UId="53">
+    <Symbol UId="54">
+      <Component Name="Select1" UId="55" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="56" />
+  <Token Text="AND" UId="57" />
+  <Blank Num="1" UId="58" />
+  <Token Text="NOT" UId="59" />
+  <Blank Num="1" UId="60" />
+  <Access Scope="LocalVariable" UId="61">
+    <Symbol UId="62">
+      <Component Name="Select2" UId="63" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="64" />
+  <Token Text="AND" UId="65" />
+  <Blank Num="1" UId="66" />
+  <Token Text="NOT" UId="67" />
+  <Blank Num="1" UId="68" />
+  <Access Scope="LocalVariable" UId="69">
+    <Symbol UId="70">
+      <Component Name="Select3" UId="71" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="72" />
+  <Token Text="AND" UId="73" />
+  <Blank Num="1" UId="74" />
+  <Token Text="NOT" UId="75" />
+  <Blank Num="1" UId="76" />
+  <Access Scope="LocalVariable" UId="77">
+    <Symbol UId="78">
+      <Component Name="Select4" UId="79" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="80" />
+  <Token Text="THEN" UId="81" />
+  <NewLine Num="1" UId="82" />
+  <Blank Num="8" UId="83" />
+  <Access Scope="LocalVariable" UId="84">
+    <Symbol UId="85">
+      <Component Name="SelectedPattern" UId="86" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="87" />
+  <Token Text=":=" UId="88" />
+  <Blank Num="1" UId="89" />
+  <Access Scope="LiteralConstant" UId="90">
+    <Constant UId="91">
+      <ConstantValue UId="93">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="94" />
+  <NewLine Num="1" UId="95" />
+  <Blank Num="8" UId="96" />
+  <Access Scope="LocalVariable" UId="97">
+    <Symbol UId="98">
+      <Component Name="SelectedPT" UId="99" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="100" />
+  <Token Text=":=" UId="101" />
+  <Blank Num="1" UId="102" />
+  <Access Scope="TypedConstant" UId="103">
+    <Constant UId="104">
+      <ConstantValue UId="105">T#24s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="106" />
+  <NewLine Num="1" UId="107" />
+  <Blank Num="4" UId="108" />
+  <Token Text="ELSIF" UId="109" />
+  <Blank Num="1" UId="110" />
+  <Token Text="NOT" UId="111" />
+  <Blank Num="1" UId="112" />
+  <Access Scope="LocalVariable" UId="113">
+    <Symbol UId="114">
+      <Component Name="Select1" UId="115" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="116" />
+  <Token Text="AND" UId="117" />
+  <Blank Num="1" UId="118" />
+  <Access Scope="LocalVariable" UId="119">
+    <Symbol UId="120">
+      <Component Name="Select2" UId="121" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="122" />
+  <Token Text="AND" UId="123" />
+  <Blank Num="1" UId="124" />
+  <Token Text="NOT" UId="125" />
+  <Blank Num="1" UId="126" />
+  <Access Scope="LocalVariable" UId="127">
+    <Symbol UId="128">
+      <Component Name="Select3" UId="129" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="130" />
+  <Token Text="AND" UId="131" />
+  <Blank Num="1" UId="132" />
+  <Token Text="NOT" UId="133" />
+  <Blank Num="1" UId="134" />
+  <Access Scope="LocalVariable" UId="135">
+    <Symbol UId="136">
+      <Component Name="Select4" UId="137" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="138" />
+  <Token Text="THEN" UId="139" />
+  <NewLine Num="1" UId="140" />
+  <Blank Num="8" UId="141" />
+  <Access Scope="LocalVariable" UId="142">
+    <Symbol UId="143">
+      <Component Name="SelectedPattern" UId="144" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="145" />
+  <Token Text=":=" UId="146" />
+  <Blank Num="1" UId="147" />
+  <Access Scope="LiteralConstant" UId="148">
+    <Constant UId="149">
+      <ConstantValue UId="151">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="152" />
+  <NewLine Num="1" UId="153" />
+  <Blank Num="8" UId="154" />
+  <Access Scope="LocalVariable" UId="155">
+    <Symbol UId="156">
+      <Component Name="SelectedPT" UId="157" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="158" />
+  <Token Text=":=" UId="159" />
+  <Blank Num="1" UId="160" />
+  <Access Scope="TypedConstant" UId="161">
+    <Constant UId="162">
+      <ConstantValue UId="163">T#36s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="164" />
+  <NewLine Num="1" UId="165" />
+  <Blank Num="4" UId="166" />
+  <Token Text="ELSIF" UId="167" />
+  <Blank Num="1" UId="168" />
+  <Token Text="NOT" UId="169" />
+  <Blank Num="1" UId="170" />
+  <Access Scope="LocalVariable" UId="171">
+    <Symbol UId="172">
+      <Component Name="Select1" UId="173" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="174" />
+  <Token Text="AND" UId="175" />
+  <Blank Num="1" UId="176" />
+  <Token Text="NOT" UId="177" />
+  <Blank Num="1" UId="178" />
+  <Access Scope="LocalVariable" UId="179">
+    <Symbol UId="180">
+      <Component Name="Select2" UId="181" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="182" />
+  <Token Text="AND" UId="183" />
+  <Blank Num="1" UId="184" />
+  <Access Scope="LocalVariable" UId="185">
+    <Symbol UId="186">
+      <Component Name="Select3" UId="187" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="188" />
+  <Token Text="AND" UId="189" />
+  <Blank Num="1" UId="190" />
+  <Token Text="NOT" UId="191" />
+  <Blank Num="1" UId="192" />
+  <Access Scope="LocalVariable" UId="193">
+    <Symbol UId="194">
+      <Component Name="Select4" UId="195" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="196" />
+  <Token Text="THEN" UId="197" />
+  <NewLine Num="1" UId="198" />
+  <Blank Num="8" UId="199" />
+  <Access Scope="LocalVariable" UId="200">
+    <Symbol UId="201">
+      <Component Name="SelectedPattern" UId="202" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="203" />
+  <Token Text=":=" UId="204" />
+  <Blank Num="1" UId="205" />
+  <Access Scope="LiteralConstant" UId="206">
+    <Constant UId="207">
+      <ConstantValue UId="209">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="210" />
+  <NewLine Num="1" UId="211" />
+  <Blank Num="8" UId="212" />
+  <Access Scope="LocalVariable" UId="213">
+    <Symbol UId="214">
+      <Component Name="SelectedPT" UId="215" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="216" />
+  <Token Text=":=" UId="217" />
+  <Blank Num="1" UId="218" />
+  <Access Scope="TypedConstant" UId="219">
+    <Constant UId="220">
+      <ConstantValue UId="221">T#45s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="222" />
+  <NewLine Num="1" UId="223" />
+  <Blank Num="4" UId="224" />
+  <Token Text="ELSIF" UId="225" />
+  <Blank Num="1" UId="226" />
+  <Token Text="NOT" UId="227" />
+  <Blank Num="1" UId="228" />
+  <Access Scope="LocalVariable" UId="229">
+    <Symbol UId="230">
+      <Component Name="Select1" UId="231" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="232" />
+  <Token Text="AND" UId="233" />
+  <Blank Num="1" UId="234" />
+  <Token Text="NOT" UId="235" />
+  <Blank Num="1" UId="236" />
+  <Access Scope="LocalVariable" UId="237">
+    <Symbol UId="238">
+      <Component Name="Select2" UId="239" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="240" />
+  <Token Text="AND" UId="241" />
+  <Blank Num="1" UId="242" />
+  <Token Text="NOT" UId="243" />
+  <Blank Num="1" UId="244" />
+  <Access Scope="LocalVariable" UId="245">
+    <Symbol UId="246">
+      <Component Name="Select3" UId="247" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="248" />
+  <Token Text="AND" UId="249" />
+  <Blank Num="1" UId="250" />
+  <Access Scope="LocalVariable" UId="251">
+    <Symbol UId="252">
+      <Component Name="Select4" UId="253" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="254" />
+  <Token Text="THEN" UId="255" />
+  <NewLine Num="1" UId="256" />
+  <Blank Num="8" UId="257" />
+  <Access Scope="LocalVariable" UId="258">
+    <Symbol UId="259">
+      <Component Name="SelectedPattern" UId="260" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="261" />
+  <Token Text=":=" UId="262" />
+  <Blank Num="1" UId="263" />
+  <Access Scope="LiteralConstant" UId="264">
+    <Constant UId="265">
+      <ConstantValue UId="267">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="268" />
+  <NewLine Num="1" UId="269" />
+  <Blank Num="8" UId="270" />
+  <Access Scope="LocalVariable" UId="271">
+    <Symbol UId="272">
+      <Component Name="SelectedPT" UId="273" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="274" />
+  <Token Text=":=" UId="275" />
+  <Blank Num="1" UId="276" />
+  <Access Scope="TypedConstant" UId="277">
+    <Constant UId="278">
+      <ConstantValue UId="279">T#79s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="280" />
+  <NewLine Num="1" UId="281" />
+  <Blank Num="4" UId="282" />
+  <Token Text="END_IF" UId="283" />
+  <Token Text=";" UId="284" />
+  <NewLine Num="1" UId="285" />
+  <Blank Num="4" UId="286" />
+  <Access Scope="LocalVariable" UId="287">
+    <Symbol UId="288">
+      <Component Name="SelectionInvalid" UId="289" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="290" />
+  <Token Text=":=" UId="291" />
+  <Blank Num="1" UId="292" />
+  <Token Text="(" UId="293" />
+  <Access Scope="LocalVariable" UId="294">
+    <Symbol UId="295">
+      <Component Name="SelectedPattern" UId="296" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="297" />
+  <Token Text="=" UId="298" />
+  <Blank Num="1" UId="299" />
+  <Access Scope="LiteralConstant" UId="300">
+    <Constant UId="301">
+      <ConstantValue UId="303">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=")" UId="304" />
+  <Token Text=";" UId="305" />
+  <NewLine Num="1" UId="306" />
+  <Blank Num="4" UId="307" />
+  <NewLine Num="1" UId="308" />
+  <Blank Num="4" UId="309" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="310">
+    <Text UId="311"> A held button at CPU start, during a stop or during protection reset</Text>
+  </LineComment>
+  <NewLine Num="1" UId="312" />
+  <Blank Num="4" UId="313" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="314">
+    <Text UId="315"> must be released before another start can be accepted.</Text>
+  </LineComment>
+  <NewLine Num="1" UId="316" />
+  <Blank Num="4" UId="317" />
+  <Access Scope="LocalVariable" UId="318">
+    <Symbol UId="319">
+      <Component Name="StartPulse" UId="320" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="321" />
+  <Token Text=":=" UId="322" />
+  <Blank Num="1" UId="323" />
+  <Access Scope="LocalVariable" UId="324">
+    <Symbol UId="325">
+      <Component Name="StartPB" UId="326" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="327" />
+  <Token Text="AND" UId="328" />
+  <Blank Num="1" UId="329" />
+  <Access Scope="LocalVariable" UId="330">
+    <Symbol UId="331">
+      <Component Name="StartArmed" UId="332" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="333" />
+  <NewLine Num="1" UId="334" />
+  <Blank Num="4" UId="335" />
+  <Access Scope="LocalVariable" UId="336">
+    <Symbol UId="337">
+      <Component Name="StartArmed" UId="338" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="339" />
+  <Token Text=":=" UId="340" />
+  <Blank Num="1" UId="341" />
+  <Token Text="NOT" UId="342" />
+  <Blank Num="1" UId="343" />
+  <Access Scope="LocalVariable" UId="344">
+    <Symbol UId="345">
+      <Component Name="StartPB" UId="346" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="347" />
+  <NewLine Num="1" UId="348" />
+  <Blank Num="4" UId="349" />
+  <Token Text="IF" UId="350" />
+  <Blank Num="1" UId="351" />
+  <Access Scope="LocalVariable" UId="352">
+    <Symbol UId="353">
+      <Component Name="StopPB" UId="354" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="355" />
+  <Token Text="OR" UId="356" />
+  <Blank Num="1" UId="357" />
+  <Token Text="NOT" UId="358" />
+  <Blank Num="1" UId="359" />
+  <Access Scope="LocalVariable" UId="360">
+    <Symbol UId="361">
+      <Component Name="Permit" UId="362" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="363" />
+  <Token Text="THEN" UId="364" />
+  <NewLine Num="1" UId="365" />
+  <Blank Num="8" UId="366" />
+  <Access Scope="LocalVariable" UId="367">
+    <Symbol UId="368">
+      <Component Name="Running" UId="369" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="370" />
+  <Token Text=":=" UId="371" />
+  <Blank Num="1" UId="372" />
+  <Access Scope="LiteralConstant" UId="373">
+    <Constant UId="374">
+      <ConstantValue UId="376">FALSE</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="377" />
+  <NewLine Num="1" UId="378" />
+  <Blank Num="4" UId="379" />
+  <Token Text="ELSIF" UId="380" />
+  <Blank Num="1" UId="381" />
+  <Token Text="NOT" UId="382" />
+  <Blank Num="1" UId="383" />
+  <Access Scope="LocalVariable" UId="384">
+    <Symbol UId="385">
+      <Component Name="Running" UId="386" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="387" />
+  <Token Text="AND" UId="388" />
+  <Blank Num="1" UId="389" />
+  <Access Scope="LocalVariable" UId="390">
+    <Symbol UId="391">
+      <Component Name="StartPulse" UId="392" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="393" />
+  <Token Text="AND" UId="394" />
+  <Blank Num="1" UId="395" />
+  <Token Text="NOT" UId="396" />
+  <Blank Num="1" UId="397" />
+  <Access Scope="LocalVariable" UId="398">
+    <Symbol UId="399">
+      <Component Name="SelectionInvalid" UId="400" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="401" />
+  <Token Text="THEN" UId="402" />
+  <NewLine Num="1" UId="403" />
+  <Blank Num="8" UId="404" />
+  <Access Scope="LocalVariable" UId="405">
+    <Symbol UId="406">
+      <Component Name="ActivePattern" UId="407" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="408" />
+  <Token Text=":=" UId="409" />
+  <Blank Num="1" UId="410" />
+  <Access Scope="LocalVariable" UId="411">
+    <Symbol UId="412">
+      <Component Name="SelectedPattern" UId="413" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="414" />
+  <NewLine Num="1" UId="415" />
+  <Blank Num="8" UId="416" />
+  <Access Scope="LocalVariable" UId="417">
+    <Symbol UId="418">
+      <Component Name="CyclePT" UId="419" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="420" />
+  <Token Text=":=" UId="421" />
+  <Blank Num="1" UId="422" />
+  <Access Scope="LocalVariable" UId="423">
+    <Symbol UId="424">
+      <Component Name="SelectedPT" UId="425" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="426" />
+  <NewLine Num="1" UId="427" />
+  <Blank Num="8" UId="428" />
+  <Access Scope="LocalVariable" UId="429">
+    <Symbol UId="430">
+      <Component Name="CompletedCycles" UId="431" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="432" />
+  <Token Text=":=" UId="433" />
+  <Blank Num="1" UId="434" />
+  <Access Scope="LiteralConstant" UId="435">
+    <Constant UId="436">
+      <ConstantValue UId="438">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="439" />
+  <NewLine Num="1" UId="440" />
+  <Blank Num="8" UId="441" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="442">
+    <Text UId="443"> The previous single cycle can have ended as recently as last scan.</Text>
+  </LineComment>
+  <NewLine Num="1" UId="444" />
+  <Blank Num="8" UId="445" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="446">
+    <Text UId="447"> Take the other bank so its accumulated time cannot leak into this start.</Text>
+  </LineComment>
+  <NewLine Num="1" UId="448" />
+  <Blank Num="8" UId="449" />
+  <Access Scope="LocalVariable" UId="450">
+    <Symbol UId="451">
+      <Component Name="BankB" UId="452" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="453" />
+  <Token Text=":=" UId="454" />
+  <Blank Num="1" UId="455" />
+  <Token Text="NOT" UId="456" />
+  <Blank Num="1" UId="457" />
+  <Access Scope="LocalVariable" UId="458">
+    <Symbol UId="459">
+      <Component Name="BankB" UId="460" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="461" />
+  <NewLine Num="1" UId="462" />
+  <Blank Num="8" UId="463" />
+  <Access Scope="LocalVariable" UId="464">
+    <Symbol UId="465">
+      <Component Name="Running" UId="466" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="467" />
+  <Token Text=":=" UId="468" />
+  <Blank Num="1" UId="469" />
+  <Access Scope="LiteralConstant" UId="470">
+    <Constant UId="471">
+      <ConstantValue UId="473">TRUE</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="474" />
+  <NewLine Num="1" UId="475" />
+  <Blank Num="4" UId="476" />
+  <Token Text="END_IF" UId="477" />
+  <Token Text=";" UId="478" />
+  <NewLine Num="1" UId="479" />
+  <Blank Num="4" UId="480" />
+  <NewLine Num="1" UId="481" />
+  <Blank Num="4" UId="482" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="483">
+    <Text UId="484"> Only one bank times a cycle. Its partner has already reset and can take over</Text>
+  </LineComment>
+  <NewLine Num="1" UId="485" />
+  <Blank Num="4" UId="486" />
+  <LineComment Inserted="false" NoClosingBracket="false" UId="487">
+    <Text UId="488"> at the next boundary. Both IEC timer instances are called once every scan.</Text>
+  </LineComment>
+  <NewLine Num="1" UId="489" />
+  <Blank Num="4" UId="490" />
+  <Access Scope="LocalVariable" UId="491">
+    <Symbol UId="492">
+      <Component Name="TimerA" UId="493" />
+    </Symbol>
+  </Access>
+  <Access Scope="Call" UId="494">
+    <Instruction UId="495">
+      <Token Text="(" UId="496" />
+      <Parameter Name="IN" UId="497">
+        <Blank Num="1" UId="498" />
+        <Token Text=":=" UId="499" />
+        <Blank Num="1" UId="500" />
+        <Access Scope="LocalVariable" UId="501">
+          <Symbol UId="502">
+            <Component Name="Running" UId="503" />
+          </Symbol>
+        </Access>
+        <Blank Num="1" UId="504" />
+        <Token Text="AND" UId="505" />
+        <Blank Num="1" UId="506" />
+        <Token Text="NOT" UId="507" />
+        <Blank Num="1" UId="508" />
+        <Access Scope="LocalVariable" UId="509">
+          <Symbol UId="510">
+            <Component Name="BankB" UId="511" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="512" />
+      <NewLine Num="1" UId="513" />
+      <Blank Num="12" UId="514" />
+      <Parameter Name="PT" UId="515">
+        <Blank Num="1" UId="516" />
+        <Token Text=":=" UId="517" />
+        <Blank Num="1" UId="518" />
+        <Access Scope="TypedConstant" UId="519">
+          <Constant UId="520">
+            <ConstantValue UId="521">T#79s</ConstantValue>
+          </Constant>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="522" />
+      <NewLine Num="1" UId="523" />
+      <Blank Num="12" UId="524" />
+      <Parameter Name="ET" UId="525">
+        <Blank Num="1" UId="526" />
+        <Token Text="=&gt;" UId="527" />
+        <Blank Num="1" UId="528" />
+        <Access Scope="LocalVariable" UId="529">
+          <Symbol UId="530">
+            <Component Name="TimeA" UId="531" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text=")" UId="532" />
+    </Instruction>
+  </Access>
+  <Token Text=";" UId="533" />
+  <NewLine Num="1" UId="534" />
+  <Blank Num="4" UId="535" />
+  <Access Scope="LocalVariable" UId="536">
+    <Symbol UId="537">
+      <Component Name="TimerB" UId="538" />
+    </Symbol>
+  </Access>
+  <Access Scope="Call" UId="539">
+    <Instruction UId="540">
+      <Token Text="(" UId="541" />
+      <Parameter Name="IN" UId="542">
+        <Blank Num="1" UId="543" />
+        <Token Text=":=" UId="544" />
+        <Blank Num="1" UId="545" />
+        <Access Scope="LocalVariable" UId="546">
+          <Symbol UId="547">
+            <Component Name="Running" UId="548" />
+          </Symbol>
+        </Access>
+        <Blank Num="1" UId="549" />
+        <Token Text="AND" UId="550" />
+        <Blank Num="1" UId="551" />
+        <Access Scope="LocalVariable" UId="552">
+          <Symbol UId="553">
+            <Component Name="BankB" UId="554" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="555" />
+      <NewLine Num="1" UId="556" />
+      <Blank Num="12" UId="557" />
+      <Parameter Name="PT" UId="558">
+        <Blank Num="1" UId="559" />
+        <Token Text=":=" UId="560" />
+        <Blank Num="1" UId="561" />
+        <Access Scope="TypedConstant" UId="562">
+          <Constant UId="563">
+            <ConstantValue UId="564">T#79s</ConstantValue>
+          </Constant>
+        </Access>
+      </Parameter>
+      <Token Text="," UId="565" />
+      <NewLine Num="1" UId="566" />
+      <Blank Num="12" UId="567" />
+      <Parameter Name="ET" UId="568">
+        <Blank Num="1" UId="569" />
+        <Token Text="=&gt;" UId="570" />
+        <Blank Num="1" UId="571" />
+        <Access Scope="LocalVariable" UId="572">
+          <Symbol UId="573">
+            <Component Name="TimeB" UId="574" />
+          </Symbol>
+        </Access>
+      </Parameter>
+      <Token Text=")" UId="575" />
+    </Instruction>
+  </Access>
+  <Token Text=";" UId="576" />
+  <NewLine Num="1" UId="577" />
+  <Blank Num="4" UId="578" />
+  <Token Text="IF" UId="579" />
+  <Blank Num="1" UId="580" />
+  <Access Scope="LocalVariable" UId="581">
+    <Symbol UId="582">
+      <Component Name="BankB" UId="583" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="584" />
+  <Token Text="THEN" UId="585" />
+  <NewLine Num="1" UId="586" />
+  <Blank Num="8" UId="587" />
+  <Access Scope="LocalVariable" UId="588">
+    <Symbol UId="589">
+      <Component Name="CycleET" UId="590" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="591" />
+  <Token Text=":=" UId="592" />
+  <Blank Num="1" UId="593" />
+  <Access Scope="LocalVariable" UId="594">
+    <Symbol UId="595">
+      <Component Name="TimeB" UId="596" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="597" />
+  <NewLine Num="1" UId="598" />
+  <Blank Num="4" UId="599" />
+  <Token Text="ELSE" UId="600" />
+  <NewLine Num="1" UId="601" />
+  <Blank Num="8" UId="602" />
+  <Access Scope="LocalVariable" UId="603">
+    <Symbol UId="604">
+      <Component Name="CycleET" UId="605" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="606" />
+  <Token Text=":=" UId="607" />
+  <Blank Num="1" UId="608" />
+  <Access Scope="LocalVariable" UId="609">
+    <Symbol UId="610">
+      <Component Name="TimeA" UId="611" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="612" />
+  <NewLine Num="1" UId="613" />
+  <Blank Num="4" UId="614" />
+  <Token Text="END_IF" UId="615" />
+  <Token Text=";" UId="616" />
+  <NewLine Num="1" UId="617" />
+  <Blank Num="4" UId="618" />
+  <Token Text="IF" UId="619" />
+  <Blank Num="1" UId="620" />
+  <Access Scope="LocalVariable" UId="621">
+    <Symbol UId="622">
+      <Component Name="Running" UId="623" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="624" />
+  <Token Text="AND" UId="625" />
+  <Blank Num="1" UId="626" />
+  <Token Text="(" UId="627" />
+  <Access Scope="LocalVariable" UId="628">
+    <Symbol UId="629">
+      <Component Name="CycleET" UId="630" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="631" />
+  <Token Text="&gt;=" UId="632" />
+  <Blank Num="1" UId="633" />
+  <Access Scope="LocalVariable" UId="634">
+    <Symbol UId="635">
+      <Component Name="CyclePT" UId="636" />
+    </Symbol>
+  </Access>
+  <Token Text=")" UId="637" />
+  <Blank Num="1" UId="638" />
+  <Token Text="THEN" UId="639" />
+  <NewLine Num="1" UId="640" />
+  <Blank Num="8" UId="641" />
+  <Token Text="IF" UId="642" />
+  <Blank Num="1" UId="643" />
+  <Access Scope="LocalVariable" UId="644">
+    <Symbol UId="645">
+      <Component Name="CompletedCycles" UId="646" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="647" />
+  <Token Text="&lt;" UId="648" />
+  <Blank Num="1" UId="649" />
+  <Access Scope="TypedConstant" UId="650">
+    <Constant UId="651">
+      <ConstantValue UId="652">DINT#2147483647</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="653" />
+  <Token Text="THEN" UId="654" />
+  <NewLine Num="1" UId="655" />
+  <Blank Num="12" UId="656" />
+  <Access Scope="LocalVariable" UId="657">
+    <Symbol UId="658">
+      <Component Name="CompletedCycles" UId="659" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="660" />
+  <Token Text=":=" UId="661" />
+  <Blank Num="1" UId="662" />
+  <Access Scope="LocalVariable" UId="663">
+    <Symbol UId="664">
+      <Component Name="CompletedCycles" UId="665" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="666" />
+  <Token Text="+" UId="667" />
+  <Blank Num="1" UId="668" />
+  <Access Scope="LiteralConstant" UId="669">
+    <Constant UId="670">
+      <ConstantValue UId="672">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="673" />
+  <NewLine Num="1" UId="674" />
+  <Blank Num="8" UId="675" />
+  <Token Text="END_IF" UId="676" />
+  <Token Text=";" UId="677" />
+  <NewLine Num="1" UId="678" />
+  <Blank Num="8" UId="679" />
+  <Token Text="IF" UId="680" />
+  <Blank Num="1" UId="681" />
+  <Access Scope="LocalVariable" UId="682">
+    <Symbol UId="683">
+      <Component Name="Continuous" UId="684" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="685" />
+  <Token Text="AND" UId="686" />
+  <Blank Num="1" UId="687" />
+  <Token Text="NOT" UId="688" />
+  <Blank Num="1" UId="689" />
+  <Access Scope="LocalVariable" UId="690">
+    <Symbol UId="691">
+      <Component Name="SelectionInvalid" UId="692" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="693" />
+  <Token Text="THEN" UId="694" />
+  <NewLine Num="1" UId="695" />
+  <Blank Num="12" UId="696" />
+  <Access Scope="LocalVariable" UId="697">
+    <Symbol UId="698">
+      <Component Name="ActivePattern" UId="699" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="700" />
+  <Token Text=":=" UId="701" />
+  <Blank Num="1" UId="702" />
+  <Access Scope="LocalVariable" UId="703">
+    <Symbol UId="704">
+      <Component Name="SelectedPattern" UId="705" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="706" />
+  <NewLine Num="1" UId="707" />
+  <Blank Num="12" UId="708" />
+  <Access Scope="LocalVariable" UId="709">
+    <Symbol UId="710">
+      <Component Name="CyclePT" UId="711" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="712" />
+  <Token Text=":=" UId="713" />
+  <Blank Num="1" UId="714" />
+  <Access Scope="LocalVariable" UId="715">
+    <Symbol UId="716">
+      <Component Name="SelectedPT" UId="717" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="718" />
+  <NewLine Num="1" UId="719" />
+  <Blank Num="12" UId="720" />
+  <Access Scope="LocalVariable" UId="721">
+    <Symbol UId="722">
+      <Component Name="BankB" UId="723" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="724" />
+  <Token Text=":=" UId="725" />
+  <Blank Num="1" UId="726" />
+  <Token Text="NOT" UId="727" />
+  <Blank Num="1" UId="728" />
+  <Access Scope="LocalVariable" UId="729">
+    <Symbol UId="730">
+      <Component Name="BankB" UId="731" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="732" />
+  <NewLine Num="1" UId="733" />
+  <Blank Num="12" UId="734" />
+  <Access Scope="LocalVariable" UId="735">
+    <Symbol UId="736">
+      <Component Name="CycleET" UId="737" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="738" />
+  <Token Text=":=" UId="739" />
+  <Blank Num="1" UId="740" />
+  <Access Scope="TypedConstant" UId="741">
+    <Constant UId="742">
+      <ConstantValue UId="743">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="744" />
+  <NewLine Num="1" UId="745" />
+  <Blank Num="8" UId="746" />
+  <Token Text="ELSE" UId="747" />
+  <NewLine Num="1" UId="748" />
+  <Blank Num="12" UId="749" />
+  <Access Scope="LocalVariable" UId="750">
+    <Symbol UId="751">
+      <Component Name="Running" UId="752" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="753" />
+  <Token Text=":=" UId="754" />
+  <Blank Num="1" UId="755" />
+  <Access Scope="LiteralConstant" UId="756">
+    <Constant UId="757">
+      <ConstantValue UId="759">FALSE</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="760" />
+  <NewLine Num="1" UId="761" />
+  <Blank Num="8" UId="762" />
+  <Token Text="END_IF" UId="763" />
+  <Token Text=";" UId="764" />
+  <NewLine Num="1" UId="765" />
+  <Blank Num="4" UId="766" />
+  <Token Text="END_IF" UId="767" />
+  <Token Text=";" UId="768" />
+  <NewLine Num="1" UId="769" />
+  <Blank Num="4" UId="770" />
+  <NewLine Num="1" UId="771" />
+  <Blank Num="4" UId="772" />
+  <Token Text="IF" UId="773" />
+  <Blank Num="1" UId="774" />
+  <Token Text="NOT" UId="775" />
+  <Blank Num="1" UId="776" />
+  <Access Scope="LocalVariable" UId="777">
+    <Symbol UId="778">
+      <Component Name="Running" UId="779" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="780" />
+  <Token Text="THEN" UId="781" />
+  <NewLine Num="1" UId="782" />
+  <Blank Num="8" UId="783" />
+  <Access Scope="LocalVariable" UId="784">
+    <Symbol UId="785">
+      <Component Name="CycleET" UId="786" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="787" />
+  <Token Text=":=" UId="788" />
+  <Blank Num="1" UId="789" />
+  <Access Scope="TypedConstant" UId="790">
+    <Constant UId="791">
+      <ConstantValue UId="792">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="793" />
+  <NewLine Num="1" UId="794" />
+  <Blank Num="8" UId="795" />
+  <Access Scope="LocalVariable" UId="796">
+    <Symbol UId="797">
+      <Component Name="CyclePT" UId="798" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="799" />
+  <Token Text=":=" UId="800" />
+  <Blank Num="1" UId="801" />
+  <Access Scope="TypedConstant" UId="802">
+    <Constant UId="803">
+      <ConstantValue UId="804">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="805" />
+  <NewLine Num="1" UId="806" />
+  <Blank Num="8" UId="807" />
+  <Access Scope="LocalVariable" UId="808">
+    <Symbol UId="809">
+      <Component Name="ActivePattern" UId="810" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="811" />
+  <Token Text=":=" UId="812" />
+  <Blank Num="1" UId="813" />
+  <Access Scope="LiteralConstant" UId="814">
+    <Constant UId="815">
+      <ConstantValue UId="817">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="818" />
+  <NewLine Num="1" UId="819" />
+  <Blank Num="8" UId="820" />
+  <Access Scope="LocalVariable" UId="821">
+    <Symbol UId="822">
+      <Component Name="Stage" UId="823" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="824" />
+  <Token Text=":=" UId="825" />
+  <Blank Num="1" UId="826" />
+  <Access Scope="LiteralConstant" UId="827">
+    <Constant UId="828">
+      <ConstantValue UId="830">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="831" />
+  <NewLine Num="1" UId="832" />
+  <Blank Num="8" UId="833" />
+  <Access Scope="LocalVariable" UId="834">
+    <Symbol UId="835">
+      <Component Name="Mask" UId="836" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="837" />
+  <Token Text=":=" UId="838" />
+  <Blank Num="1" UId="839" />
+  <Access Scope="TypedConstant" UId="840">
+    <Constant UId="841">
+      <ConstantValue UId="842">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="843" />
+  <NewLine Num="1" UId="844" />
+  <Blank Num="4" UId="845" />
+  <Token Text="ELSE" UId="846" />
+  <NewLine Num="1" UId="847" />
+  <Blank Num="8" UId="848" />
+  <Token Text="CASE" UId="849" />
+  <Blank Num="1" UId="850" />
+  <Access Scope="LocalVariable" UId="851">
+    <Symbol UId="852">
+      <Component Name="ActivePattern" UId="853" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="854" />
+  <Token Text="OF" UId="855" />
+  <NewLine Num="1" UId="856" />
+  <Blank Num="12" UId="857" />
+  <Access Scope="LiteralConstant" UId="858">
+    <Constant UId="859">
+      <ConstantValue UId="861">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=":" UId="862" />
+  <NewLine Num="1" UId="863" />
+  <Blank Num="16" UId="864" />
+  <Token Text="IF" UId="865" />
+  <Blank Num="1" UId="866" />
+  <Access Scope="LocalVariable" UId="867">
+    <Symbol UId="868">
+      <Component Name="CycleET" UId="869" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="870" />
+  <Token Text="&lt;" UId="871" />
+  <Blank Num="1" UId="872" />
+  <Access Scope="TypedConstant" UId="873">
+    <Constant UId="874">
+      <ConstantValue UId="875">T#2s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="876" />
+  <Token Text="THEN" UId="877" />
+  <NewLine Num="1" UId="878" />
+  <Blank Num="20" UId="879" />
+  <Access Scope="LocalVariable" UId="880">
+    <Symbol UId="881">
+      <Component Name="Stage" UId="882" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="883" />
+  <Token Text=":=" UId="884" />
+  <Blank Num="1" UId="885" />
+  <Access Scope="LiteralConstant" UId="886">
+    <Constant UId="887">
+      <ConstantValue UId="889">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="890" />
+  <NewLine Num="1" UId="891" />
+  <Blank Num="20" UId="892" />
+  <Access Scope="LocalVariable" UId="893">
+    <Symbol UId="894">
+      <Component Name="Mask" UId="895" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="896" />
+  <Token Text=":=" UId="897" />
+  <Blank Num="1" UId="898" />
+  <Access Scope="TypedConstant" UId="899">
+    <Constant UId="900">
+      <ConstantValue UId="901">BYTE#16#08</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="902" />
+  <NewLine Num="1" UId="903" />
+  <Blank Num="16" UId="904" />
+  <Token Text="ELSIF" UId="905" />
+  <Blank Num="1" UId="906" />
+  <Access Scope="LocalVariable" UId="907">
+    <Symbol UId="908">
+      <Component Name="CycleET" UId="909" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="910" />
+  <Token Text="&lt;" UId="911" />
+  <Blank Num="1" UId="912" />
+  <Access Scope="TypedConstant" UId="913">
+    <Constant UId="914">
+      <ConstantValue UId="915">T#4s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="916" />
+  <Token Text="THEN" UId="917" />
+  <NewLine Num="1" UId="918" />
+  <Blank Num="20" UId="919" />
+  <Access Scope="LocalVariable" UId="920">
+    <Symbol UId="921">
+      <Component Name="Stage" UId="922" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="923" />
+  <Token Text=":=" UId="924" />
+  <Blank Num="1" UId="925" />
+  <Access Scope="LiteralConstant" UId="926">
+    <Constant UId="927">
+      <ConstantValue UId="929">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="930" />
+  <NewLine Num="1" UId="931" />
+  <Blank Num="20" UId="932" />
+  <Access Scope="LocalVariable" UId="933">
+    <Symbol UId="934">
+      <Component Name="Mask" UId="935" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="936" />
+  <Token Text=":=" UId="937" />
+  <Blank Num="1" UId="938" />
+  <Access Scope="TypedConstant" UId="939">
+    <Constant UId="940">
+      <ConstantValue UId="941">BYTE#16#0C</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="942" />
+  <NewLine Num="1" UId="943" />
+  <Blank Num="16" UId="944" />
+  <Token Text="ELSIF" UId="945" />
+  <Blank Num="1" UId="946" />
+  <Access Scope="LocalVariable" UId="947">
+    <Symbol UId="948">
+      <Component Name="CycleET" UId="949" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="950" />
+  <Token Text="&lt;" UId="951" />
+  <Blank Num="1" UId="952" />
+  <Access Scope="TypedConstant" UId="953">
+    <Constant UId="954">
+      <ConstantValue UId="955">T#6s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="956" />
+  <Token Text="THEN" UId="957" />
+  <NewLine Num="1" UId="958" />
+  <Blank Num="20" UId="959" />
+  <Access Scope="LocalVariable" UId="960">
+    <Symbol UId="961">
+      <Component Name="Stage" UId="962" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="963" />
+  <Token Text=":=" UId="964" />
+  <Blank Num="1" UId="965" />
+  <Access Scope="LiteralConstant" UId="966">
+    <Constant UId="967">
+      <ConstantValue UId="969">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="970" />
+  <NewLine Num="1" UId="971" />
+  <Blank Num="20" UId="972" />
+  <Access Scope="LocalVariable" UId="973">
+    <Symbol UId="974">
+      <Component Name="Mask" UId="975" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="976" />
+  <Token Text=":=" UId="977" />
+  <Blank Num="1" UId="978" />
+  <Access Scope="TypedConstant" UId="979">
+    <Constant UId="980">
+      <ConstantValue UId="981">BYTE#16#0E</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="982" />
+  <NewLine Num="1" UId="983" />
+  <Blank Num="16" UId="984" />
+  <Token Text="ELSE" UId="985" />
+  <NewLine Num="1" UId="986" />
+  <Blank Num="20" UId="987" />
+  <Access Scope="LocalVariable" UId="988">
+    <Symbol UId="989">
+      <Component Name="Stage" UId="990" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="991" />
+  <Token Text=":=" UId="992" />
+  <Blank Num="1" UId="993" />
+  <Access Scope="LiteralConstant" UId="994">
+    <Constant UId="995">
+      <ConstantValue UId="997">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="998" />
+  <NewLine Num="1" UId="999" />
+  <Blank Num="20" UId="1000" />
+  <Access Scope="LocalVariable" UId="1001">
+    <Symbol UId="1002">
+      <Component Name="Mask" UId="1003" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1004" />
+  <Token Text=":=" UId="1005" />
+  <Blank Num="1" UId="1006" />
+  <Access Scope="TypedConstant" UId="1007">
+    <Constant UId="1008">
+      <ConstantValue UId="1009">BYTE#16#0F</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1010" />
+  <NewLine Num="1" UId="1011" />
+  <Blank Num="16" UId="1012" />
+  <Token Text="END_IF" UId="1013" />
+  <Token Text=";" UId="1014" />
+  <NewLine Num="1" UId="1015" />
+  <Blank Num="12" UId="1016" />
+  <Access Scope="LiteralConstant" UId="1017">
+    <Constant UId="1018">
+      <ConstantValue UId="1020">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=":" UId="1021" />
+  <NewLine Num="1" UId="1022" />
+  <Blank Num="16" UId="1023" />
+  <Token Text="IF" UId="1024" />
+  <Blank Num="1" UId="1025" />
+  <Access Scope="LocalVariable" UId="1026">
+    <Symbol UId="1027">
+      <Component Name="CycleET" UId="1028" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1029" />
+  <Token Text="&lt;" UId="1030" />
+  <Blank Num="1" UId="1031" />
+  <Access Scope="TypedConstant" UId="1032">
+    <Constant UId="1033">
+      <ConstantValue UId="1034">T#2s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1035" />
+  <Token Text="THEN" UId="1036" />
+  <NewLine Num="1" UId="1037" />
+  <Blank Num="20" UId="1038" />
+  <Access Scope="LocalVariable" UId="1039">
+    <Symbol UId="1040">
+      <Component Name="Stage" UId="1041" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1042" />
+  <Token Text=":=" UId="1043" />
+  <Blank Num="1" UId="1044" />
+  <Access Scope="LiteralConstant" UId="1045">
+    <Constant UId="1046">
+      <ConstantValue UId="1048">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1049" />
+  <NewLine Num="1" UId="1050" />
+  <Blank Num="20" UId="1051" />
+  <Access Scope="LocalVariable" UId="1052">
+    <Symbol UId="1053">
+      <Component Name="Mask" UId="1054" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1055" />
+  <Token Text=":=" UId="1056" />
+  <Blank Num="1" UId="1057" />
+  <Access Scope="TypedConstant" UId="1058">
+    <Constant UId="1059">
+      <ConstantValue UId="1060">BYTE#16#01</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1061" />
+  <NewLine Num="1" UId="1062" />
+  <Blank Num="16" UId="1063" />
+  <Token Text="ELSIF" UId="1064" />
+  <Blank Num="1" UId="1065" />
+  <Access Scope="LocalVariable" UId="1066">
+    <Symbol UId="1067">
+      <Component Name="CycleET" UId="1068" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1069" />
+  <Token Text="&lt;" UId="1070" />
+  <Blank Num="1" UId="1071" />
+  <Access Scope="TypedConstant" UId="1072">
+    <Constant UId="1073">
+      <ConstantValue UId="1074">T#4s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1075" />
+  <Token Text="THEN" UId="1076" />
+  <NewLine Num="1" UId="1077" />
+  <Blank Num="20" UId="1078" />
+  <Access Scope="LocalVariable" UId="1079">
+    <Symbol UId="1080">
+      <Component Name="Stage" UId="1081" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1082" />
+  <Token Text=":=" UId="1083" />
+  <Blank Num="1" UId="1084" />
+  <Access Scope="LiteralConstant" UId="1085">
+    <Constant UId="1086">
+      <ConstantValue UId="1088">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1089" />
+  <NewLine Num="1" UId="1090" />
+  <Blank Num="20" UId="1091" />
+  <Access Scope="LocalVariable" UId="1092">
+    <Symbol UId="1093">
+      <Component Name="Mask" UId="1094" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1095" />
+  <Token Text=":=" UId="1096" />
+  <Blank Num="1" UId="1097" />
+  <Access Scope="TypedConstant" UId="1098">
+    <Constant UId="1099">
+      <ConstantValue UId="1100">BYTE#16#03</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1101" />
+  <NewLine Num="1" UId="1102" />
+  <Blank Num="16" UId="1103" />
+  <Token Text="ELSIF" UId="1104" />
+  <Blank Num="1" UId="1105" />
+  <Access Scope="LocalVariable" UId="1106">
+    <Symbol UId="1107">
+      <Component Name="CycleET" UId="1108" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1109" />
+  <Token Text="&lt;" UId="1110" />
+  <Blank Num="1" UId="1111" />
+  <Access Scope="TypedConstant" UId="1112">
+    <Constant UId="1113">
+      <ConstantValue UId="1114">T#6s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1115" />
+  <Token Text="THEN" UId="1116" />
+  <NewLine Num="1" UId="1117" />
+  <Blank Num="20" UId="1118" />
+  <Access Scope="LocalVariable" UId="1119">
+    <Symbol UId="1120">
+      <Component Name="Stage" UId="1121" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1122" />
+  <Token Text=":=" UId="1123" />
+  <Blank Num="1" UId="1124" />
+  <Access Scope="LiteralConstant" UId="1125">
+    <Constant UId="1126">
+      <ConstantValue UId="1128">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1129" />
+  <NewLine Num="1" UId="1130" />
+  <Blank Num="20" UId="1131" />
+  <Access Scope="LocalVariable" UId="1132">
+    <Symbol UId="1133">
+      <Component Name="Mask" UId="1134" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1135" />
+  <Token Text=":=" UId="1136" />
+  <Blank Num="1" UId="1137" />
+  <Access Scope="TypedConstant" UId="1138">
+    <Constant UId="1139">
+      <ConstantValue UId="1140">BYTE#16#07</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1141" />
+  <NewLine Num="1" UId="1142" />
+  <Blank Num="16" UId="1143" />
+  <Token Text="ELSE" UId="1144" />
+  <NewLine Num="1" UId="1145" />
+  <Blank Num="20" UId="1146" />
+  <Access Scope="LocalVariable" UId="1147">
+    <Symbol UId="1148">
+      <Component Name="Stage" UId="1149" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1150" />
+  <Token Text=":=" UId="1151" />
+  <Blank Num="1" UId="1152" />
+  <Access Scope="LiteralConstant" UId="1153">
+    <Constant UId="1154">
+      <ConstantValue UId="1156">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1157" />
+  <NewLine Num="1" UId="1158" />
+  <Blank Num="20" UId="1159" />
+  <Access Scope="LocalVariable" UId="1160">
+    <Symbol UId="1161">
+      <Component Name="Mask" UId="1162" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1163" />
+  <Token Text=":=" UId="1164" />
+  <Blank Num="1" UId="1165" />
+  <Access Scope="TypedConstant" UId="1166">
+    <Constant UId="1167">
+      <ConstantValue UId="1168">BYTE#16#0F</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1169" />
+  <NewLine Num="1" UId="1170" />
+  <Blank Num="16" UId="1171" />
+  <Token Text="END_IF" UId="1172" />
+  <Token Text=";" UId="1173" />
+  <NewLine Num="1" UId="1174" />
+  <Blank Num="12" UId="1175" />
+  <Access Scope="LiteralConstant" UId="1176">
+    <Constant UId="1177">
+      <ConstantValue UId="1179">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=":" UId="1180" />
+  <NewLine Num="1" UId="1181" />
+  <Blank Num="16" UId="1182" />
+  <Token Text="IF" UId="1183" />
+  <Blank Num="1" UId="1184" />
+  <Access Scope="LocalVariable" UId="1185">
+    <Symbol UId="1186">
+      <Component Name="CycleET" UId="1187" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1188" />
+  <Token Text="&lt;" UId="1189" />
+  <Blank Num="1" UId="1190" />
+  <Access Scope="TypedConstant" UId="1191">
+    <Constant UId="1192">
+      <ConstantValue UId="1193">T#3s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1194" />
+  <Token Text="THEN" UId="1195" />
+  <NewLine Num="1" UId="1196" />
+  <Blank Num="20" UId="1197" />
+  <Access Scope="LocalVariable" UId="1198">
+    <Symbol UId="1199">
+      <Component Name="Stage" UId="1200" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1201" />
+  <Token Text=":=" UId="1202" />
+  <Blank Num="1" UId="1203" />
+  <Access Scope="LiteralConstant" UId="1204">
+    <Constant UId="1205">
+      <ConstantValue UId="1207">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1208" />
+  <NewLine Num="1" UId="1209" />
+  <Blank Num="20" UId="1210" />
+  <Access Scope="LocalVariable" UId="1211">
+    <Symbol UId="1212">
+      <Component Name="Mask" UId="1213" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1214" />
+  <Token Text=":=" UId="1215" />
+  <Blank Num="1" UId="1216" />
+  <Access Scope="TypedConstant" UId="1217">
+    <Constant UId="1218">
+      <ConstantValue UId="1219">BYTE#16#05</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1220" />
+  <NewLine Num="1" UId="1221" />
+  <Blank Num="16" UId="1222" />
+  <Token Text="ELSIF" UId="1223" />
+  <Blank Num="1" UId="1224" />
+  <Access Scope="LocalVariable" UId="1225">
+    <Symbol UId="1226">
+      <Component Name="CycleET" UId="1227" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1228" />
+  <Token Text="&lt;" UId="1229" />
+  <Blank Num="1" UId="1230" />
+  <Access Scope="TypedConstant" UId="1231">
+    <Constant UId="1232">
+      <ConstantValue UId="1233">T#6s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1234" />
+  <Token Text="THEN" UId="1235" />
+  <NewLine Num="1" UId="1236" />
+  <Blank Num="20" UId="1237" />
+  <Access Scope="LocalVariable" UId="1238">
+    <Symbol UId="1239">
+      <Component Name="Stage" UId="1240" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1241" />
+  <Token Text=":=" UId="1242" />
+  <Blank Num="1" UId="1243" />
+  <Access Scope="LiteralConstant" UId="1244">
+    <Constant UId="1245">
+      <ConstantValue UId="1247">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1248" />
+  <NewLine Num="1" UId="1249" />
+  <Blank Num="20" UId="1250" />
+  <Access Scope="LocalVariable" UId="1251">
+    <Symbol UId="1252">
+      <Component Name="Mask" UId="1253" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1254" />
+  <Token Text=":=" UId="1255" />
+  <Blank Num="1" UId="1256" />
+  <Access Scope="TypedConstant" UId="1257">
+    <Constant UId="1258">
+      <ConstantValue UId="1259">BYTE#16#0A</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1260" />
+  <NewLine Num="1" UId="1261" />
+  <Blank Num="16" UId="1262" />
+  <Token Text="ELSIF" UId="1263" />
+  <Blank Num="1" UId="1264" />
+  <Access Scope="LocalVariable" UId="1265">
+    <Symbol UId="1266">
+      <Component Name="CycleET" UId="1267" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1268" />
+  <Token Text="&lt;" UId="1269" />
+  <Blank Num="1" UId="1270" />
+  <Access Scope="TypedConstant" UId="1271">
+    <Constant UId="1272">
+      <ConstantValue UId="1273">T#9s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1274" />
+  <Token Text="THEN" UId="1275" />
+  <NewLine Num="1" UId="1276" />
+  <Blank Num="20" UId="1277" />
+  <Access Scope="LocalVariable" UId="1278">
+    <Symbol UId="1279">
+      <Component Name="Stage" UId="1280" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1281" />
+  <Token Text=":=" UId="1282" />
+  <Blank Num="1" UId="1283" />
+  <Access Scope="LiteralConstant" UId="1284">
+    <Constant UId="1285">
+      <ConstantValue UId="1287">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1288" />
+  <NewLine Num="1" UId="1289" />
+  <Blank Num="20" UId="1290" />
+  <Access Scope="LocalVariable" UId="1291">
+    <Symbol UId="1292">
+      <Component Name="Mask" UId="1293" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1294" />
+  <Token Text=":=" UId="1295" />
+  <Blank Num="1" UId="1296" />
+  <Access Scope="TypedConstant" UId="1297">
+    <Constant UId="1298">
+      <ConstantValue UId="1299">BYTE#16#05</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1300" />
+  <NewLine Num="1" UId="1301" />
+  <Blank Num="16" UId="1302" />
+  <Token Text="ELSIF" UId="1303" />
+  <Blank Num="1" UId="1304" />
+  <Access Scope="LocalVariable" UId="1305">
+    <Symbol UId="1306">
+      <Component Name="CycleET" UId="1307" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1308" />
+  <Token Text="&lt;" UId="1309" />
+  <Blank Num="1" UId="1310" />
+  <Access Scope="TypedConstant" UId="1311">
+    <Constant UId="1312">
+      <ConstantValue UId="1313">T#12s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1314" />
+  <Token Text="THEN" UId="1315" />
+  <NewLine Num="1" UId="1316" />
+  <Blank Num="20" UId="1317" />
+  <Access Scope="LocalVariable" UId="1318">
+    <Symbol UId="1319">
+      <Component Name="Stage" UId="1320" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1321" />
+  <Token Text=":=" UId="1322" />
+  <Blank Num="1" UId="1323" />
+  <Access Scope="LiteralConstant" UId="1324">
+    <Constant UId="1325">
+      <ConstantValue UId="1327">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1328" />
+  <NewLine Num="1" UId="1329" />
+  <Blank Num="20" UId="1330" />
+  <Access Scope="LocalVariable" UId="1331">
+    <Symbol UId="1332">
+      <Component Name="Mask" UId="1333" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1334" />
+  <Token Text=":=" UId="1335" />
+  <Blank Num="1" UId="1336" />
+  <Access Scope="TypedConstant" UId="1337">
+    <Constant UId="1338">
+      <ConstantValue UId="1339">BYTE#16#0A</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1340" />
+  <NewLine Num="1" UId="1341" />
+  <Blank Num="16" UId="1342" />
+  <Token Text="ELSIF" UId="1343" />
+  <Blank Num="1" UId="1344" />
+  <Access Scope="LocalVariable" UId="1345">
+    <Symbol UId="1346">
+      <Component Name="CycleET" UId="1347" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1348" />
+  <Token Text="&lt;" UId="1349" />
+  <Blank Num="1" UId="1350" />
+  <Access Scope="TypedConstant" UId="1351">
+    <Constant UId="1352">
+      <ConstantValue UId="1353">T#15s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1354" />
+  <Token Text="THEN" UId="1355" />
+  <NewLine Num="1" UId="1356" />
+  <Blank Num="20" UId="1357" />
+  <Access Scope="LocalVariable" UId="1358">
+    <Symbol UId="1359">
+      <Component Name="Stage" UId="1360" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1361" />
+  <Token Text=":=" UId="1362" />
+  <Blank Num="1" UId="1363" />
+  <Access Scope="LiteralConstant" UId="1364">
+    <Constant UId="1365">
+      <ConstantValue UId="1367">5</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1368" />
+  <NewLine Num="1" UId="1369" />
+  <Blank Num="20" UId="1370" />
+  <Access Scope="LocalVariable" UId="1371">
+    <Symbol UId="1372">
+      <Component Name="Mask" UId="1373" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1374" />
+  <Token Text=":=" UId="1375" />
+  <Blank Num="1" UId="1376" />
+  <Access Scope="TypedConstant" UId="1377">
+    <Constant UId="1378">
+      <ConstantValue UId="1379">BYTE#16#05</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1380" />
+  <NewLine Num="1" UId="1381" />
+  <Blank Num="16" UId="1382" />
+  <Token Text="ELSE" UId="1383" />
+  <NewLine Num="1" UId="1384" />
+  <Blank Num="20" UId="1385" />
+  <Access Scope="LocalVariable" UId="1386">
+    <Symbol UId="1387">
+      <Component Name="Stage" UId="1388" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1389" />
+  <Token Text=":=" UId="1390" />
+  <Blank Num="1" UId="1391" />
+  <Access Scope="LiteralConstant" UId="1392">
+    <Constant UId="1393">
+      <ConstantValue UId="1395">6</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1396" />
+  <NewLine Num="1" UId="1397" />
+  <Blank Num="20" UId="1398" />
+  <Access Scope="LocalVariable" UId="1399">
+    <Symbol UId="1400">
+      <Component Name="Mask" UId="1401" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1402" />
+  <Token Text=":=" UId="1403" />
+  <Blank Num="1" UId="1404" />
+  <Access Scope="TypedConstant" UId="1405">
+    <Constant UId="1406">
+      <ConstantValue UId="1407">BYTE#16#0F</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1408" />
+  <NewLine Num="1" UId="1409" />
+  <Blank Num="16" UId="1410" />
+  <Token Text="END_IF" UId="1411" />
+  <Token Text=";" UId="1412" />
+  <NewLine Num="1" UId="1413" />
+  <Blank Num="12" UId="1414" />
+  <Access Scope="LiteralConstant" UId="1415">
+    <Constant UId="1416">
+      <ConstantValue UId="1418">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=":" UId="1419" />
+  <NewLine Num="1" UId="1420" />
+  <Blank Num="16" UId="1421" />
+  <Token Text="IF" UId="1422" />
+  <Blank Num="1" UId="1423" />
+  <Access Scope="LocalVariable" UId="1424">
+    <Symbol UId="1425">
+      <Component Name="CycleET" UId="1426" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1427" />
+  <Token Text="&lt;" UId="1428" />
+  <Blank Num="1" UId="1429" />
+  <Access Scope="TypedConstant" UId="1430">
+    <Constant UId="1431">
+      <ConstantValue UId="1432">T#2s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1433" />
+  <Token Text="THEN" UId="1434" />
+  <NewLine Num="1" UId="1435" />
+  <Blank Num="20" UId="1436" />
+  <Access Scope="LocalVariable" UId="1437">
+    <Symbol UId="1438">
+      <Component Name="Stage" UId="1439" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1440" />
+  <Token Text=":=" UId="1441" />
+  <Blank Num="1" UId="1442" />
+  <Access Scope="LiteralConstant" UId="1443">
+    <Constant UId="1444">
+      <ConstantValue UId="1446">1</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1447" />
+  <NewLine Num="1" UId="1448" />
+  <Blank Num="20" UId="1449" />
+  <Access Scope="LocalVariable" UId="1450">
+    <Symbol UId="1451">
+      <Component Name="Mask" UId="1452" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1453" />
+  <Token Text=":=" UId="1454" />
+  <Blank Num="1" UId="1455" />
+  <Access Scope="TypedConstant" UId="1456">
+    <Constant UId="1457">
+      <ConstantValue UId="1458">BYTE#16#01</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1459" />
+  <NewLine Num="1" UId="1460" />
+  <Blank Num="16" UId="1461" />
+  <Token Text="ELSIF" UId="1462" />
+  <Blank Num="1" UId="1463" />
+  <Access Scope="LocalVariable" UId="1464">
+    <Symbol UId="1465">
+      <Component Name="CycleET" UId="1466" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1467" />
+  <Token Text="&lt;" UId="1468" />
+  <Blank Num="1" UId="1469" />
+  <Access Scope="TypedConstant" UId="1470">
+    <Constant UId="1471">
+      <ConstantValue UId="1472">T#4s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1473" />
+  <Token Text="THEN" UId="1474" />
+  <NewLine Num="1" UId="1475" />
+  <Blank Num="20" UId="1476" />
+  <Access Scope="LocalVariable" UId="1477">
+    <Symbol UId="1478">
+      <Component Name="Stage" UId="1479" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1480" />
+  <Token Text=":=" UId="1481" />
+  <Blank Num="1" UId="1482" />
+  <Access Scope="LiteralConstant" UId="1483">
+    <Constant UId="1484">
+      <ConstantValue UId="1486">2</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1487" />
+  <NewLine Num="1" UId="1488" />
+  <Blank Num="20" UId="1489" />
+  <Access Scope="LocalVariable" UId="1490">
+    <Symbol UId="1491">
+      <Component Name="Mask" UId="1492" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1493" />
+  <Token Text=":=" UId="1494" />
+  <Blank Num="1" UId="1495" />
+  <Access Scope="TypedConstant" UId="1496">
+    <Constant UId="1497">
+      <ConstantValue UId="1498">BYTE#16#03</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1499" />
+  <NewLine Num="1" UId="1500" />
+  <Blank Num="16" UId="1501" />
+  <Token Text="ELSIF" UId="1502" />
+  <Blank Num="1" UId="1503" />
+  <Access Scope="LocalVariable" UId="1504">
+    <Symbol UId="1505">
+      <Component Name="CycleET" UId="1506" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1507" />
+  <Token Text="&lt;" UId="1508" />
+  <Blank Num="1" UId="1509" />
+  <Access Scope="TypedConstant" UId="1510">
+    <Constant UId="1511">
+      <ConstantValue UId="1512">T#6s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1513" />
+  <Token Text="THEN" UId="1514" />
+  <NewLine Num="1" UId="1515" />
+  <Blank Num="20" UId="1516" />
+  <Access Scope="LocalVariable" UId="1517">
+    <Symbol UId="1518">
+      <Component Name="Stage" UId="1519" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1520" />
+  <Token Text=":=" UId="1521" />
+  <Blank Num="1" UId="1522" />
+  <Access Scope="LiteralConstant" UId="1523">
+    <Constant UId="1524">
+      <ConstantValue UId="1526">3</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1527" />
+  <NewLine Num="1" UId="1528" />
+  <Blank Num="20" UId="1529" />
+  <Access Scope="LocalVariable" UId="1530">
+    <Symbol UId="1531">
+      <Component Name="Mask" UId="1532" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1533" />
+  <Token Text=":=" UId="1534" />
+  <Blank Num="1" UId="1535" />
+  <Access Scope="TypedConstant" UId="1536">
+    <Constant UId="1537">
+      <ConstantValue UId="1538">BYTE#16#07</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1539" />
+  <NewLine Num="1" UId="1540" />
+  <Blank Num="16" UId="1541" />
+  <Token Text="ELSIF" UId="1542" />
+  <Blank Num="1" UId="1543" />
+  <Access Scope="LocalVariable" UId="1544">
+    <Symbol UId="1545">
+      <Component Name="CycleET" UId="1546" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1547" />
+  <Token Text="&lt;" UId="1548" />
+  <Blank Num="1" UId="1549" />
+  <Access Scope="TypedConstant" UId="1550">
+    <Constant UId="1551">
+      <ConstantValue UId="1552">T#36s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1553" />
+  <Token Text="THEN" UId="1554" />
+  <NewLine Num="1" UId="1555" />
+  <Blank Num="20" UId="1556" />
+  <Access Scope="LocalVariable" UId="1557">
+    <Symbol UId="1558">
+      <Component Name="Stage" UId="1559" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1560" />
+  <Token Text=":=" UId="1561" />
+  <Blank Num="1" UId="1562" />
+  <Access Scope="LiteralConstant" UId="1563">
+    <Constant UId="1564">
+      <ConstantValue UId="1566">4</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1567" />
+  <NewLine Num="1" UId="1568" />
+  <Blank Num="20" UId="1569" />
+  <Access Scope="LocalVariable" UId="1570">
+    <Symbol UId="1571">
+      <Component Name="Mask" UId="1572" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1573" />
+  <Token Text=":=" UId="1574" />
+  <Blank Num="1" UId="1575" />
+  <Access Scope="TypedConstant" UId="1576">
+    <Constant UId="1577">
+      <ConstantValue UId="1578">BYTE#16#0F</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1579" />
+  <NewLine Num="1" UId="1580" />
+  <Blank Num="16" UId="1581" />
+  <Token Text="ELSIF" UId="1582" />
+  <Blank Num="1" UId="1583" />
+  <Access Scope="LocalVariable" UId="1584">
+    <Symbol UId="1585">
+      <Component Name="CycleET" UId="1586" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1587" />
+  <Token Text="&lt;" UId="1588" />
+  <Blank Num="1" UId="1589" />
+  <Access Scope="TypedConstant" UId="1590">
+    <Constant UId="1591">
+      <ConstantValue UId="1592">T#38s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1593" />
+  <Token Text="THEN" UId="1594" />
+  <NewLine Num="1" UId="1595" />
+  <Blank Num="20" UId="1596" />
+  <Access Scope="LocalVariable" UId="1597">
+    <Symbol UId="1598">
+      <Component Name="Stage" UId="1599" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1600" />
+  <Token Text=":=" UId="1601" />
+  <Blank Num="1" UId="1602" />
+  <Access Scope="LiteralConstant" UId="1603">
+    <Constant UId="1604">
+      <ConstantValue UId="1606">5</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1607" />
+  <NewLine Num="1" UId="1608" />
+  <Blank Num="20" UId="1609" />
+  <Access Scope="LocalVariable" UId="1610">
+    <Symbol UId="1611">
+      <Component Name="Mask" UId="1612" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1613" />
+  <Token Text=":=" UId="1614" />
+  <Blank Num="1" UId="1615" />
+  <Access Scope="TypedConstant" UId="1616">
+    <Constant UId="1617">
+      <ConstantValue UId="1618">BYTE#16#0E</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1619" />
+  <NewLine Num="1" UId="1620" />
+  <Blank Num="16" UId="1621" />
+  <Token Text="ELSIF" UId="1622" />
+  <Blank Num="1" UId="1623" />
+  <Access Scope="LocalVariable" UId="1624">
+    <Symbol UId="1625">
+      <Component Name="CycleET" UId="1626" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1627" />
+  <Token Text="&lt;" UId="1628" />
+  <Blank Num="1" UId="1629" />
+  <Access Scope="TypedConstant" UId="1630">
+    <Constant UId="1631">
+      <ConstantValue UId="1632">T#40s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1633" />
+  <Token Text="THEN" UId="1634" />
+  <NewLine Num="1" UId="1635" />
+  <Blank Num="20" UId="1636" />
+  <Access Scope="LocalVariable" UId="1637">
+    <Symbol UId="1638">
+      <Component Name="Stage" UId="1639" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1640" />
+  <Token Text=":=" UId="1641" />
+  <Blank Num="1" UId="1642" />
+  <Access Scope="LiteralConstant" UId="1643">
+    <Constant UId="1644">
+      <ConstantValue UId="1646">6</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1647" />
+  <NewLine Num="1" UId="1648" />
+  <Blank Num="20" UId="1649" />
+  <Access Scope="LocalVariable" UId="1650">
+    <Symbol UId="1651">
+      <Component Name="Mask" UId="1652" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1653" />
+  <Token Text=":=" UId="1654" />
+  <Blank Num="1" UId="1655" />
+  <Access Scope="TypedConstant" UId="1656">
+    <Constant UId="1657">
+      <ConstantValue UId="1658">BYTE#16#0C</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1659" />
+  <NewLine Num="1" UId="1660" />
+  <Blank Num="16" UId="1661" />
+  <Token Text="ELSIF" UId="1662" />
+  <Blank Num="1" UId="1663" />
+  <Access Scope="LocalVariable" UId="1664">
+    <Symbol UId="1665">
+      <Component Name="CycleET" UId="1666" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1667" />
+  <Token Text="&lt;" UId="1668" />
+  <Blank Num="1" UId="1669" />
+  <Access Scope="TypedConstant" UId="1670">
+    <Constant UId="1671">
+      <ConstantValue UId="1672">T#42s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1673" />
+  <Token Text="THEN" UId="1674" />
+  <NewLine Num="1" UId="1675" />
+  <Blank Num="20" UId="1676" />
+  <Access Scope="LocalVariable" UId="1677">
+    <Symbol UId="1678">
+      <Component Name="Stage" UId="1679" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1680" />
+  <Token Text=":=" UId="1681" />
+  <Blank Num="1" UId="1682" />
+  <Access Scope="LiteralConstant" UId="1683">
+    <Constant UId="1684">
+      <ConstantValue UId="1686">7</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1687" />
+  <NewLine Num="1" UId="1688" />
+  <Blank Num="20" UId="1689" />
+  <Access Scope="LocalVariable" UId="1690">
+    <Symbol UId="1691">
+      <Component Name="Mask" UId="1692" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1693" />
+  <Token Text=":=" UId="1694" />
+  <Blank Num="1" UId="1695" />
+  <Access Scope="TypedConstant" UId="1696">
+    <Constant UId="1697">
+      <ConstantValue UId="1698">BYTE#16#08</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1699" />
+  <NewLine Num="1" UId="1700" />
+  <Blank Num="16" UId="1701" />
+  <Token Text="ELSIF" UId="1702" />
+  <Blank Num="1" UId="1703" />
+  <Access Scope="LocalVariable" UId="1704">
+    <Symbol UId="1705">
+      <Component Name="CycleET" UId="1706" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1707" />
+  <Token Text="&lt;" UId="1708" />
+  <Blank Num="1" UId="1709" />
+  <Access Scope="TypedConstant" UId="1710">
+    <Constant UId="1711">
+      <ConstantValue UId="1712">T#43s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1713" />
+  <Token Text="THEN" UId="1714" />
+  <NewLine Num="1" UId="1715" />
+  <Blank Num="20" UId="1716" />
+  <Access Scope="LocalVariable" UId="1717">
+    <Symbol UId="1718">
+      <Component Name="Stage" UId="1719" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1720" />
+  <Token Text=":=" UId="1721" />
+  <Blank Num="1" UId="1722" />
+  <Access Scope="LiteralConstant" UId="1723">
+    <Constant UId="1724">
+      <ConstantValue UId="1726">8</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1727" />
+  <NewLine Num="1" UId="1728" />
+  <Blank Num="20" UId="1729" />
+  <Access Scope="LocalVariable" UId="1730">
+    <Symbol UId="1731">
+      <Component Name="Mask" UId="1732" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1733" />
+  <Token Text=":=" UId="1734" />
+  <Blank Num="1" UId="1735" />
+  <Access Scope="TypedConstant" UId="1736">
+    <Constant UId="1737">
+      <ConstantValue UId="1738">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1739" />
+  <NewLine Num="1" UId="1740" />
+  <Blank Num="16" UId="1741" />
+  <Token Text="ELSIF" UId="1742" />
+  <Blank Num="1" UId="1743" />
+  <Access Scope="LocalVariable" UId="1744">
+    <Symbol UId="1745">
+      <Component Name="CycleET" UId="1746" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1747" />
+  <Token Text="&lt;" UId="1748" />
+  <Blank Num="1" UId="1749" />
+  <Access Scope="TypedConstant" UId="1750">
+    <Constant UId="1751">
+      <ConstantValue UId="1752">T#45s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1753" />
+  <Token Text="THEN" UId="1754" />
+  <NewLine Num="1" UId="1755" />
+  <Blank Num="20" UId="1756" />
+  <Access Scope="LocalVariable" UId="1757">
+    <Symbol UId="1758">
+      <Component Name="Stage" UId="1759" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1760" />
+  <Token Text=":=" UId="1761" />
+  <Blank Num="1" UId="1762" />
+  <Access Scope="LiteralConstant" UId="1763">
+    <Constant UId="1764">
+      <ConstantValue UId="1766">9</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1767" />
+  <NewLine Num="1" UId="1768" />
+  <Blank Num="20" UId="1769" />
+  <Access Scope="LocalVariable" UId="1770">
+    <Symbol UId="1771">
+      <Component Name="Mask" UId="1772" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1773" />
+  <Token Text=":=" UId="1774" />
+  <Blank Num="1" UId="1775" />
+  <Access Scope="TypedConstant" UId="1776">
+    <Constant UId="1777">
+      <ConstantValue UId="1778">BYTE#16#08</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1779" />
+  <NewLine Num="1" UId="1780" />
+  <Blank Num="16" UId="1781" />
+  <Token Text="ELSIF" UId="1782" />
+  <Blank Num="1" UId="1783" />
+  <Access Scope="LocalVariable" UId="1784">
+    <Symbol UId="1785">
+      <Component Name="CycleET" UId="1786" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1787" />
+  <Token Text="&lt;" UId="1788" />
+  <Blank Num="1" UId="1789" />
+  <Access Scope="TypedConstant" UId="1790">
+    <Constant UId="1791">
+      <ConstantValue UId="1792">T#47s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1793" />
+  <Token Text="THEN" UId="1794" />
+  <NewLine Num="1" UId="1795" />
+  <Blank Num="20" UId="1796" />
+  <Access Scope="LocalVariable" UId="1797">
+    <Symbol UId="1798">
+      <Component Name="Stage" UId="1799" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1800" />
+  <Token Text=":=" UId="1801" />
+  <Blank Num="1" UId="1802" />
+  <Access Scope="LiteralConstant" UId="1803">
+    <Constant UId="1804">
+      <ConstantValue UId="1806">10</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1807" />
+  <NewLine Num="1" UId="1808" />
+  <Blank Num="20" UId="1809" />
+  <Access Scope="LocalVariable" UId="1810">
+    <Symbol UId="1811">
+      <Component Name="Mask" UId="1812" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1813" />
+  <Token Text=":=" UId="1814" />
+  <Blank Num="1" UId="1815" />
+  <Access Scope="TypedConstant" UId="1816">
+    <Constant UId="1817">
+      <ConstantValue UId="1818">BYTE#16#0C</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1819" />
+  <NewLine Num="1" UId="1820" />
+  <Blank Num="16" UId="1821" />
+  <Token Text="ELSIF" UId="1822" />
+  <Blank Num="1" UId="1823" />
+  <Access Scope="LocalVariable" UId="1824">
+    <Symbol UId="1825">
+      <Component Name="CycleET" UId="1826" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1827" />
+  <Token Text="&lt;" UId="1828" />
+  <Blank Num="1" UId="1829" />
+  <Access Scope="TypedConstant" UId="1830">
+    <Constant UId="1831">
+      <ConstantValue UId="1832">T#49s</ConstantValue>
+    </Constant>
+  </Access>
+  <Blank Num="1" UId="1833" />
+  <Token Text="THEN" UId="1834" />
+  <NewLine Num="1" UId="1835" />
+  <Blank Num="20" UId="1836" />
+  <Access Scope="LocalVariable" UId="1837">
+    <Symbol UId="1838">
+      <Component Name="Stage" UId="1839" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1840" />
+  <Token Text=":=" UId="1841" />
+  <Blank Num="1" UId="1842" />
+  <Access Scope="LiteralConstant" UId="1843">
+    <Constant UId="1844">
+      <ConstantValue UId="1846">11</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1847" />
+  <NewLine Num="1" UId="1848" />
+  <Blank Num="20" UId="1849" />
+  <Access Scope="LocalVariable" UId="1850">
+    <Symbol UId="1851">
+      <Component Name="Mask" UId="1852" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1853" />
+  <Token Text=":=" UId="1854" />
+  <Blank Num="1" UId="1855" />
+  <Access Scope="TypedConstant" UId="1856">
+    <Constant UId="1857">
+      <ConstantValue UId="1858">BYTE#16#0E</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1859" />
+  <NewLine Num="1" UId="1860" />
+  <Blank Num="16" UId="1861" />
+  <Token Text="ELSE" UId="1862" />
+  <NewLine Num="1" UId="1863" />
+  <Blank Num="20" UId="1864" />
+  <Access Scope="LocalVariable" UId="1865">
+    <Symbol UId="1866">
+      <Component Name="Stage" UId="1867" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1868" />
+  <Token Text=":=" UId="1869" />
+  <Blank Num="1" UId="1870" />
+  <Access Scope="LiteralConstant" UId="1871">
+    <Constant UId="1872">
+      <ConstantValue UId="1874">12</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1875" />
+  <NewLine Num="1" UId="1876" />
+  <Blank Num="20" UId="1877" />
+  <Access Scope="LocalVariable" UId="1878">
+    <Symbol UId="1879">
+      <Component Name="Mask" UId="1880" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1881" />
+  <Token Text=":=" UId="1882" />
+  <Blank Num="1" UId="1883" />
+  <Access Scope="TypedConstant" UId="1884">
+    <Constant UId="1885">
+      <ConstantValue UId="1886">BYTE#16#0F</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1887" />
+  <NewLine Num="1" UId="1888" />
+  <Blank Num="16" UId="1889" />
+  <Token Text="END_IF" UId="1890" />
+  <Token Text=";" UId="1891" />
+  <NewLine Num="1" UId="1892" />
+  <Blank Num="12" UId="1893" />
+  <Token Text="ELSE" UId="1894" />
+  <NewLine Num="1" UId="1895" />
+  <Blank Num="16" UId="1896" />
+  <Access Scope="LocalVariable" UId="1897">
+    <Symbol UId="1898">
+      <Component Name="Running" UId="1899" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1900" />
+  <Token Text=":=" UId="1901" />
+  <Blank Num="1" UId="1902" />
+  <Access Scope="LiteralConstant" UId="1903">
+    <Constant UId="1904">
+      <ConstantValue UId="1906">FALSE</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1907" />
+  <NewLine Num="1" UId="1908" />
+  <Blank Num="16" UId="1909" />
+  <Access Scope="LocalVariable" UId="1910">
+    <Symbol UId="1911">
+      <Component Name="CycleET" UId="1912" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1913" />
+  <Token Text=":=" UId="1914" />
+  <Blank Num="1" UId="1915" />
+  <Access Scope="TypedConstant" UId="1916">
+    <Constant UId="1917">
+      <ConstantValue UId="1918">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1919" />
+  <NewLine Num="1" UId="1920" />
+  <Blank Num="16" UId="1921" />
+  <Access Scope="LocalVariable" UId="1922">
+    <Symbol UId="1923">
+      <Component Name="CyclePT" UId="1924" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1925" />
+  <Token Text=":=" UId="1926" />
+  <Blank Num="1" UId="1927" />
+  <Access Scope="TypedConstant" UId="1928">
+    <Constant UId="1929">
+      <ConstantValue UId="1930">T#0s</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1931" />
+  <NewLine Num="1" UId="1932" />
+  <Blank Num="16" UId="1933" />
+  <Access Scope="LocalVariable" UId="1934">
+    <Symbol UId="1935">
+      <Component Name="ActivePattern" UId="1936" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1937" />
+  <Token Text=":=" UId="1938" />
+  <Blank Num="1" UId="1939" />
+  <Access Scope="LiteralConstant" UId="1940">
+    <Constant UId="1941">
+      <ConstantValue UId="1943">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1944" />
+  <NewLine Num="1" UId="1945" />
+  <Blank Num="16" UId="1946" />
+  <Access Scope="LocalVariable" UId="1947">
+    <Symbol UId="1948">
+      <Component Name="Stage" UId="1949" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1950" />
+  <Token Text=":=" UId="1951" />
+  <Blank Num="1" UId="1952" />
+  <Access Scope="LiteralConstant" UId="1953">
+    <Constant UId="1954">
+      <ConstantValue UId="1956">0</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1957" />
+  <NewLine Num="1" UId="1958" />
+  <Blank Num="16" UId="1959" />
+  <Access Scope="LocalVariable" UId="1960">
+    <Symbol UId="1961">
+      <Component Name="Mask" UId="1962" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1963" />
+  <Token Text=":=" UId="1964" />
+  <Blank Num="1" UId="1965" />
+  <Access Scope="TypedConstant" UId="1966">
+    <Constant UId="1967">
+      <ConstantValue UId="1968">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="1969" />
+  <NewLine Num="1" UId="1970" />
+  <Blank Num="8" UId="1971" />
+  <Token Text="END_CASE" UId="1972" />
+  <Token Text=";" UId="1973" />
+  <NewLine Num="1" UId="1974" />
+  <Blank Num="4" UId="1975" />
+  <Token Text="END_IF" UId="1976" />
+  <Token Text=";" UId="1977" />
+  <NewLine Num="1" UId="1978" />
+  <Blank Num="4" UId="1979" />
+  <Access Scope="LocalVariable" UId="1980">
+    <Symbol UId="1981">
+      <Component Name="Valve1" UId="1982" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1983" />
+  <Token Text=":=" UId="1984" />
+  <Blank Num="1" UId="1985" />
+  <Token Text="(" UId="1986" />
+  <Access Scope="LocalVariable" UId="1987">
+    <Symbol UId="1988">
+      <Component Name="Mask" UId="1989" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="1990" />
+  <Token Text="AND" UId="1991" />
+  <Blank Num="1" UId="1992" />
+  <Access Scope="TypedConstant" UId="1993">
+    <Constant UId="1994">
+      <ConstantValue UId="1995">BYTE#16#01</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=")" UId="1996" />
+  <Blank Num="1" UId="1997" />
+  <Token Text="&lt;&gt;" UId="1998" />
+  <Blank Num="1" UId="1999" />
+  <Access Scope="TypedConstant" UId="2000">
+    <Constant UId="2001">
+      <ConstantValue UId="2002">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="2003" />
+  <NewLine Num="1" UId="2004" />
+  <Blank Num="4" UId="2005" />
+  <Access Scope="LocalVariable" UId="2006">
+    <Symbol UId="2007">
+      <Component Name="Valve2" UId="2008" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2009" />
+  <Token Text=":=" UId="2010" />
+  <Blank Num="1" UId="2011" />
+  <Token Text="(" UId="2012" />
+  <Access Scope="LocalVariable" UId="2013">
+    <Symbol UId="2014">
+      <Component Name="Mask" UId="2015" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2016" />
+  <Token Text="AND" UId="2017" />
+  <Blank Num="1" UId="2018" />
+  <Access Scope="TypedConstant" UId="2019">
+    <Constant UId="2020">
+      <ConstantValue UId="2021">BYTE#16#02</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=")" UId="2022" />
+  <Blank Num="1" UId="2023" />
+  <Token Text="&lt;&gt;" UId="2024" />
+  <Blank Num="1" UId="2025" />
+  <Access Scope="TypedConstant" UId="2026">
+    <Constant UId="2027">
+      <ConstantValue UId="2028">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="2029" />
+  <NewLine Num="1" UId="2030" />
+  <Blank Num="4" UId="2031" />
+  <Access Scope="LocalVariable" UId="2032">
+    <Symbol UId="2033">
+      <Component Name="Valve3" UId="2034" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2035" />
+  <Token Text=":=" UId="2036" />
+  <Blank Num="1" UId="2037" />
+  <Token Text="(" UId="2038" />
+  <Access Scope="LocalVariable" UId="2039">
+    <Symbol UId="2040">
+      <Component Name="Mask" UId="2041" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2042" />
+  <Token Text="AND" UId="2043" />
+  <Blank Num="1" UId="2044" />
+  <Access Scope="TypedConstant" UId="2045">
+    <Constant UId="2046">
+      <ConstantValue UId="2047">BYTE#16#04</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=")" UId="2048" />
+  <Blank Num="1" UId="2049" />
+  <Token Text="&lt;&gt;" UId="2050" />
+  <Blank Num="1" UId="2051" />
+  <Access Scope="TypedConstant" UId="2052">
+    <Constant UId="2053">
+      <ConstantValue UId="2054">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="2055" />
+  <NewLine Num="1" UId="2056" />
+  <Blank Num="4" UId="2057" />
+  <Access Scope="LocalVariable" UId="2058">
+    <Symbol UId="2059">
+      <Component Name="Valve4" UId="2060" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2061" />
+  <Token Text=":=" UId="2062" />
+  <Blank Num="1" UId="2063" />
+  <Token Text="(" UId="2064" />
+  <Access Scope="LocalVariable" UId="2065">
+    <Symbol UId="2066">
+      <Component Name="Mask" UId="2067" />
+    </Symbol>
+  </Access>
+  <Blank Num="1" UId="2068" />
+  <Token Text="AND" UId="2069" />
+  <Blank Num="1" UId="2070" />
+  <Access Scope="TypedConstant" UId="2071">
+    <Constant UId="2072">
+      <ConstantValue UId="2073">BYTE#16#08</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=")" UId="2074" />
+  <Blank Num="1" UId="2075" />
+  <Token Text="&lt;&gt;" UId="2076" />
+  <Blank Num="1" UId="2077" />
+  <Access Scope="TypedConstant" UId="2078">
+    <Constant UId="2079">
+      <ConstantValue UId="2080">BYTE#16#00</ConstantValue>
+    </Constant>
+  </Access>
+  <Token Text=";" UId="2081" />
+</StructuredText></NetworkSource>
+          <ProgrammingLanguage>SCL</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="8" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="9" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>

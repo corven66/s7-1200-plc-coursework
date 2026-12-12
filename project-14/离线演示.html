@@ -1,0 +1,142 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>三层货梯外呼控制 · 离线控制台</title>
+<style>
+*{box-sizing:border-box}body{--a:#98364D;--ink:#192c38;--dim:#516372;--tint:color-mix(in srgb,var(--a) 8%,white);background:color-mix(in srgb,var(--a) 4%,#f8f9fa);color:var(--ink);font:15px/1.55 "Microsoft YaHei",sans-serif;margin:0}
+main{margin:auto;max-width:1250px;padding:24px 32px 30px}header,nav,.between,.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:17px}h1 b{font-size:15px;letter-spacing:0;vertical-align:5px;padding:6px 10px;background:var(--a);border-radius:5px;color:white;margin-right:14px}
+small,p,footer{color:var(--dim);font-size:14px}section{background:white;border:1px solid #dbe3e9;border-radius:12px;padding:19px 21px;min-width:0}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:16px;margin:17px 0}
+body.odd article{grid-template-columns:minmax(295px,1fr) minmax(0,2fr)}
+body.odd #panel{order:-1}body.band section{border-radius:3px;border-top:4px solid var(--a)}body.band h1 b{border-radius:0}
+#art svg{display:block;width:100%;margin:6px auto 8px}#readings,.grid,#lamps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#lamps{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:14px}
+#lamps span,#readings span{background:#f4f6f8;border-radius:6px;padding:8px 11px;font-size:14px;display:flex;align-items:center;gap:9px}
+#lamps i{height:10px;width:10px;background:#bac6cc;border-radius:50%;flex-shrink:0}#lamps .lit i{background:var(--a)}
+#lamps .lit{color:var(--a);background:var(--tint);font-weight:bold}
+#readings span{display:block;text-align:center;color:var(--dim)}#readings strong{display:block;color:var(--a);font:700 24px/1.2 Consolas}
+nav{margin-top:16px;border-top:1px solid #e4e8ea;padding-top:15px;gap:7px}
+button,input,select{border:1px solid #cbd5dc;border-radius:6px;color:var(--ink);background:white;font:inherit;padding:8px 12px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--a);background:var(--tint)}button.active,button.active:hover{background:var(--a);color:white;border-color:var(--a)}
+#clock{font:700 19px Consolas;color:var(--a)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.grid button{min-height:43px;padding:7px}.grid label{font-size:13px}.grid input{display:block;width:100%}
+select{width:100%;margin:12px 0}.ctrl{gap:7px}#result{min-height:24px;margin-top:11px;color:var(--a)}#panel h2:nth-of-type(2){margin-top:22px}#panel small{display:block;margin-top:8px}
+#tip{font-size:14px;line-height:1.7;margin-top:13px}footer{margin-top:13px}
+@media(max-width:870px){main{padding:16px}article,body.odd article{grid-template-columns:1fr}body.odd #panel{order:0}h1{font-size:22px}section{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}header small{display:none}button{font-size:14px}#lamps span{padding:6px}}
+</style>
+<body class="odd "><main><header><h1><b>专题 14</b>三层货梯外呼控制</h1><small>S7-1200　/　离线教学演示</small></header>
+<article><section><div class=between><h2>楼层与外呼顺序</h2><span id=clock>0.00 s</span></div><div id=art></div><div id=readings></div>
+<nav><button id=run class=active>连续运行</button><button onclick="step(10)">＋10 ms</button><button onclick="step(100)">＋0.1 s</button><button onclick="step(1000)">＋1 s</button><button id=reset>全部复位</button></nav>
+<p id=tip>厅口的三个呼叫按钮分别对应一至三层。货梯空闲时接受其他楼层的请求，响应后点亮该层呼叫灯，到站熄灯。运行中只接收前方楼层的呼叫，经过的楼层不再登记。二层待机时若一、三层同时呼叫，按任务表第十四行先下行，三层请求作废。</p></section>
+<section id=panel><h2>工况演示</h2><select id=cases></select><div class=ctrl><button id=next class=active>下一步</button><button id=all>完整复算</button></div><p id=result>点击下一步，按工况推进。</p>
+<h2>手动输入</h2><small>点击切换信号，瞬时按钮需再次点击松开。</small><div id=inputs class=grid></div></section></article>
+<section><div class=between><h2>输出状态</h2><small>着色表示通电</small></div><div id=lamps></div></section>
+<footer>按 10 ms 扫描周期演示，所有操作只改变本页状态。</footer></main>
+<script>
+const p={"n": 14, "nets": [["定位与读入厅外按钮", "无开关动作时保留上一层编号。按键采用上升沿，方向不符的信号不排队。", [["bit", "位置冲突", "一层到位&二层到位|二层到位&三层到位|一层到位&三层到位"], ["bit", "已平层", "一层到位|二层到位|三层到位"], ["mov", "所在层", "一层到位&!位置冲突", 1], ["bit", "一层新呼叫", "一层呼叫&!前值一层新呼叫"], ["bit", "前值一层新呼叫", "一层呼叫"], ["mov", "所在层", "二层到位&!位置冲突", 2], ["bit", "二层新呼叫", "二层呼叫&!前值二层新呼叫"], ["bit", "前值二层新呼叫", "二层呼叫"], ["mov", "所在层", "三层到位&!位置冲突", 3], ["bit", "三层新呼叫", "三层呼叫&!前值三层新呼叫"], ["bit", "前值三层新呼叫", "三层呼叫"], ["bit", "复位沿", "故障复位&!前值复位沿"], ["bit", "前值复位沿", "故障复位"], ["bit", "可复位", "复位沿&已平层&关门到位&!位置冲突"]]], ["判断先前方向与到站", "未清除灯位前检查目标层，行驶和等待关门期间均保留已定方向。", [["bit", "上行已定", "上升|三层呼叫灯|二层呼叫灯&所在层==1"], ["bit", "下行已定", "下降|一层呼叫灯|二层呼叫灯&所在层==3"], ["bit", "到站", "一层呼叫灯&一层到位|二层呼叫灯&二层到位|三层呼叫灯&三层到位"], ["bit", "接收许可", "所在层>0&!故障&!位置冲突"]]], ["登记同向呼叫", "二层同时收到一层、三层请求时先登记一层。反向请求不保留。", [["bit", "接一层", "一层新呼叫&所在层>1&!上行已定&接收许可"], ["bit", "接二层", "二层新呼叫&所在层==1&!下行已定&接收许可|二层新呼叫&所在层==3&!上行已定&接收许可"], ["bit", "接三层", "三层新呼叫&所在层<3&!下行已定&!接一层&接收许可"], ["bit", "一层呼叫灯", "接一层|一层呼叫灯&!一层到位&接收许可"], ["bit", "二层呼叫灯", "接二层|二层呼叫灯&!二层到位&接收许可"], ["bit", "三层呼叫灯", "接三层|三层呼叫灯&!三层到位&接收许可"]]], ["自动开门和五秒停靠", "前四秒保持开门，此后关门，满五秒且门闭合才能离站。", [["bit", "停靠中", "到站&!故障|停靠保持&!故障"], ["ton", "关门时刻", "停靠中", 4000, ""], ["ton", "停满五秒", "停靠中", 5000, ""], ["bit", "停靠保持", "停靠中&!停满五秒"], ["bit", "需要开门", "停靠保持&!关门时刻"]]], ["升降方向互锁", "按尚未满足的呼叫判定运行方向，已经停靠或门未关好时不得升降。", [["bit", "请求上行", "三层呼叫灯|二层呼叫灯&所在层==1"], ["bit", "请求下行", "一层呼叫灯|二层呼叫灯&所在层==3"], ["bit", "允许行驶", "关门到位&!停靠保持&接收许可"], ["bit", "准备运行", "请求上行&允许行驶|请求下行&允许行驶"]]], ["分段监视十五秒上限", "到达下一层的扫描仍检查前段是否超时。经过二层不停站时立即启动新段计时。", [["ton", "端层超时", "准备运行&所在层!=2|上拍端层", 15000, ""], ["ton", "中层超时", "准备运行&所在层==2|上拍中层", 15000, ""], ["bit", "上拍端层", "准备运行&所在层!=2"], ["bit", "上拍中层", "准备运行&所在层==2"], ["bit", "失去门闭", "上升&!关门到位|下降&!关门到位"], ["bit", "故障", "故障&!可复位|端层超时|中层超时|位置冲突|失去门闭"]]], ["输出运行和门机命令", "故障优先，方向互斥，开门期间无运行命令。", [["bit", "上升", "请求上行&!请求下行&允许行驶&!故障"], ["bit", "下降", "请求下行&!请求上行&允许行驶&!故障"], ["bit", "开门", "需要开门&已平层&!故障"], ["bit", "关门", "!需要开门&!关门到位&已平层&!故障"]]]], "cases": [["一层出发，停二层五秒后到三层", [[0, {"一层到位": 1, "关门到位": 1, "三层呼叫": 1, "二层呼叫": 1}, {"上升": 1, "二层呼叫灯": 1, "三层呼叫灯": 1}], [1000, {"一层到位": 0}, {"上升": 1}], [0, {"二层到位": 1}, {"上升": 0, "开门": 1, "二层呼叫灯": 0}], [3990, {"关门到位": 0}, {"开门": 1, "上升": 0}], [10, {}, {"开门": 0, "关门": 1}], [990, {"关门到位": 1}, {"上升": 0}], [10, {}, {"上升": 1}], [1000, {"二层到位": 0}, {"上升": 1}], [0, {"三层到位": 1}, {"上升": 0, "开门": 1, "三层呼叫灯": 0}]]], ["三层出发，停二层五秒后到一层", [[0, {"三层到位": 1, "关门到位": 1, "一层呼叫": 1, "二层呼叫": 1}, {"下降": 1, "二层呼叫灯": 1, "一层呼叫灯": 1}], [1000, {"三层到位": 0}, {"下降": 1}], [0, {"二层到位": 1}, {"下降": 0, "开门": 1, "二层呼叫灯": 0}], [3990, {"关门到位": 0}, {"开门": 1, "下降": 0}], [10, {}, {"开门": 0, "关门": 1}], [990, {"关门到位": 1}, {"下降": 0}], [10, {}, {"下降": 1}], [1000, {"二层到位": 0}, {"下降": 1}], [0, {"一层到位": 1}, {"下降": 0, "开门": 1, "一层呼叫灯": 0}]]], ["二层同时呼叫一楼、三楼，只向下行", [[0, {"二层到位": 1, "关门到位": 1, "一层呼叫": 1, "三层呼叫": 1}, {"下降": 1, "上升": 0, "三层呼叫灯": 0}], [100, {"二层到位": 0, "三层呼叫": 0}, {}], [100, {"三层呼叫": 1}, {"三层呼叫灯": 0}], [5000, {"一层到位": 1}, {"上升": 0, "下降": 0, "三层呼叫灯": 0}]]], ["同层无效，先上行再按一层仍上行", [[10, {"二层到位": 1, "关门到位": 1, "二层呼叫": 1}, {"二层呼叫灯": 0, "开门": 0}], [0, {"三层呼叫": 1}, {"上升": 1}], [10, {"一层呼叫": 1}, {"上升": 1, "一层呼叫灯": 0}]]], ["二层不停站，分别计时并在第二段十五秒时停车", [[0, {"一层到位": 1, "关门到位": 1, "三层呼叫": 1}, {"上升": 1}], [12000, {"一层到位": 0}, {"上升": 1, "故障": 0}], [0, {"二层到位": 1}, {"上升": 1, "开门": 0}], [14990, {"二层到位": 0}, {"上升": 1, "故障": 0}], [10, {}, {"上升": 0, "故障": 1}], [20, {"三层到位": 1}, {"上升": 0, "故障": 1}], [10, {"故障复位": 1}, {"上升": 0, "故障": 0}]]]], "types": {"一层呼叫": "Bool", "二层呼叫": "Bool", "三层呼叫": "Bool", "一层到位": "Bool", "二层到位": "Bool", "三层到位": "Bool", "关门到位": "Bool", "故障复位": "Bool", "上升": "Bool", "下降": "Bool", "开门": "Bool", "关门": "Bool", "一层呼叫灯": "Bool", "二层呼叫灯": "Bool", "三层呼叫灯": "Bool", "故障": "Bool", "所在层": "Int", "位置冲突": "Bool", "已平层": "Bool", "一层新呼叫": "Bool", "前值一层新呼叫": "Bool", "二层新呼叫": "Bool", "前值二层新呼叫": "Bool", "三层新呼叫": "Bool", "前值三层新呼叫": "Bool", "复位沿": "Bool", "前值复位沿": "Bool", "可复位": "Bool", "上行已定": "Bool", "下行已定": "Bool", "到站": "Bool", "接收许可": "Bool", "接一层": "Bool", "接二层": "Bool", "接三层": "Bool", "停靠中": "Bool", "关门时刻": "Bool", "关门时刻定时": "TON_TIME", "停满五秒": "Bool", "停满五秒定时": "TON_TIME", "停靠保持": "Bool", "需要开门": "Bool", "请求上行": "Bool", "请求下行": "Bool", "允许行驶": "Bool", "准备运行": "Bool", "端层超时": "Bool", "端层超时定时": "TON_TIME", "中层超时": "Bool", "中层超时定时": "TON_TIME", "上拍端层": "Bool", "上拍中层": "Bool", "失去门闭": "Bool"}, "temps": {"关门时刻时长": "Time", "停满五秒时长": "Time", "端层超时时长": "Time", "中层超时时长": "Time"}, "desc": ["三层货梯外呼控制", "酒红楼层灯箱与停靠时序", "#98364D", "厅口的三个呼叫按钮分别对应一至三层。货梯空闲时接受其他楼层的请求，响应后点亮该层呼叫灯，到站熄灯。运行中只接收前方楼层的呼叫，经过的楼层不再登记。二层待机时若一、三层同时呼叫，按任务表第十四行先下行，三层请求作废。", "由一层去三层时，若二层也有请求，先停二层并自动开门。停靠开始四秒后发出关门命令，为关门预留一秒。停满五秒且门已闭合才继续上升。由三层下行时过程相同。关门耗时超过一秒时，货梯等待关门到位，绝不按时间直接启动。", "楼层按钮 SB1 至 SB3 对应呼叫灯 HL1 至 HL3，到位开关 SQ1 至 SQ3 用于定位。升降接触器控制电机正转和反转，辅助触点交叉互锁。开门与关门命令送门机控制器，门机自行处理开门限位，关门到位触点作为再次启动的必要条件。", "层间运行从电机获准动作时计时。相邻两段分别计时，经过二层不停站时也要重新起算。单段达到十五秒、位置开关矛盾或运行中失去关门信号时锁定故障。恢复唯一平层和门闭状态后，按复位按钮清除故障，再次按楼层按钮才运行。"], "title": "三层货梯外呼控制", "di": ["一层呼叫", "二层呼叫", "三层呼叫", "一层到位", "二层到位", "三层到位", "关门到位", "故障复位"], "do": ["上升", "下降", "开门", "关门", "一层呼叫灯", "二层呼叫灯", "三层呼叫灯", "故障"], "wo": ["所在层"], "wi": [], "diCount": 8, "doCount": 8, "tags": [["一层呼叫", "Bool", "%I0.0"], ["二层呼叫", "Bool", "%I0.1"], ["三层呼叫", "Bool", "%I0.2"], ["一层到位", "Bool", "%I0.3"], ["二层到位", "Bool", "%I0.4"], ["三层到位", "Bool", "%I0.5"], ["关门到位", "Bool", "%I0.6"], ["故障复位", "Bool", "%I0.7"], ["上升", "Bool", "%Q0.0"], ["下降", "Bool", "%Q0.1"], ["开门", "Bool", "%Q0.2"], ["关门", "Bool", "%Q0.3"], ["一层呼叫灯", "Bool", "%Q0.4"], ["二层呼叫灯", "Bool", "%Q0.5"], ["三层呼叫灯", "Bool", "%Q0.6"], ["故障", "Bool", "%Q0.7"], ["面板试验", "Bool", "%M20.0"], ["试验一层呼叫", "Bool", "%M20.1"], ["试验二层呼叫", "Bool", "%M20.2"], ["试验三层呼叫", "Bool", "%M20.3"], ["试验一层到位", "Bool", "%M20.4"], ["试验二层到位", "Bool", "%M20.5"], ["试验三层到位", "Bool", "%M20.6"], ["试验关门到位", "Bool", "%M20.7"], ["试验故障复位", "Bool", "%M21.0"], ["信号一层呼叫", "Bool", "%M21.1"], ["信号二层呼叫", "Bool", "%M21.2"], ["信号三层呼叫", "Bool", "%M21.3"], ["信号一层到位", "Bool", "%M21.4"], ["信号二层到位", "Bool", "%M21.5"], ["信号三层到位", "Bool", "%M21.6"], ["信号关门到位", "Bool", "%M21.7"], ["信号故障复位", "Bool", "%M22.0"], ["所在层", "Int", "%MW40"]]},el=id=>document.getElementById(id),accent=p.desc[2]
+function scene(m,accent) {
+  const level=+m['所在层']||0,ink='#3F3540',alert=m['故障'],state=alert?'故障':m['上升']?'上升':m['下降']?'下降':m['开门']?'开门':m['关门']?'关门':level?'停靠':'待定位'
+  let s='<rect width="760" height="340" fill="white"/><g font-family="Microsoft YaHei,sans-serif" text-anchor="middle" font-size="17" fill="'+ink+'">'
+  s+='<path d="M82 18H327V319H82Z" fill="#FAF6F5" stroke="#AF9492" stroke-width="3"/>'
+  for(let i=1;i<=3;i++) {
+    const d='一二三'[i-1],y=316-100*(i-1),a=i===level,lit=m[d+'层呼叫灯']
+    s+='<g transform="translate(0 '+y+')"><rect x="93" y="-92" width="220" height="89" fill="'+(a?'#685667':'#EEEAE9')+'"/>'
+    s+='<text x="43" y="-40" font-size="27" font-weight="bold" fill="'+(a?accent:'#886E73')+'">'+i+'F</text>'
+    if (a) {
+      s+='<rect x="142" y="-72" width="122" height="60" fill="#BF874F" stroke="#805639" stroke-width="2"/><path d="M144 -70L263 -13 M144 -13L263 -70 M203 -71V-12" stroke="#F6D19E" stroke-width="6"/><path d="M125 -8H280" stroke="#EACB97" stroke-width="9"/>'
+    }
+    const w=a&&m['开门']?15:106
+    for(const x of [95,311-w]) {
+       s+='<rect x="'+x+'" y="-89" width="'+w+'" height="86" fill="'+(a?'#C89CA6':'#D4CCCD')+'"/>'
+       for(let j=0;j<5;j++)s+='<path d="M'+x+' '+(-78+15*j)+'h'+w+'" stroke="#FFFFFF" stroke-width="2"/>'
+    }
+    s+='<path d="M70 0H340" stroke="#644E55" stroke-width="5"/><circle cx="374" cy="-51" r="17" fill="'+(lit?accent:'#E9DFE1')+'" stroke="'+(lit?'#5F1F34':'#BCAAB1')+'" stroke-width="2"/><text x="374" y="-18" font-size="16">HL'+i+'</text></g>'
+  }
+  s+='<rect x="429" y="17" width="306" height="87" rx="5" fill="'+(alert?'#AE362C':accent)+'"/><text x="501" y="71" font-size="24" fill="white" font-weight="bold">'+(level?level+' 楼':'—')+'</text><path d="M572 34V87" stroke="#ECD8DE" stroke-width="2"/><text x="653" y="71" font-size="24" font-weight="bold" fill="white">'+state+'</text>'
+  s+='<text x="430" y="141" text-anchor="start" font-weight="bold">到站后自动门时序</text>'
+  s+='<rect x="429" y="158" width="238" height="31" rx="3" fill="'+(m['开门']?accent:'#DDBDC7')+'"/><rect x="670" y="158" width="65" height="31" rx="3" fill="'+(m['关门']?accent:'#E9DDCD')+'"/><text x="548" y="180" fill="'+(m['开门']?'white':ink)+'">开门保持</text><text x="702" y="180" fill="'+(m['关门']?'white':ink)+'">关门</text>'
+  s+='<text x="429" y="217" text-anchor="start">0 s</text><text x="666" y="217">4 s</text><text x="735" y="217" text-anchor="end">5 s</text><path d="M429 241H735" stroke="#DFD4D8" stroke-width="2"/>'
+  s+='<circle cx="441" cy="268" r="7" fill="'+(m['关门到位']?'#378968':'#D0B8BC')+'"/><text x="459" y="275" text-anchor="start">'+(m['关门到位']?'关门到位':'等待门闭')+'</text><text x="430" y="309" text-anchor="start">层间最长允许时间</text><text x="734" y="309" text-anchor="end" font-weight="bold" fill="'+accent+'">小于 15 秒</text>'
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340">'+s+'</g></svg>'
+}
+
+let m={},start={},ts=0,index=0,playing=0;
+function scan(){
+m["位置冲突"]=+!!(m["一层到位"]&&m["二层到位"]||m["二层到位"]&&m["三层到位"]||m["一层到位"]&&m["三层到位"]);
+m["已平层"]=+!!(m["一层到位"]||m["二层到位"]||m["三层到位"]);
+if(m["一层到位"]&&!m["位置冲突"])m["所在层"]=1;
+m["一层新呼叫"]=+!!(m["一层呼叫"]&&!m["前值一层新呼叫"]);
+m["前值一层新呼叫"]=+!!(m["一层呼叫"]);
+if(m["二层到位"]&&!m["位置冲突"])m["所在层"]=2;
+m["二层新呼叫"]=+!!(m["二层呼叫"]&&!m["前值二层新呼叫"]);
+m["前值二层新呼叫"]=+!!(m["二层呼叫"]);
+if(m["三层到位"]&&!m["位置冲突"])m["所在层"]=3;
+m["三层新呼叫"]=+!!(m["三层呼叫"]&&!m["前值三层新呼叫"]);
+m["前值三层新呼叫"]=+!!(m["三层呼叫"]);
+m["复位沿"]=+!!(m["故障复位"]&&!m["前值复位沿"]);
+m["前值复位沿"]=+!!(m["故障复位"]);
+m["可复位"]=+!!(m["复位沿"]&&m["已平层"]&&m["关门到位"]&&!m["位置冲突"]);
+m["上行已定"]=+!!(m["上升"]||m["三层呼叫灯"]||m["二层呼叫灯"]&&m["所在层"]==1);
+m["下行已定"]=+!!(m["下降"]||m["一层呼叫灯"]||m["二层呼叫灯"]&&m["所在层"]==3);
+m["到站"]=+!!(m["一层呼叫灯"]&&m["一层到位"]||m["二层呼叫灯"]&&m["二层到位"]||m["三层呼叫灯"]&&m["三层到位"]);
+m["接收许可"]=+!!(m["所在层"]>0&&!m["故障"]&&!m["位置冲突"]);
+m["接一层"]=+!!(m["一层新呼叫"]&&m["所在层"]>1&&!m["上行已定"]&&m["接收许可"]);
+m["接二层"]=+!!(m["二层新呼叫"]&&m["所在层"]==1&&!m["下行已定"]&&m["接收许可"]||m["二层新呼叫"]&&m["所在层"]==3&&!m["上行已定"]&&m["接收许可"]);
+m["接三层"]=+!!(m["三层新呼叫"]&&m["所在层"]<3&&!m["下行已定"]&&!m["接一层"]&&m["接收许可"]);
+m["一层呼叫灯"]=+!!(m["接一层"]||m["一层呼叫灯"]&&!m["一层到位"]&&m["接收许可"]);
+m["二层呼叫灯"]=+!!(m["接二层"]||m["二层呼叫灯"]&&!m["二层到位"]&&m["接收许可"]);
+m["三层呼叫灯"]=+!!(m["接三层"]||m["三层呼叫灯"]&&!m["三层到位"]&&m["接收许可"]);
+m["停靠中"]=+!!(m["到站"]&&!m["故障"]||m["停靠保持"]&&!m["故障"]);
+if(m["停靠中"]){start["关门时刻"]??=ts}else{delete start["关门时刻"]};m["关门时刻"]=+(ts-(start["关门时刻"]??ts)>=4000);
+if(m["停靠中"]){start["停满五秒"]??=ts}else{delete start["停满五秒"]};m["停满五秒"]=+(ts-(start["停满五秒"]??ts)>=5000);
+m["停靠保持"]=+!!(m["停靠中"]&&!m["停满五秒"]);
+m["需要开门"]=+!!(m["停靠保持"]&&!m["关门时刻"]);
+m["请求上行"]=+!!(m["三层呼叫灯"]||m["二层呼叫灯"]&&m["所在层"]==1);
+m["请求下行"]=+!!(m["一层呼叫灯"]||m["二层呼叫灯"]&&m["所在层"]==3);
+m["允许行驶"]=+!!(m["关门到位"]&&!m["停靠保持"]&&m["接收许可"]);
+m["准备运行"]=+!!(m["请求上行"]&&m["允许行驶"]||m["请求下行"]&&m["允许行驶"]);
+if(m["准备运行"]&&m["所在层"]!=2||m["上拍端层"]){start["端层超时"]??=ts}else{delete start["端层超时"]};m["端层超时"]=+(ts-(start["端层超时"]??ts)>=15000);
+if(m["准备运行"]&&m["所在层"]==2||m["上拍中层"]){start["中层超时"]??=ts}else{delete start["中层超时"]};m["中层超时"]=+(ts-(start["中层超时"]??ts)>=15000);
+m["上拍端层"]=+!!(m["准备运行"]&&m["所在层"]!=2);
+m["上拍中层"]=+!!(m["准备运行"]&&m["所在层"]==2);
+m["失去门闭"]=+!!(m["上升"]&&!m["关门到位"]||m["下降"]&&!m["关门到位"]);
+m["故障"]=+!!(m["故障"]&&!m["可复位"]||m["端层超时"]||m["中层超时"]||m["位置冲突"]||m["失去门闭"]);
+m["上升"]=+!!(m["请求上行"]&&!m["请求下行"]&&m["允许行驶"]&&!m["故障"]);
+m["下降"]=+!!(m["请求下行"]&&!m["请求上行"]&&m["允许行驶"]&&!m["故障"]);
+m["开门"]=+!!(m["需要开门"]&&m["已平层"]&&!m["故障"]);
+m["关门"]=+!!(!m["需要开门"]&&!m["关门到位"]&&m["已平层"]&&!m["故障"]);
+}
+function paint(){
+ el('art').innerHTML=scene(m,accent)
+ el('readings').innerHTML=p.wo.map(n=>'<span>'+n+'<strong>'+m[n]+'</strong></span>').join('')
+ el('lamps').innerHTML=p.do.map(n=>'<span class="'+(m[n]?'lit':'')+'"><i></i>'+n+'</span>').join('')
+ for(let k of p.di)el('i'+k).className=m[k]?'active':''
+ for(let k of p.wi)if(document.activeElement!==el('i'+k))el('i'+k).value=m[k]
+ el('clock').textContent=(ts/1000).toFixed(2)+' s'
+}
+function stop(){clearInterval(playing);playing=0;el('run').textContent='连续运行'}
+function init(){stop();ts=index=0;start={};m=Object.fromEntries(Object.keys(p.types).map(k=>[k,0]));el('result').textContent='点击下一步，按工况推进。';el('next').textContent='下一步'}
+function reset(){init();scan();paint()}
+function advance(t){while(t>0){ts+=Math.min(t,10);t-=10;scan()}}
+function manual(){index=0;el('next').textContent='从头演示';el('result').textContent='手动操作中'}
+function step(t){stop();manual();advance(t);paint()}
+function next(draw=true){
+ const rows=p.cases[+el('cases').value][1]
+ if(index>=rows.length || !index)init()
+ const [t,input,expected]=rows[index++];Object.assign(m,input);scan();advance(t)
+ const pass=Object.keys(expected).every(k=>+m[k]===+expected[k])
+ el('result').textContent=index+' / '+rows.length+'　'+(pass?'符合预期':'需核对')+'　'+(Object.entries(input).map(([k,v])=>k+'='+v).join('，')||'推进 '+t+' ms')
+ el('next').textContent=index===rows.length?'重新演示':'下一步'
+ if(draw)paint();return pass
+}
+function verify(){
+ let prev=el('cases').value,n=0,fail=0
+ for(let i=0;i<p.cases.length;i++){el('cases').value=i;init();for(let j of p.cases[i][1]){n++;if(!next(false))fail++}}
+ el('cases').value=prev;reset()
+ el('result').textContent=p.cases.length+' 组工况，'+n+' 个检查点，'+(fail?fail+' 处差异':'全部通过')
+ return fail
+}
+el('cases').innerHTML=p.cases.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')
+el('cases').onchange=reset;el('next').onclick=()=>next();el('all').onclick=verify;el('reset').onclick=reset
+el('run').onclick=()=>{if(playing){stop();return}manual();el('run').textContent='暂停';playing=setInterval(()=>{advance(50);paint()},50)}
+for(let k of p.wi){let l=document.createElement('label');l.textContent=k;let b=document.createElement('input');b.type='number';b.id='i'+k;b.onchange=()=>{manual();m[k]=Math.max(-32768,Math.min(32767,Math.trunc(+b.value)));scan();paint()};l.append(b);el('inputs').append(l)}
+for(let k of p.di){let b=document.createElement('button');b.id='i'+k;b.textContent=k;b.onclick=()=>{manual();m[k]=+!m[k];scan();paint()};el('inputs').append(b)}
+reset()
+</script></body></html>
