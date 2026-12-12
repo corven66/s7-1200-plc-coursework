@@ -1,0 +1,12 @@
+retrieve 彩灯控制站 Success errors=0 warnings=0
+retrieve 广告屏控制 LAD Networks=7
+retrieve 广告屏实例 DB Networks=0
+retrieve 主程序 LAD Networks=1
+retrieve 广告屏操作站 Success errors=0 warnings=0
+retrieve HMI screens=1
+open 彩灯控制站 Success errors=0 warnings=0
+open 广告屏控制 LAD Networks=7
+open 广告屏实例 DB Networks=0
+open 主程序 LAD Networks=1
+open 广告屏操作站 Success errors=0 warnings=0
+open HMI screens=1

@@ -1,0 +1,15 @@
+CPU protection None/FullAccess
+Compile 彩灯控制站 Warning errors=0 warnings=1
+Warning CPU_1214C does not contain a configured protection level
+Warning Compiling finished (errors: 0; warnings: 1)
+Compile 广告屏操作站 Success errors=0 warnings=0
+Block 广告屏控制 1 LAD
+Block 广告屏实例 1 DB
+Block 主程序 1 LAD
+PLC table 默认变量表 0
+PLC table 现场输入输出 18
+PLC table 面板接口 8
+HMI table 默认变量表 0
+HMI table 广告屏变量 22
+HMI screen 彩灯总览
+SM1222 Output 8

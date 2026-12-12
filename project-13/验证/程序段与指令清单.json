@@ -1,0 +1,63 @@
+{
+  "status": "通过",
+  "networks": 8,
+  "limit": 8,
+  "expected": [
+    "OB1",
+    "FB1",
+    "DB1"
+  ],
+  "blocks": [
+    {
+      "id": "OB1",
+      "name": "主程序",
+      "language": "LAD",
+      "file": "主程序.xml",
+      "networks": 1,
+      "instructions": {},
+      "calls": [
+        "FB 广告屏控制"
+      ],
+      "slices": [],
+      "conversions": []
+    },
+    {
+      "id": "DB1",
+      "name": "广告屏实例",
+      "language": "DB",
+      "file": "广告屏实例.xml",
+      "networks": 0,
+      "instructions": {},
+      "calls": [],
+      "slices": [],
+      "conversions": []
+    },
+    {
+      "id": "FB1",
+      "name": "广告屏控制",
+      "language": "LAD",
+      "file": "广告屏控制.xml",
+      "networks": 7,
+      "instructions": {
+        "Contact": 62,
+        "O": 17,
+        "Coil": 29,
+        "TON": 1,
+        "Ge": 20,
+        "Move": 4,
+        "Div": 2,
+        "Gt": 1,
+        "Add": 3,
+        "Lt": 17,
+        "Mul": 1,
+        "Sub": 2,
+        "Eq": 6
+      },
+      "calls": [],
+      "slices": [],
+      "conversions": []
+    }
+  ],
+  "errors": [],
+  "scope": "核对给定 XML 和程序块清单。需另验导出来源、工程编译、功能及课件授课范围。"
+}

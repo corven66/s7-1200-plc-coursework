@@ -1,0 +1,9 @@
+{
+  "归档": "彩灯广告屏_原生梯形图与WinCC.zap20",
+  "SHA256": "1ABA99DF092E56CF64A5830D2EC3B56BA76BC1C1093F48C22828102F3CEBB4A2",
+  "模拟器": "Siemens S7-PLCSIM V20，仅限内部的 PLCSIM Softbus",
+  "实例": "本次独立新建的 Instance_1，Standard S7-1200，虚拟地址 192.168.0.1",
+  "装载结果": "经 PLCSIM / 1 X1 虚拟接口装载，博途返回“连接到模块 CPU_1214C 失败。”",
+  "实际状态": "S7-PLCSIM 窗口仍显示未组态的 PLC；虚拟 CPU 回读 STOP。",
+  "动态验证": "未取得本工程的 PLCSIM 灯序动态记录。"
+}

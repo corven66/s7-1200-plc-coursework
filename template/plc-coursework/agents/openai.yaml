@@ -1,0 +1,4 @@
+interface:
+  display_name: "PLC 课程作业设计与验收"
+  short_description: "按课件核对知识范围，控制梯形图程序段数，制作并复验可移机的课程作业包"
+  default_prompt: "用 $plc-coursework 根据任务书和课件完成作业，按个人作业或小组作业选用对应报告模板。姓名学号只放首页，页眉留空，页脚只留居中页码。每题最多 8 个原生 LAD 程序段，独立打包。"

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彩灯广告屏控制台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:#24323b;background:#f1f3f3}header,main{max-width:940px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:25px}h2{margin:0 0 15px;font-size:17px}header span,.meta{font-size:13px;color:#51636a}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,.8fr);gap:16px}.card,details{padding:20px;background:white;border:1px solid #cdd6d6;border-radius:8px}.title{display:flex;justify-content:space-between;align-items:baseline}.screen{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;grid-template-rows:24px 126px 24px;align-items:center;gap:8px;padding:12px 8px;background:#253138;border-radius:5px}.edge{display:flex;justify-content:space-around;align-items:center;gap:2px}.top{grid-area:1/2}.bottom{grid-area:3/2}.left,.right{flex-direction:column;height:100%}.left{grid-area:2/1}.right{grid-area:2/3}.bulb{display:grid;place-items:center;width:21px;height:21px;border:1px solid #839299;border-radius:50%;color:#c1cccf;background:#34434b;font:11px/1 Consolas,monospace}.bulb.on{background:#ffd070;border-color:#ffde9c;color:#292516;font-weight:bold}.tubes{grid-area:2/2;display:flex;justify-content:space-around;align-items:center;height:100%;border:1px solid #718087}.tube{height:85%;width:8%;max-width:23px;text-align:center;border:1px solid #7f939b;border-radius:8px;background:#394850;color:#d7dfe1;font:13px/2 Consolas,monospace}.tube.on{background:#9ce5d8;border-color:#c2ffed;color:#14392f;font-weight:bold}.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.readings span{display:block;font-size:12px;color:#55656d}.readings output{font-size:18px;font-weight:600}.controls{display:grid;gap:12px}.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}button{font:inherit;padding:8px;border:1px solid #a2b0b1;border-radius:4px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#e1f0e9;border-color:#537c6b}button.primary{background:#305d4a;color:white}button:disabled{color:#8d969a;background:#e9edee;cursor:default}.state{font-size:14px;color:#365c4f}.note{min-height:2.7em;font-size:13px;margin:0;color:#4f626b}details{margin-top:16px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin:9px 0 0}main{padding-top:0}@media(max-width:680px){header,main{padding:14px}.layout{grid-template-columns:1fr}.card,details{padding:14px}.screen{gap:4px;padding:9px 4px}.bulb{width:18px;height:18px;font-size:10px}header{align-items:baseline}h1{font-size:21px}}
+</style>
+<header><h1>彩灯广告屏控制台</h1><span>离线教学演示</span></header>
+<main><div class="layout"><section class="card"><div class="title"><h2>灯屏状态</h2><span class="state" id="status" role="status">已停止</span></div>
+<div class="screen" aria-label="按任务书排列的8根中心灯管和24只外围灯"><div class="edge top"></div><div class="edge left"></div><div class="tubes"></div><div class="edge right"></div><div class="edge bottom"></div></div>
+<div class="readings"><div><span>中心时刻（周期 62 秒）</span><output id="center">—</output></div><div><span>外围时刻（周期 36 秒）</span><output id="outer">—</output></div><div><span>点亮灯管</span><output id="lit">无</output></div><div><span>流水灯组</span><output id="group">无</output></div></div></section>
+<section class="card"><h2>操作面板</h2><div class="controls"><div class="switch" aria-label="运行方式"><button id="manual" aria-pressed="true">单步</button><button id="auto" aria-pressed="false">连续</button></div>
+<div class="switch"><button class="primary" id="start">启动</button><button id="stop">停止</button></div>
+<button id="step">单步推进 1 秒</button><p class="note" id="hint"></p></div></section></div>
+<details><summary>时序与灯组编号</summary><p>中心灯从左至右编号 1～8。正向全部点亮后保持 10 秒，反向全部点亮后保持 20 秒。每次全灭后等待 2 秒。</p><p>外围每组四只灯，依次为 Ⅰ（1～4）、Ⅱ（5～8）、Ⅲ（9～12）、Ⅳ（13～16）、Ⅴ（17～20）、Ⅵ（21～24）。每 18 秒换向，换向处同一端组占相邻两个一秒时隙。</p><p>单步每按一次推进一个时隙；连续方式按一秒节拍运行。停止会熄灭全部灯。此页独立运行，原生 WinCC 面板在博途工程中查看。</p></details></main>
+<script>
+const el=id=>document.getElementById(id);
+const groups=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'];
+const tubes=[], bulbs=[];
+for (const [side,nums] of Object.entries({top:[24,23,22,21,20,19,18,17],left:[1,2,3,4],right:[16,15,14,13],bottom:[5,6,7,8,9,10,11,12]})){
+  for(const n of nums){const b=document.createElement('span');b.className='bulb';b.textContent=n;document.querySelector('.'+side).append(b);bulbs[n]=b;}
+}
+for(let j=1;j<=8;j++){const b=document.createElement('span');b.className='tube';b.textContent=j;document.querySelector('.tubes').append(b);tubes[j]=b;}
+let running=false, continuous=false, seconds=0, last=0;
+function draw(){
+ const c=seconds%62, o=seconds%36, g=o<18?Math.floor(o%6):5-o%6, lit=[];
+ for(let j=1;j<=8;j++){const on=running&&((c>=j-1&&c<25-j)||(c>=34-j&&c<52+j));tubes[j].classList.toggle('on',on);if(on)lit.push(j);}
+ for(let j=1;j<=24;j++)bulbs[j].classList.toggle('on',running&&Math.floor((j-1)/4)===g);
+ el('center').textContent=running?c+' s':'—';el('outer').textContent=running?o+' s':'—';el('lit').textContent=lit.length?lit.join(' · '):'无';el('group').textContent=running?groups[g]:'无';
+ el('status').textContent=running?(continuous?'连续运行':'单步运行'):'已停止';
+ el('start').disabled=running;el('stop').disabled=!running;el('step').disabled=!running||continuous;
+ el('manual').setAttribute('aria-pressed',String(!continuous));el('auto').setAttribute('aria-pressed',String(continuous));
+ el('hint').textContent=running?(continuous?'每秒切换一次，两个灯组独立循环。':'点“单步推进 1 秒”观察下一时刻。'):'启动后显示第 0 秒的灯位。';
+}
+function tick(){if(!running||!continuous)return;const now=performance.now(),n=Math.floor((now-last)/1000);if(n>0){seconds=(seconds+n)%1116;last+=n*1000;draw();}}
+function mode(value){if(continuous===value)return;tick();continuous=value;last=performance.now();draw();}
+el('start').onclick=()=>{seconds=0;running=true;last=performance.now();draw();};
+el('stop').onclick=()=>{running=false;seconds=0;draw();};
+el('step').onclick=()=>{if(running&&!continuous){seconds=(seconds+1)%1116;draw();}};
+el('manual').onclick=()=>mode(false);el('auto').onclick=()=>mode(true);setInterval(tick,50);draw();
+</script></html>
